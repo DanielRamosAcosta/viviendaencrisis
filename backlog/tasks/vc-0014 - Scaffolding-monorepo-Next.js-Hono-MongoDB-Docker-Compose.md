@@ -1,10 +1,10 @@
 ---
 id: VC-0014
 title: Scaffolding monorepo (Next.js + Hono + MongoDB + Docker Compose)
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-03-01T17:55:00Z'
-updated_date: '2026-11-05T21:14:14Z'
+updated_date: '2026-11-05T21:34:18Z'
 labels:
   - infra
 milestone: m-2
