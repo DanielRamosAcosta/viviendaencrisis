@@ -1,0 +1,45 @@
+{
+  "name": "@viviendaencrisis/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@viviendaencrisis/shared": "workspace:*",
+    "zod": "^4.1.0",
+    "recharts": "^3.3.0",
+    "leaflet": "^1.9.4",
+    "react-leaflet": "^5.0.0",
+    "topojson-client": "^3.1.0",
+    "d3-scale": "^4.0.2",
+    "d3-scale-chromatic": "^3.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "typescript": "^5",
+    "@types/leaflet": "^1.9.20",
+    "@types/topojson-client": "^3.1.5",
+    "@types/geojson": "^7946.0.16",
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-scale-chromatic": "^3.1.0",
+    "vitest": "^4.0.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "jsdom": "^27.0.0",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/jest-dom": "^6.9.0",
+    "@playwright/test": "^1.56.0"
+  }
+}

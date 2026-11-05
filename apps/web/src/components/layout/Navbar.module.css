@@ -1,0 +1,53 @@
+.header {
+  background: var(--color-black);
+  color: var(--color-cream);
+  border-bottom: var(--border-thick) solid var(--color-red);
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+  min-height: 64px;
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-cream);
+  text-decoration: none;
+}
+.brand span {
+  color: var(--color-red);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.links a,
+.account a {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-cream);
+  text-decoration: none;
+  padding-block: var(--space-2);
+  border-bottom: 3px solid transparent;
+}
+.links a:hover,
+.links a[aria-current="page"],
+.account a:hover {
+  border-bottom-color: var(--color-red);
+  color: var(--color-offwhite);
+}
+.account {
+  margin-left: auto;
+  display: flex;
+  gap: var(--space-4);
+}

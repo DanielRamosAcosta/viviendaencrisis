@@ -10,12 +10,20 @@
     "build:docs": "typst compile docs/memory/main.typ",
     "build:features": "typst compile docs/features/main.typ",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test": "turbo run test",
+    "etl": "pnpm --filter @viviendaencrisis/etl etl"
   },
   "pnpm": {
     "overrides": {
       "wired-elements>roughjs": "4.3.1"
-    }
+    },
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "mongodb-memory-server",
+      "sharp",
+      "unrs-resolver"
+    ]
   },
   "devDependencies": {
     "cz-conventional-changelog": "^3.3.0",

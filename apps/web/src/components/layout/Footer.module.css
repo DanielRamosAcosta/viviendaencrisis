@@ -1,0 +1,14 @@
+.footer {
+  margin-top: var(--space-16);
+  background: var(--color-black);
+  color: var(--color-cream);
+  border-top: var(--border-thick) solid var(--color-red);
+  padding-block: var(--space-8);
+  font-size: 0.9rem;
+}
+.footer a {
+  color: var(--color-cream);
+}
+.inner p {
+  margin: 0 0 var(--space-2);
+}

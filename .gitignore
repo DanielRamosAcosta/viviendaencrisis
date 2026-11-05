@@ -7,3 +7,16 @@ docs/memory/*.pdf
 
 # Paquete de entrega generado (no versionar)
 delivery/
+
+# env & build
+.env
+.env.local
+.env*.local
+.next/
+dist/
+.turbo/
+data/raw/
+coverage/
+test-results/
+playwright-report/
+.claude/worktrees/

@@ -1,0 +1,29 @@
+# Local development stack: MongoDB + API + Web
+services:
+  mongo:
+    image: mongo:8.0
+    ports: ["27017:27017"]
+    volumes: [mongo-data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 20
+  api:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    environment:
+      MONGO_URI: mongodb://mongo:27017/viviendaencrisis
+      JWT_SECRET: local-dev-secret-local-dev-secret-123456
+      CORS_ORIGINS: http://localhost:3000
+    ports: ["8080:8080"]
+    depends_on: { mongo: { condition: service_healthy } }
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args: { NEXT_PUBLIC_API_URL: "http://localhost:8080" }
+    environment:
+      API_URL: http://api:8080
+    ports: ["3000:3000"]
+    depends_on: [api]
+volumes:
+  mongo-data:
