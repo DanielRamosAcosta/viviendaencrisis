@@ -1,10 +1,10 @@
 ---
 id: VC-0019
-title: 'Landing page (hero, propuesta de valor, navegación)'
-status: To Do
+title: Landing page (hero, propuesta de valor, navegación)
+status: In Progress
 assignee: []
-created_date: '2026-03-01 17:55'
-updated_date: '2026-11-01 14:51'
+created_date: '2026-03-01T17:55:00Z'
+updated_date: '2026-11-05T21:34:12Z'
 labels:
   - landing
 milestone: m-2
