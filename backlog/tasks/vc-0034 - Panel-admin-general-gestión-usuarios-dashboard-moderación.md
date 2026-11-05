@@ -1,13 +1,13 @@
 ---
 id: VC-0034
-title: 'Panel admin general (gestión usuarios, dashboard moderación)'
+title: Panel admin general (gestión usuarios, dashboard moderación)
 status: To Do
 assignee: []
-created_date: '2026-03-01 17:56'
-updated_date: '2026-03-15 15:13'
+created_date: '2026-03-01T17:56:00Z'
+updated_date: '2026-11-05T21:14:12Z'
 labels:
   - admin
-milestone: m-3
+milestone: m-2
 dependencies:
   - VC-0017
   - VC-0027
