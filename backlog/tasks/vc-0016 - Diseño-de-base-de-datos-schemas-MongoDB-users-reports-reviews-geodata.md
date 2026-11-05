@@ -1,10 +1,10 @@
 ---
 id: VC-0016
 title: 'Diseño de base de datos (schemas MongoDB: users, reports, reviews, geodata)'
-status: To Do
+status: In Progress
 assignee: []
-created_date: '2026-03-01 17:55'
-updated_date: '2026-11-01 14:51'
+created_date: '2026-03-01T17:55:00Z'
+updated_date: '2026-11-05T21:34:10Z'
 labels:
   - data
 milestone: m-2
