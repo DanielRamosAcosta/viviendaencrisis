@@ -1,0 +1,20 @@
+{
+  "label": "Main",
+  "brand": "Vivienda",
+  "brandAccent": "en Crisis",
+  "prices": "Prices",
+  "pricesEvolution": "Price evolution",
+  "pricesCompare": "Compare areas",
+  "pricesMap": "Price map",
+  "pricesAffordability": "Affordability",
+  "pricesRanking": "Area ranking",
+  "data": "Data",
+  "dataExplorer": "Municipality explorer",
+  "dataDownload": "Download data",
+  "dataMethodology": "Sources and methodology",
+  "about": "About",
+  "aboutProject": "What is it",
+  "aboutFaq": "FAQ",
+  "aboutGlossary": "Glossary",
+  "signIn": "Sign in"
+}

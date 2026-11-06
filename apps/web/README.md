@@ -15,4 +15,4 @@ Frontend Next.js (App Router, Next 16 — read `node_modules/next/dist/docs/` be
 Design: `STYLEGUIDE.md` at repo root, tokens in `app/globals.css` (use CSS variables, CSS Modules, no Tailwind, `border-radius: 0`). Structure/content reference: `apps/wireframe/src/pages/**`.
 Accessibility: every chart has an accessible data table in a `<details>` element and an `aria-label` summary (memoir §16). Keyboard navigable, visible focus, contrast AA.
 
-i18n: next-intl. Every user-facing string lives in `messages/es.json` (and its `en.json` twin, same keys). Each stream adds keys only under its own namespace (`pages.<page>.*`, `charts.*`, `maps.*`, `auth.*`, `admin.*`, `landing.*`, `consent.*`…). URLs and code are English; UI copy is Spanish.
+i18n: next-intl. Every user-facing string lives in `messages/es/<namespace>.json` (and its `messages/en/` twin, same keys), registered in `messages/<locale>/index.ts`. Each stream creates its own namespace files (`pages.<page>.*`, `charts.*`, `maps.*`, `auth.*`, `admin.*`, `landing.*`, `consent.*`…). URLs and code are English; UI copy is Spanish.

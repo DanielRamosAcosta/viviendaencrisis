@@ -1,0 +1,62 @@
+{
+  "home": {
+    "title": "Vivienda en Crisis"
+  },
+  "prices": {
+    "title": "Precios"
+  },
+  "pricesEvolution": {
+    "title": "Evolución temporal de precios"
+  },
+  "pricesCompare": {
+    "title": "Comparar zonas"
+  },
+  "pricesAffordability": {
+    "title": "Asequibilidad"
+  },
+  "pricesRanking": {
+    "title": "Ranking de zonas"
+  },
+  "pricesMap": {
+    "title": "Mapa de precios por m²"
+  },
+  "data": {
+    "title": "Datos abiertos"
+  },
+  "dataExplorer": {
+    "title": "Explorador por municipio"
+  },
+  "dataDownload": {
+    "title": "Descargar datos"
+  },
+  "dataMethodology": {
+    "title": "Fuentes y metodología"
+  },
+  "about": {
+    "title": "Información"
+  },
+  "aboutProject": {
+    "title": "Qué es Vivienda en Crisis"
+  },
+  "aboutFaq": {
+    "title": "Preguntas frecuentes"
+  },
+  "aboutGlossary": {
+    "title": "Glosario"
+  },
+  "privacy": {
+    "title": "Privacidad"
+  },
+  "login": {
+    "title": "Entrar"
+  },
+  "account": {
+    "title": "Mi cuenta"
+  },
+  "admin": {
+    "title": "Administración"
+  },
+  "adminUsers": {
+    "title": "Gestión de usuarios"
+  }
+}

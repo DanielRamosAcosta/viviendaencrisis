@@ -1,0 +1,20 @@
+{
+  "label": "Principal",
+  "brand": "Vivienda",
+  "brandAccent": "en Crisis",
+  "prices": "Precios",
+  "pricesEvolution": "Evolución temporal",
+  "pricesCompare": "Comparar zonas",
+  "pricesMap": "Mapa de precios",
+  "pricesAffordability": "Asequibilidad",
+  "pricesRanking": "Ranking de zonas",
+  "data": "Datos",
+  "dataExplorer": "Explorador por municipio",
+  "dataDownload": "Descargar datos",
+  "dataMethodology": "Fuentes y metodología",
+  "about": "Info",
+  "aboutProject": "Qué es",
+  "aboutFaq": "Preguntas frecuentes",
+  "aboutGlossary": "Glosario",
+  "signIn": "Entrar"
+}
