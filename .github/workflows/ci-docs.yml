@@ -5,18 +5,42 @@ on:
     branches: [main]
     paths:
       - "docs/memory/**"
+      - "docs/diagrams/**"
+      - "scripts/render-diagrams.sh"
       - ".github/workflows/ci-docs.yml"
   pull_request:
     paths:
       - "docs/memory/**"
+      - "docs/diagrams/**"
+      - "scripts/render-diagrams.sh"
       - ".github/workflows/ci-docs.yml"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: memory-pdf-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-pdf:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest (26.04) is not supported yet by Playwright/Puppeteer browsers
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Render Mermaid diagrams
+        run: |
+          npm install -g @mermaid-js/mermaid-cli@11 --registry=https://registry.npmjs.org/
+          echo '{"args":["--no-sandbox"]}' > /tmp/puppeteer.json
+          MMDC_ARGS="-p /tmp/puppeteer.json" ./scripts/render-diagrams.sh
 
       - name: Setup Typst
         uses: typst-community/setup-typst@v4
@@ -25,7 +49,26 @@ jobs:
         run: typst compile docs/memory/main.typ
 
       - name: Upload PDF artifact
+        id: upload
         uses: actions/upload-artifact@v4
         with:
-          name: memory-pdf
+          name: memoria-pdf-${{ github.event.pull_request.number || 'main' }}
           path: docs/memory/main.pdf
+          retention-days: 30
+
+      - name: Comment PDF link on the pull request
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/github-script@v7
+        env:
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+        with:
+          script: |
+            const marker = '<!-- memory-pdf-link -->';
+            const sha = context.payload.pull_request.head.sha.slice(0, 7);
+            const body = `${marker}\n📄 **Memoria compilada** (commit \`${sha}\`): [descargar PDF](${process.env.ARTIFACT_URL})\n\n_Los diagramas Mermaid se regeneran en cada build. El enlace requiere sesión en GitHub y caduca a los 30 días._`;
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const existing = comments.find((c) => c.body?.includes(marker));
+            if (existing) await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            else await github.rest.issues.createComment({ owner, repo, issue_number, body });
