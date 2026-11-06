@@ -1,38 +1,38 @@
-/** Primary navigation (sitemap v1.2, without optional reports/reviews modules). */
+/** Primary navigation (sitemap v1.2 without the optional reports/reviews modules). `key` maps to `nav.*` messages. */
 export interface NavItem {
-  label: string;
+  key: string;
   href: string;
-  children?: { label: string; href: string }[];
+  children?: { key: string; href: string }[];
 }
 
 export const NAV_ITEMS: NavItem[] = [
   {
-    label: "Precios",
-    href: "/precios",
+    key: "prices",
+    href: "/prices",
     children: [
-      { label: "Evolución temporal", href: "/precios/evolucion" },
-      { label: "Comparar zonas", href: "/precios/comparar" },
-      { label: "Precio por m² (mapa)", href: "/precios/metro-cuadrado" },
-      { label: "Asequibilidad", href: "/precios/asequibilidad" },
-      { label: "Ranking de zonas", href: "/precios/ranking" },
+      { key: "pricesEvolution", href: "/prices/evolution" },
+      { key: "pricesCompare", href: "/prices/compare" },
+      { key: "pricesMap", href: "/prices/map" },
+      { key: "pricesAffordability", href: "/prices/affordability" },
+      { key: "pricesRanking", href: "/prices/ranking" },
     ],
   },
   {
-    label: "Datos",
-    href: "/datos",
+    key: "data",
+    href: "/data",
     children: [
-      { label: "Explorador por municipio", href: "/datos/explorador" },
-      { label: "Descargar datos", href: "/datos/descargar" },
-      { label: "Fuentes y metodología", href: "/datos/metodologia" },
+      { key: "dataExplorer", href: "/data/explorer" },
+      { key: "dataDownload", href: "/data/download" },
+      { key: "dataMethodology", href: "/data/methodology" },
     ],
   },
   {
-    label: "Info",
-    href: "/info",
+    key: "about",
+    href: "/about",
     children: [
-      { label: "Qué es Vivienda en Crisis", href: "/info/que-es" },
-      { label: "Preguntas frecuentes", href: "/info/faq" },
-      { label: "Glosario", href: "/info/glosario" },
+      { key: "aboutProject", href: "/about/project" },
+      { key: "aboutFaq", href: "/about/faq" },
+      { key: "aboutGlossary", href: "/about/glossary" },
     ],
   },
 ];

@@ -3,11 +3,11 @@ import { z } from "zod";
 /**
  * Territorial codes:
  * - Spain: `ES`
- * - CCAA: `CA` + 2-digit INE code (e.g. `CA13` Madrid)
- * - Provincia: 2-digit INE code (e.g. `28`)
- * - Municipio: 5-digit INE code (e.g. `28079`)
+ * - Region (comunidad autónoma): `CA` + 2-digit INE code (e.g. `CA13` Madrid)
+ * - Province: 2-digit INE code (e.g. `28`)
+ * - Municipality: 5-digit INE code (e.g. `28079`)
  */
-export const GeoLevel = z.enum(["pais", "ccaa", "provincia", "municipio"]);
+export const GeoLevel = z.enum(["country", "region", "province", "municipality"]);
 export type GeoLevel = z.infer<typeof GeoLevel>;
 
 export const GeoCode = z
@@ -43,6 +43,6 @@ export type GeoListQuery = z.infer<typeof GeoListQuery>;
 export const GeoLocateQuery = z.object({
   lat: z.coerce.number().min(-90).max(90),
   lng: z.coerce.number().min(-180).max(180),
-  level: GeoLevel.default("municipio"),
+  level: GeoLevel.default("municipality"),
 });
 export type GeoLocateQuery = z.infer<typeof GeoLocateQuery>;

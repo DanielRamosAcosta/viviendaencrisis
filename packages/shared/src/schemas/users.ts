@@ -3,61 +3,47 @@ import { z } from "zod";
 export const UserRole = z.enum(["user", "admin"]);
 export type UserRole = z.infer<typeof UserRole>;
 
-/** Public representation of a user (never includes password hash). */
+/**
+ * Public representation of a user. Authentication is passwordless (magic link, Better Auth);
+ * there is no password anywhere in the system.
+ */
 export const PublicUser = z.object({
   id: z.string(),
   email: z.email(),
-  displayName: z.string(),
+  name: z.string(),
   role: UserRole,
   emailVerified: z.boolean(),
-  active: z.boolean(),
+  banned: z.boolean(),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
 });
 export type PublicUser = z.infer<typeof PublicUser>;
 
-export const Password = z
-  .string()
-  .min(10, "Mínimo 10 caracteres")
-  .max(128)
-  .regex(/[A-Za-z]/, "Debe contener letras")
-  .regex(/\d/, "Debe contener números");
-
-export const RegisterInput = z.object({
+/** POST /api/auth/sign-in/magic-link (Better Auth endpoint) body, validated client-side too. */
+export const MagicLinkRequest = z.object({
   email: z.email().max(254),
-  password: Password,
-  displayName: z.string().trim().min(2).max(60),
+  /** Where to land after verifying the link (path on the web app, e.g. "/account"). */
+  callbackURL: z.string().startsWith("/").max(200).optional(),
 });
-export type RegisterInput = z.infer<typeof RegisterInput>;
-
-export const LoginInput = z.object({
-  email: z.email(),
-  password: z.string().min(1).max(128),
-});
-export type LoginInput = z.infer<typeof LoginInput>;
+export type MagicLinkRequest = z.infer<typeof MagicLinkRequest>;
 
 /** PATCH /api/users/me */
-export const UpdateProfileInput = z
-  .object({
-    displayName: z.string().trim().min(2).max(60).optional(),
-    currentPassword: z.string().max(128).optional(),
-    newPassword: Password.optional(),
-  })
-  .refine((v) => !v.newPassword || v.currentPassword, {
-    message: "currentPassword is required to set a new password",
-    path: ["currentPassword"],
-  });
+export const UpdateProfileInput = z.object({
+  name: z.string().trim().min(2).max(60),
+});
 export type UpdateProfileInput = z.infer<typeof UpdateProfileInput>;
 
-/** PATCH /api/users/:id (admin) */
-export const AdminUpdateUserInput = z.object({
-  role: UserRole.optional(),
-  active: z.boolean().optional(),
-  displayName: z.string().trim().min(2).max(60).optional(),
-});
+/** PATCH /api/admin/users/:id */
+export const AdminUpdateUserInput = z
+  .object({
+    role: UserRole.optional(),
+    banned: z.boolean().optional(),
+    name: z.string().trim().min(2).max(60).optional(),
+  })
+  .refine((v) => Object.keys(v).length > 0, { message: "Nothing to update" });
 export type AdminUpdateUserInput = z.infer<typeof AdminUpdateUserInput>;
 
-/** GET /api/users (admin) */
+/** GET /api/admin/users */
 export const UserListQuery = z.object({
   q: z.string().max(80).optional(),
   role: UserRole.optional(),
@@ -66,18 +52,9 @@ export const UserListQuery = z.object({
 });
 export type UserListQuery = z.infer<typeof UserListQuery>;
 
-/** Response of POST /api/auth/login and /api/auth/register */
-export const AuthResponse = z.object({
-  token: z.string(),
-  expiresAt: z.iso.datetime(),
+/** Current session as seen by the web app: GET /api/me */
+export const SessionInfo = z.object({
   user: PublicUser,
+  expiresAt: z.iso.datetime(),
 });
-export type AuthResponse = z.infer<typeof AuthResponse>;
-
-/** JWT payload */
-export const JwtClaims = z.object({
-  sub: z.string(),
-  role: UserRole,
-  email: z.email(),
-});
-export type JwtClaims = z.infer<typeof JwtClaims>;
+export type SessionInfo = z.infer<typeof SessionInfo>;

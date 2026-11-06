@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { PagePlaceholder } from "@/components/ui/PagePlaceholder";
 
-export default function Home() {
-  return <PagePlaceholder title="Vivienda en Crisis" owner="WEB-CONTENT" />;
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("pages.home");
+  return { title: t("title") };
+}
+
+export default function Page() {
+  return <PagePlaceholder page="home" owner="WEB-CONTENT" />;
 }

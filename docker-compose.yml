@@ -12,7 +12,7 @@ services:
     build: { context: ., dockerfile: apps/api/Dockerfile }
     environment:
       MONGO_URI: mongodb://mongo:27017/viviendaencrisis
-      JWT_SECRET: local-dev-secret-local-dev-secret-123456
+      BETTER_AUTH_SECRET: local-dev-secret-local-dev-secret-123456
       CORS_ORIGINS: http://localhost:3000
     ports: ["8080:8080"]
     depends_on: { mongo: { condition: service_healthy } }

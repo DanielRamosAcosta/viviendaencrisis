@@ -7,7 +7,7 @@ API REST (Hono + Node.js) de Vivienda en Crisis. Contrato: `packages/shared/src/
 | Path | Stream | Task |
 |---|---|---|
 | `src/routes/geo`, `src/routes/prices` | API-DATOS | VC-0016 / VC-0020 |
-| `src/routes/auth`, `src/routes/users`, `src/middleware/auth.ts` | API-AUTH | VC-0017 / VC-0034 |
+| `src/routes/auth`, `src/routes/users`, `src/routes/admin`, `src/auth/**`, `src/middleware/auth.ts` | API-AUTH | VC-0017 / VC-0034 |
 | `src/app.ts`, `src/db/*`, `src/lib/*` | orchestrator (ask before changing) | VC-0014 |
 
 ## Run

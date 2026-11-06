@@ -1,10 +1,10 @@
 import { z } from "zod";
 import { GeoCode, GeoLevel } from "./geo";
 
-export const Indicator = z.enum(["alquiler", "compraventa", "renta_hogar", "ipv"]);
+export const Indicator = z.enum(["rent", "sale", "household_income", "hpi"]);
 export type Indicator = z.infer<typeof Indicator>;
 
-export const Unit = z.enum(["eur_mes", "eur_m2", "eur_anio", "indice"]);
+export const Unit = z.enum(["eur_month", "eur_m2", "eur_year", "index"]);
 export type Unit = z.infer<typeof Unit>;
 
 export const Periodicity = z.enum(["Q", "A"]);
@@ -31,7 +31,7 @@ export type PriceObservation = z.infer<typeof PriceObservation>;
 export const SeriesPoint = z.object({
   year: z.number().int(),
   period: z.number().int(),
-  /** ISO-like label: "2024-T3" for quarters, "2024" for annual */
+  /** Label: "2024-Q3" for quarters, "2024" for annual */
   label: z.string(),
   value: z.number(),
 });
@@ -55,7 +55,7 @@ const csv = <T extends z.ZodTypeAny>(item: T) =>
     z.array(item).min(1).max(10),
   );
 
-/** GET /api/prices/series?geo=CA13,CA09&indicator=compraventa&unit=eur_m2&from=2015&to=2025 */
+/** GET /api/prices/series?geo=CA13,CA09&indicator=sale&unit=eur_m2&from=2015&to=2025 */
 export const SeriesQuery = z.object({
   geo: csv(GeoCode),
   indicator: Indicator,
@@ -88,7 +88,7 @@ export const Snapshot = z.object({
 });
 export type Snapshot = z.infer<typeof Snapshot>;
 
-/** GET /api/prices/snapshot?level=ccaa&indicator=alquiler&unit=eur_m2[&year=2024&period=0][&parent=28] */
+/** GET /api/prices/snapshot?level=region&indicator=rent&unit=eur_m2[&year=2024&period=0][&parent=28] */
 export const SnapshotQuery = z.object({
   level: GeoLevel,
   indicator: Indicator,
@@ -99,7 +99,7 @@ export const SnapshotQuery = z.object({
 });
 export type SnapshotQuery = z.infer<typeof SnapshotQuery>;
 
-/** Socioeconomic effort indicator: years of gross household income needed / % of income spent on rent. */
+/** Affordability: % of household income spent on rent, and years of income to buy a reference 80 m² home. */
 export const AffordabilityItem = z.object({
   geoCode: GeoCode,
   name: z.string(),
@@ -114,7 +114,7 @@ export const AffordabilityItem = z.object({
 });
 export type AffordabilityItem = z.infer<typeof AffordabilityItem>;
 
-/** GET /api/prices/affordability?level=ccaa[&year=][&parent=] */
+/** GET /api/prices/affordability?level=region[&year=][&parent=] */
 export const AffordabilityQuery = z.object({
   level: GeoLevel,
   parent: GeoCode.optional(),

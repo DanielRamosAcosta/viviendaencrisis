@@ -1,16 +1,18 @@
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import styles from "./Footer.module.css";
 
-export function Footer() {
+export async function Footer() {
+  const t = await getTranslations("footer");
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
         <p>
-          <strong>Vivienda en Crisis</strong> — observatorio de datos abiertos sobre vivienda en España. Trabajo Final de
-          Máster, UOC.
+          <strong>Vivienda en Crisis</strong> — {t("about")}
         </p>
         <p>
-          Datos: Ministerio de Vivienda y Agenda Urbana, INE, Catastro e IGN. <Link href="/datos/metodologia">Fuentes y metodología</Link>
+          {t("sources")} <Link href="/data/methodology">{t("methodology")}</Link> ·{" "}
+          <Link href="/privacy">{t("privacy")}</Link>
         </p>
       </div>
     </footer>

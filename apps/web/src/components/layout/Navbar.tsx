@@ -1,20 +1,22 @@
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { NAV_ITEMS } from "@/lib/nav";
 import { NavAccount } from "./NavAccount";
 import styles from "./Navbar.module.css";
 
 /** Top bar: black background, condensed uppercase links (STYLEGUIDE §Navegación). */
-export function Navbar() {
+export async function Navbar() {
+  const t = await getTranslations("nav");
   return (
     <header className={styles.header}>
-      <nav className={`container ${styles.nav}`} aria-label="Principal">
+      <nav className={`container ${styles.nav}`} aria-label={t("label")}>
         <Link href="/" className={styles.brand}>
-          Vivienda <span>en Crisis</span>
+          {t("brand")} <span>{t("brandAccent")}</span>
         </Link>
         <ul className={styles.links}>
           {NAV_ITEMS.map((item) => (
             <li key={item.href}>
-              <Link href={item.href}>{item.label}</Link>
+              <Link href={item.href}>{t(item.key)}</Link>
             </li>
           ))}
         </ul>

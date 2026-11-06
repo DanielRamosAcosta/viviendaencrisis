@@ -1,0 +1,97 @@
+{
+  "common": {
+    "skipToContent": "Skip to content",
+    "underConstruction": "Under construction ({owner}).",
+    "notFoundTitle": "404 — Page not found",
+    "backHome": "Back to home",
+    "siteDescription": "Public open data observatory on the Spanish housing market: rent and sale prices, comparisons and maps."
+  },
+  "nav": {
+    "label": "Main",
+    "brand": "Vivienda",
+    "brandAccent": "en Crisis",
+    "prices": "Prices",
+    "pricesEvolution": "Price evolution",
+    "pricesCompare": "Compare areas",
+    "pricesMap": "Price map",
+    "pricesAffordability": "Affordability",
+    "pricesRanking": "Area ranking",
+    "data": "Data",
+    "dataExplorer": "Municipality explorer",
+    "dataDownload": "Download data",
+    "dataMethodology": "Sources and methodology",
+    "about": "About",
+    "aboutProject": "What is it",
+    "aboutFaq": "FAQ",
+    "aboutGlossary": "Glossary",
+    "signIn": "Sign in"
+  },
+  "footer": {
+    "about": "Open data observatory on housing in Spain. Master's thesis, UOC.",
+    "sources": "Data: Ministry of Housing and Urban Agenda, INE and IGN.",
+    "methodology": "Sources and methodology",
+    "privacy": "Privacy"
+  },
+  "pages": {
+    "home": {
+      "title": "Housing in Crisis"
+    },
+    "prices": {
+      "title": "Prices"
+    },
+    "pricesEvolution": {
+      "title": "Price evolution"
+    },
+    "pricesCompare": {
+      "title": "Compare areas"
+    },
+    "pricesAffordability": {
+      "title": "Affordability"
+    },
+    "pricesRanking": {
+      "title": "Area ranking"
+    },
+    "pricesMap": {
+      "title": "Price per m² map"
+    },
+    "data": {
+      "title": "Open data"
+    },
+    "dataExplorer": {
+      "title": "Municipality explorer"
+    },
+    "dataDownload": {
+      "title": "Download data"
+    },
+    "dataMethodology": {
+      "title": "Sources and methodology"
+    },
+    "about": {
+      "title": "About"
+    },
+    "aboutProject": {
+      "title": "What is Vivienda en Crisis"
+    },
+    "aboutFaq": {
+      "title": "FAQ"
+    },
+    "aboutGlossary": {
+      "title": "Glossary"
+    },
+    "privacy": {
+      "title": "Privacy"
+    },
+    "login": {
+      "title": "Sign in"
+    },
+    "account": {
+      "title": "My account"
+    },
+    "admin": {
+      "title": "Administration"
+    },
+    "adminUsers": {
+      "title": "User management"
+    }
+  }
+}

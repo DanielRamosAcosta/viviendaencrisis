@@ -22,10 +22,9 @@
     },
     "backlog": {
       "type": "stdio",
-      "command": "backlog",
+      "command": "bash",
       "args": [
-        "mcp",
-        "start"
+        "scripts/mcp/backlog.sh"
       ],
       "env": {}
     },

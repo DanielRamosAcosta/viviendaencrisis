@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Inter, JetBrains_Mono, Montserrat, Oswald } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -9,24 +11,31 @@ const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
-export const metadata: Metadata = {
-  title: { default: "Vivienda en Crisis", template: "%s · Vivienda en Crisis" },
-  description:
-    "Observatorio público de datos abiertos sobre el mercado de la vivienda en España: precios de alquiler y compraventa, comparativas y mapas.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("common");
+  return {
+    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://viviendaencrisis.com"),
+    title: { default: "Vivienda en Crisis", template: "%s · Vivienda en Crisis" },
+    description: t("siteDescription"),
+  };
+}
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const locale = await getLocale();
+  const t = await getTranslations("common");
   return (
-    <html lang="es" className={`${oswald.variable} ${montserrat.variable} ${inter.variable} ${jetbrains.variable}`}>
+    <html lang={locale} className={`${oswald.variable} ${montserrat.variable} ${inter.variable} ${jetbrains.variable}`}>
       <body>
-        <a href="#contenido" className="skip-link">
-          Saltar al contenido
-        </a>
-        <Navbar />
-        <main id="contenido" tabIndex={-1}>
-          {children}
-        </main>
-        <Footer />
+        <NextIntlClientProvider>
+          <a href="#main" className="skip-link">
+            {t("skipToContent")}
+          </a>
+          <Navbar />
+          <main id="main" tabIndex={-1}>
+            {children}
+          </main>
+          <Footer />
+        </NextIntlClientProvider>
       </body>
     </html>
   );

@@ -1,9 +1,12 @@
+import { getTranslations } from "next-intl/server";
+
 /** Temporary placeholder for routes not implemented yet. Delete when the page is built. */
-export function PagePlaceholder({ title, owner }: { title: string; owner: string }) {
+export async function PagePlaceholder({ page, owner }: { page: string; owner: string }) {
+  const t = await getTranslations();
   return (
     <section className="container" style={{ paddingBlock: "var(--space-12)" }}>
-      <h1>{title}</h1>
-      <p>En construcción ({owner}).</p>
+      <h1>{t(`pages.${page}.title`)}</h1>
+      <p>{t("common.underConstruction", { owner })}</p>
     </section>
   );
 }
