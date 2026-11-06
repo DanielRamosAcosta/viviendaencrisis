@@ -1,9 +1,10 @@
 ---
 id: VC-0081
 title: Configurar toolkit (mcp-image, Sentry) y CI de memoria/runners
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-11-06T19:53:16Z'
+updated_date: '2026-11-06T19:54:34Z'
 labels:
   - refined
 milestone: m-2
