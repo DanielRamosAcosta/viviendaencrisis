@@ -22,8 +22,13 @@ export type PublicUser = z.infer<typeof PublicUser>;
 /** POST /api/auth/sign-in/magic-link (Better Auth endpoint) body, validated client-side too. */
 export const MagicLinkRequest = z.object({
   email: z.email().max(254),
-  /** Where to land after verifying the link (path on the web app, e.g. "/account"). */
-  callbackURL: z.string().startsWith("/").max(200).optional(),
+  /**
+   * Absolute URL on the web app to land on after verifying the link (e.g. "https://viviendaencrisis.com/account").
+   * Better Auth resolves it against the API baseURL, so it must be absolute; its origin must be in trustedOrigins.
+   */
+  callbackURL: z.url().max(300).optional(),
+  /** Absolute URL for failed/expired links; receives `?error=EXPIRED_TOKEN|INVALID_TOKEN|...`. */
+  errorCallbackURL: z.url().max(300).optional(),
 });
 export type MagicLinkRequest = z.infer<typeof MagicLinkRequest>;
 
