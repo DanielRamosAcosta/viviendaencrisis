@@ -12,7 +12,7 @@ El impacto ambiental directo de una plataforma web de datos es, por naturaleza, 
 
 Para mitigar este impacto, el proyecto adopta una estrategia de despliegue eficiente basada en tres principios:
 
-+ *Infraestructura con credenciales ambientales verificables.* Se han priorizado proveedores como Scaleway (grupo iliad), que alimenta sus centros de datos con energía 100% renovable de origen eólico o hidroeléctrico, mantiene un PUE medio de 1,37 —frente al 1,55 de la media del sector— y obtuvo la medalla de oro de EcoVadis en 2024, situándose en el 5% de empresas más sostenibles evaluadas @scaleway_environment_2025.
++ *Infraestructura con credenciales ambientales verificables.* Se han priorizado proveedores como Scaleway (grupo iliad), que alimenta sus centros de datos con energía 100% renovable de origen eólico o hidroeléctrico, mantiene un PUE medio de 1,37 —frente al 1,55 de la media del sector— y obtuvo la medalla de oro de EcoVadis en 2024, situándose en el 5% de empresas más sostenibles evaluadas @scaleway_environment_2025. Esta credencial se aplica al cómputo alojado en Scaleway. La base de datos reside, por razones de coste, en MongoDB Atlas sobre la región AWS eu-west-3 (París), cuyas credenciales ambientales no se han evaluado en este trabajo; se trata de una concesión explícita del criterio económico sobre el ambiental (véase la sección @sec:decisiones-infra).
 
 + *Arquitectura _serverless_ para el backend.* Según la revisión sistemática de #cite(<akour_serverless_2025>, form: "prose"), este paradigma reduce el consumo energético respecto a los despliegues tradicionales al mitigar la sobreaprovisión de recursos y escalar la computación estrictamente en función de la demanda.
 

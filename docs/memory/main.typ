@@ -44,6 +44,11 @@
 
 #pagebreak()
 
+// PEC3: capítulo de desarrollo e implementación de la versión beta.
+#include "content/03_desarrollo/index.typ"
+
+#pagebreak()
+
 // El capítulo de Resultados se redactará en P3-P4, cuando exista producto desarrollado.
 // Excluido de la entrega de P2 (fase de diseño).
 // #include "content/03_resultados/index.typ"

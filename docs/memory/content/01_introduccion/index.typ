@@ -13,3 +13,5 @@
 #include "06_breve_sumario_de_productos_obtenidos.typ"
 
 #include "07_breve_descripcion_de_los_otros_capitulos.typ"
+
+#include "08_cambios_respecto_a_la_pec2.typ"

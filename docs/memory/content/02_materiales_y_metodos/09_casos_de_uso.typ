@@ -44,7 +44,7 @@ La @tbl:catalogo-cu recoge el catálogo completo de casos de uso, con su identif
     [CU04], [Explorar mapas coropléticos],          [Visitante anónimo],   [MVP],
     [CU05], [Descargar datos abiertos],             [Visitante anónimo],   [MVP],
     [CU06], [Registrarse],                          [Visitante anónimo],   [MVP],
-    [CU07], [Iniciar / cerrar sesión (JWT)],        [Usuario registrado],  [MVP],
+    [CU07], [Iniciar / cerrar sesión (enlace mágico)], [Usuario registrado],  [MVP],
     [CU08], [Gestionar cuenta propia],              [Usuario registrado],  [MVP],
     [CU09], [Acceder al panel de administración],   [Administrador],       [MVP],
     [CU10], [Gestionar usuarios y roles],           [Administrador],       [MVP],
@@ -125,23 +125,22 @@ Se detallan a continuación los cuatro casos de uso más representativos del MVP
     columns: (auto, 1fr),
     align: (left, left),
     [*Identificador*],     [CU07],
-    [*Nombre*],            [Iniciar / cerrar sesión (JWT)],
+    [*Nombre*],            [Iniciar / cerrar sesión (enlace mágico)],
     [*Actor principal*],   [Usuario registrado],
-    [*Precondiciones*],    [El usuario dispone de una cuenta registrada y verificada mediante correo electrónico.],
+    [*Precondiciones*],    [El usuario dispone de una dirección de correo electrónico a la que tiene acceso.],
     [*Flujo principal*],   [
-      1. El usuario accede al formulario de inicio de sesión desde la navegación global o desde el modal de autenticación invocado por un flujo que requiere sesión activa. \
-      2. Introduce su correo electrónico y su contraseña. \
-      3. El sistema valida las credenciales contra la base de datos. \
-      4. Si son correctas, emite un token JWT y lo almacena en una _cookie_ HttpOnly de acceso restringido al servidor. \
-      5. El usuario es redirigido a la página o acción que motivó el inicio de sesión.
+      1. El usuario accede al formulario de acceso desde la navegación global o desde el modal invocado por un flujo que requiere sesión activa. \
+      2. Introduce su correo electrónico. \
+      3. El sistema envía un enlace de un solo uso a esa dirección. \
+      4. El usuario abre el enlace y el sistema crea una sesión en el servidor, almacenada en una _cookie_ HttpOnly. \
+      5. El usuario es redirigido a la página o acción que motivó el acceso.
     ],
     [*Flujos alternativos / excepciones*], [
-      - Si las credenciales son incorrectas → se muestra un mensaje de error genérico que no revela si el correo existe en el sistema. \
-      - Si la cuenta no está verificada → se muestra un aviso específico con opción de reenviar el correo de verificación. \
-      - Si se alcanzan tres intentos fallidos consecutivos → se aplica un bloqueo temporal con orientación hacia el flujo de recuperación de contraseña. \
+      - Si el enlace ha caducado o ya se ha utilizado → se muestra un aviso con la opción de solicitar uno nuevo. \
+      - Si se solicitan enlaces con una frecuencia excesiva → se aplica una limitación temporal. \
       - Si la sesión expira durante un flujo activo → se muestra un aviso no intrusivo que permite retomar la sesión desde el punto en que se interrumpió.
     ],
-    [*Postcondiciones*],   [El usuario está autenticado. Las rutas protegidas del sistema son accesibles hasta que el token expire o el usuario cierre la sesión explícitamente.],
+    [*Postcondiciones*],   [El usuario está autenticado. Las rutas protegidas son accesibles hasta que la sesión caduque, el usuario la cierre o un administrador la revoque.],
   ),
   caption: [Ficha del caso de uso CU07 — Iniciar / cerrar sesión.],
 )

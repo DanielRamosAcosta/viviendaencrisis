@@ -3,21 +3,31 @@ graph LR
         gha["GitHub Actions"]
     end
 
-    subgraph scaleway["Scaleway"]
+    subgraph dns["Cloudflare DNS"]
+        cname["CNAME (DNS-only)"]
+    end
+
+    subgraph scaleway["Scaleway (fr-par)"]
         frontend["Serverless Container<br/>(Next.js)"]
-        api["Serverless Function<br/>(Hono)"]
-        mongo[("MongoDB<br/>(Managed Database)")]
+        api["Serverless Container<br/>(Hono)"]
+    end
+
+    subgraph atlas["MongoDB Atlas (AWS eu-west-3, París)"]
+        mongo[("MongoDB M0<br/>(clúster gratuito)")]
     end
 
     gha -->|despliegue| frontend
     gha -->|despliegue| api
+    cname -->|dominio propio| frontend
     frontend -->|HTTP / REST| api
-    api -->|conexión| mongo
+    api -->|TLS| mongo
 
     classDef cicd fill:#dbeafe,stroke:#3b82f6,color:#1e3a5f
     classDef host fill:#f1f5f9,stroke:#64748b,color:#0f172a
     classDef database fill:#d1fae5,stroke:#059669,color:#052e16
+    classDef dnsc fill:#fef3c7,stroke:#d97706,color:#451a03
 
     class gha cicd
     class frontend,api host
     class mongo database
+    class cname dnsc

@@ -49,12 +49,14 @@ El desarrollo del proyecto se estructura en cinco fases alineadas con las Prueba
         #list(
           [Scaffolding del monorepo y CI/CD],
           [Proceso ETL (_Extract, Transform, Load_)],
-          [Sistema de autenticación (JWT + roles)],
+          [Sistema de autenticación (enlace mágico + roles)],
           [Dashboard: evolución de precios y comparativas],
           [Mapas coropléticos interactivos],
+          [Panel de administración y gestión de usuarios (adelantado desde P4)],
           [Despliegue público de la beta],
+          [Inventario de recursos de terceros],
         )
-        *Entregables:* Versión beta pública con el núcleo funcional operativo (visualización de precios, mapas, autenticación).
+        *Entregables:* Versión beta pública con el núcleo funcional operativo (visualización de precios, mapas, autenticación, panel de administración).
       ],
 
       [*P4* --- Versión final],
@@ -62,7 +64,6 @@ El desarrollo del proyecto se estructura en cinco fases alineadas con las Prueba
       [90],
       [
         #list(
-          [Panel de administración y gestión de usuarios],
           [Pruebas con usuarios reales],
           [Evaluación de accesibilidad (WCAG 2.1 AA)],
           [Revisión de seguridad (OWASP Top 10)],
@@ -125,12 +126,12 @@ La @tabla:recursos-necesarios resume los recursos técnicos y herramientas previ
       [Biblioteca de enrutamiento para la API REST.],
 
       [Backend],
-      [MongoDB (Scaleway)],
+      [MongoDB (Atlas M0)],
       [Base de datos documental para almacenamiento de datos y reportes.],
 
       [Backend],
-      [JWT],
-      [Mecanismo de autenticación y gestión de sesiones.],
+      [Better Auth],
+      [Autenticación sin contraseña (enlace mágico) y gestión de sesiones.],
 
       [Infraestructura],
       [Docker],
@@ -142,7 +143,7 @@ La @tabla:recursos-necesarios resume los recursos técnicos y herramientas previ
 
       [Infraestructura],
       [Scaleway],
-      [Hospedaje _serverless_ del frontend y la API con energía 100% renovable.],
+      [Hospedaje del frontend y la API en _Serverless Containers_ con energía 100% renovable.],
 
       [Datos],
       [MIVAU / SERPAVI],
@@ -170,9 +171,9 @@ La @tabla:recursos-necesarios resume los recursos técnicos y herramientas previ
 
 === Priorización y dependencias
 
-La priorización de tareas sigue un criterio de producto mínimo viable (MVP). El MVP comprometido para este curso comprende tres bloques funcionales: la visualización interactiva de la evolución de precios de la vivienda, la gestión de usuarios con autenticación y roles, y el panel de administración de la plataforma. Estos tres bloques constituyen el alcance no negociable del proyecto y deben estar completamente operativos antes de la entrega de P4.
+La priorización de tareas sigue un criterio de producto mínimo viable (MVP). El MVP comprometido para este curso comprende tres bloques funcionales: la visualización interactiva de la evolución de precios de la vivienda, la gestión de usuarios con autenticación y roles, y el panel de administración de la plataforma. Estos tres bloques constituyen el alcance no negociable del proyecto; tras la replanificación de P3, los tres figuran en la versión beta y P4 se dedica a su validación y refinamiento.
 
-En cuanto a las dependencias técnicas, el proceso ETL de datos oficiales y el sistema de autenticación son dependencias bloqueantes que se abordan al inicio de P3: sin datos normalizados no es posible construir visualizaciones, y sin autenticación no es posible ofrecer funcionalidades diferenciadas por rol. Las visualizaciones temporales y los mapas coropléticos se desarrollan una vez establecida la canalización de datos, y el panel de administración se completa en P4 junto con la revisión de accesibilidad y seguridad.
+En cuanto a las dependencias técnicas, el proceso ETL de datos oficiales y el sistema de autenticación son dependencias bloqueantes que se abordan al inicio de P3: sin datos normalizados no es posible construir visualizaciones, y sin autenticación no es posible ofrecer funcionalidades diferenciadas por rol. Las visualizaciones temporales y los mapas coropléticos se desarrollan una vez establecida la canalización de datos, y el panel de administración, previsto inicialmente para P4, se adelantó a P3 por formar parte del MVP y de la lista de verificación de la entrega (véase la sección @sec:ejecucion-p3). La revisión de accesibilidad y seguridad permanece en P4.
 
 El sistema de reportes ciudadanos y el sistema de reseñas inmobiliarias quedan expresamente fuera del alcance comprometido del curso. Ambas funcionalidades se documentan como líneas de trabajo futuro (sección 4.2) y solo se abordarán si la ejecución del núcleo concluye con margen suficiente. En caso de desviación temporal, la jerarquía de descarte es: reportes ciudadanos > reseñas inmobiliarias > indicadores estadísticos derivados > visualizaciones complementarias. El desglose completo de tareas y sus dependencias puede consultarse en el @anexo:gantt-detallado.
 
@@ -220,3 +221,13 @@ La @tabla:riesgos identifica los principales riesgos del proyecto junto con su p
   ),
   caption: [Principales riesgos del proyecto y planes de contingencia asociados.],
 ) <tabla:riesgos>
+
+=== Seguimiento de la ejecución de P3 y replanificación <sec:ejecucion-p3>
+
+El diagrama de Gantt de esta memoria (@fig:gantt-planificacion y @anexo:gantt-detallado) conserva la planificación original, que sirve de referencia. Durante P3 la ejecución se reorganizó respecto a esa secuencia, y esta sección describe el cambio y su efecto sobre P4.
+
+La planificación original preveía una secuencia escalonada: _scaffolding_ y CI/CD, después ETL y autenticación, luego visualizaciones y, por último, el despliegue público. Para la fase de desarrollo se adoptó una replanificación deliberada: el trabajo se organizó en frentes paralelos —datos y ETL, API, _frontend_, CI/CD y despliegue, y documentación— con integración continua sobre la rama principal. Este esquema permitió avanzar de forma simultánea en todas las capas del sistema y validar su integración de forma temprana mediante las barreras automáticas descritas en la sección @sec:calidad-ci. Durante P3 el trabajo se desarrolló de forma sostenida a lo largo de todo el periodo: la primera semana se dedicó a los contratos de datos, el proceso ETL, la API, la autenticación y las barreras de integración continua; a mediados de mes se realizó el despliegue; después se incorporaron las visualizaciones y, finalmente, los indicadores complementarios, el informe de calidad y la documentación. Las pruebas con usuarios reales se mantienen en P4, conforme a lo previsto en la tabla de fases.
+
+En el marco de esta replanificación se incorporaron tres cambios de alcance y diseño. El panel de administración y la gestión de usuarios, previstos para P4, se adelantaron a P3 por ser parte del MVP y de la lista de verificación. Se revisaron las decisiones de infraestructura por razones de coste (sección @sec:decisiones-infra). Se incorporó el inventario de recursos de terceros que exige el enunciado (@anexo:recursos-terceros).
+
+El impacto sobre P4 (6 de diciembre a 5 de enero) es acotado. La fase conserva la auditoría de accesibilidad WCAG 2.1 AA, el refuerzo de seguridad conforme a OWASP, el pulido de la interfaz, las pruebas con usuarios, la memoria final y la presentación. El tiempo que estaba previsto para el panel de administración se reasigna a consolidar y validar lo construido en P3. Si el calendario lo exige, se aplica la jerarquía de descarte descrita en la sección anterior para preservar el núcleo del MVP.
