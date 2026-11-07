@@ -20,3 +20,6 @@ coverage/
 test-results/
 playwright-report/
 .claude/worktrees/
+
+# ETL raw downloads (regenerable with `pnpm --filter @viviendaencrisis/etl extract`)
+data/raw/

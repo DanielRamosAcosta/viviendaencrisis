@@ -1,0 +1,602 @@
+{
+  "generatedAt": "2026-12-05T14:45:41.059Z",
+  "contract": "price_series unique key: (geoCode, indicator, unit, periodicity, year, period, source)",
+  "totals": {
+    "price_series": 95262,
+    "geodata": 8210,
+    "geodataByLevel": {
+      "country": 1,
+      "region": 19,
+      "province": 52,
+      "municipality": 8138
+    }
+  },
+  "yearRange": {
+    "min": 1995,
+    "max": 2026
+  },
+  "series": [
+    {
+      "indicator": "household_income",
+      "unit": "eur_year",
+      "periodicity": "A",
+      "source": "INE",
+      "dataset": "ine-adrh",
+      "level": "country",
+      "count": 4,
+      "minYear": 2021,
+      "maxYear": 2024,
+      "lastPeriod": "2024",
+      "territories": 1
+    },
+    {
+      "indicator": "household_income",
+      "unit": "eur_year",
+      "periodicity": "A",
+      "source": "INE",
+      "dataset": "ine-adrh",
+      "level": "province",
+      "count": 508,
+      "minYear": 2015,
+      "maxYear": 2024,
+      "lastPeriod": "2024",
+      "territories": 52
+    },
+    {
+      "indicator": "household_income",
+      "unit": "eur_year",
+      "periodicity": "A",
+      "source": "INE",
+      "dataset": "ine-adrh",
+      "level": "region",
+      "count": 179,
+      "minYear": 2015,
+      "maxYear": 2024,
+      "lastPeriod": "2024",
+      "territories": 19
+    },
+    {
+      "indicator": "hpi",
+      "unit": "index",
+      "periodicity": "Q",
+      "source": "INE",
+      "dataset": "ine-ipv-25171",
+      "level": "country",
+      "count": 76,
+      "minYear": 2007,
+      "maxYear": 2025,
+      "lastPeriod": "2025-Q4",
+      "territories": 1
+    },
+    {
+      "indicator": "hpi",
+      "unit": "index",
+      "periodicity": "Q",
+      "source": "INE",
+      "dataset": "ine-ipv-25171",
+      "level": "region",
+      "count": 1444,
+      "minYear": 2007,
+      "maxYear": 2025,
+      "lastPeriod": "2025-Q4",
+      "territories": 19
+    },
+    {
+      "indicator": "sale",
+      "unit": "eur_m2",
+      "periodicity": "Q",
+      "source": "MIVAU",
+      "dataset": "mivau-valor-tasado",
+      "level": "country",
+      "count": 126,
+      "minYear": 1995,
+      "maxYear": 2026,
+      "lastPeriod": "2026-Q2",
+      "territories": 1
+    },
+    {
+      "indicator": "sale",
+      "unit": "eur_m2",
+      "periodicity": "Q",
+      "source": "MIVAU",
+      "dataset": "mivau-valor-tasado",
+      "level": "province",
+      "count": 6463,
+      "minYear": 1995,
+      "maxYear": 2026,
+      "lastPeriod": "2026-Q2",
+      "territories": 52
+    },
+    {
+      "indicator": "sale",
+      "unit": "eur_m2",
+      "periodicity": "Q",
+      "source": "MIVAU",
+      "dataset": "mivau-valor-tasado",
+      "level": "region",
+      "count": 2321,
+      "minYear": 1995,
+      "maxYear": 2026,
+      "lastPeriod": "2026-Q2",
+      "territories": 19
+    },
+    {
+      "indicator": "sale",
+      "unit": "eur_m2",
+      "periodicity": "Q",
+      "source": "MIVAU",
+      "dataset": "mivau-valor-tasado-mun",
+      "level": "municipality",
+      "count": 24861,
+      "minYear": 2005,
+      "maxYear": 2026,
+      "lastPeriod": "2026-Q2",
+      "territories": 306
+    },
+    {
+      "indicator": "rent",
+      "unit": "eur_m2",
+      "periodicity": "A",
+      "source": "MIVAU",
+      "dataset": "serpavi",
+      "level": "municipality",
+      "count": 28716,
+      "minYear": 2011,
+      "maxYear": 2024,
+      "lastPeriod": "2024",
+      "territories": 2616
+    },
+    {
+      "indicator": "rent",
+      "unit": "eur_m2",
+      "periodicity": "A",
+      "source": "MIVAU",
+      "dataset": "serpavi",
+      "level": "province",
+      "count": 681,
+      "minYear": 2011,
+      "maxYear": 2024,
+      "lastPeriod": "2024",
+      "territories": 52
+    },
+    {
+      "indicator": "rent",
+      "unit": "eur_m2",
+      "periodicity": "A",
+      "source": "MIVAU",
+      "dataset": "serpavi",
+      "level": "region",
+      "count": 243,
+      "minYear": 2011,
+      "maxYear": 2024,
+      "lastPeriod": "2024",
+      "territories": 19
+    },
+    {
+      "indicator": "rent",
+      "unit": "eur_month",
+      "periodicity": "A",
+      "source": "MIVAU",
+      "dataset": "serpavi",
+      "level": "municipality",
+      "count": 28716,
+      "minYear": 2011,
+      "maxYear": 2024,
+      "lastPeriod": "2024",
+      "territories": 2616
+    },
+    {
+      "indicator": "rent",
+      "unit": "eur_month",
+      "periodicity": "A",
+      "source": "MIVAU",
+      "dataset": "serpavi",
+      "level": "province",
+      "count": 681,
+      "minYear": 2011,
+      "maxYear": 2024,
+      "lastPeriod": "2024",
+      "territories": 52
+    },
+    {
+      "indicator": "rent",
+      "unit": "eur_month",
+      "periodicity": "A",
+      "source": "MIVAU",
+      "dataset": "serpavi",
+      "level": "region",
+      "count": 243,
+      "minYear": 2011,
+      "maxYear": 2024,
+      "lastPeriod": "2024",
+      "territories": 19
+    }
+  ],
+  "geometries": {
+    "source": "IGN EGRN municipal boundaries 2020-10-21 (via MIVAU), CC BY 4.0",
+    "overviewToleranceMeters": 200,
+    "detailToleranceMeters": 40,
+    "files": {
+      "regions.topojson": {
+        "features": 19,
+        "bytes": 131256,
+        "droppedCodes": []
+      },
+      "provinces.topojson": {
+        "features": 52,
+        "bytes": 194923,
+        "droppedCodes": []
+      },
+      "municipalities.topojson": {
+        "features": 8131,
+        "bytes": 2705396,
+        "droppedCodes": []
+      },
+      "municipalities/01.topojson": {
+        "features": 51,
+        "bytes": 61670,
+        "droppedCodes": []
+      },
+      "municipalities/02.topojson": {
+        "features": 87,
+        "bytes": 99702,
+        "droppedCodes": []
+      },
+      "municipalities/03.topojson": {
+        "features": 141,
+        "bytes": 102511,
+        "droppedCodes": []
+      },
+      "municipalities/04.topojson": {
+        "features": 103,
+        "bytes": 106080,
+        "droppedCodes": []
+      },
+      "municipalities/05.topojson": {
+        "features": 248,
+        "bytes": 187827,
+        "droppedCodes": []
+      },
+      "municipalities/06.topojson": {
+        "features": 165,
+        "bytes": 214897,
+        "droppedCodes": []
+      },
+      "municipalities/07.topojson": {
+        "features": 67,
+        "bytes": 107857,
+        "droppedCodes": []
+      },
+      "municipalities/08.topojson": {
+        "features": 311,
+        "bytes": 239028,
+        "droppedCodes": []
+      },
+      "municipalities/09.topojson": {
+        "features": 371,
+        "bytes": 264499,
+        "droppedCodes": []
+      },
+      "municipalities/10.topojson": {
+        "features": 223,
+        "bytes": 247888,
+        "droppedCodes": []
+      },
+      "municipalities/11.topojson": {
+        "features": 45,
+        "bytes": 74152,
+        "droppedCodes": []
+      },
+      "municipalities/12.topojson": {
+        "features": 135,
+        "bytes": 107821,
+        "droppedCodes": []
+      },
+      "municipalities/13.topojson": {
+        "features": 102,
+        "bytes": 146540,
+        "droppedCodes": []
+      },
+      "municipalities/14.topojson": {
+        "features": 77,
+        "bytes": 133395,
+        "droppedCodes": []
+      },
+      "municipalities/15.topojson": {
+        "features": 93,
+        "bytes": 151414,
+        "droppedCodes": []
+      },
+      "municipalities/16.topojson": {
+        "features": 238,
+        "bytes": 192058,
+        "droppedCodes": []
+      },
+      "municipalities/17.topojson": {
+        "features": 221,
+        "bytes": 172208,
+        "droppedCodes": []
+      },
+      "municipalities/18.topojson": {
+        "features": 174,
+        "bytes": 182031,
+        "droppedCodes": []
+      },
+      "municipalities/19.topojson": {
+        "features": 288,
+        "bytes": 219256,
+        "droppedCodes": []
+      },
+      "municipalities/20.topojson": {
+        "features": 88,
+        "bytes": 70090,
+        "droppedCodes": []
+      },
+      "municipalities/21.topojson": {
+        "features": 80,
+        "bytes": 115460,
+        "droppedCodes": []
+      },
+      "municipalities/22.topojson": {
+        "features": 202,
+        "bytes": 204844,
+        "droppedCodes": []
+      },
+      "municipalities/23.topojson": {
+        "features": 97,
+        "bytes": 151194,
+        "droppedCodes": []
+      },
+      "municipalities/24.topojson": {
+        "features": 211,
+        "bytes": 189948,
+        "droppedCodes": []
+      },
+      "municipalities/25.topojson": {
+        "features": 231,
+        "bytes": 214521,
+        "droppedCodes": []
+      },
+      "municipalities/26.topojson": {
+        "features": 174,
+        "bytes": 123503,
+        "droppedCodes": []
+      },
+      "municipalities/27.topojson": {
+        "features": 67,
+        "bytes": 102723,
+        "droppedCodes": []
+      },
+      "municipalities/28.topojson": {
+        "features": 179,
+        "bytes": 157555,
+        "droppedCodes": []
+      },
+      "municipalities/29.topojson": {
+        "features": 103,
+        "bytes": 113900,
+        "droppedCodes": []
+      },
+      "municipalities/30.topojson": {
+        "features": 45,
+        "bytes": 65783,
+        "droppedCodes": []
+      },
+      "municipalities/31.topojson": {
+        "features": 272,
+        "bytes": 208600,
+        "droppedCodes": []
+      },
+      "municipalities/32.topojson": {
+        "features": 92,
+        "bytes": 98886,
+        "droppedCodes": []
+      },
+      "municipalities/33.topojson": {
+        "features": 78,
+        "bytes": 125523,
+        "droppedCodes": []
+      },
+      "municipalities/34.topojson": {
+        "features": 191,
+        "bytes": 153109,
+        "droppedCodes": []
+      },
+      "municipalities/35.topojson": {
+        "features": 34,
+        "bytes": 68777,
+        "droppedCodes": []
+      },
+      "municipalities/36.topojson": {
+        "features": 61,
+        "bytes": 87917,
+        "droppedCodes": []
+      },
+      "municipalities/37.topojson": {
+        "features": 362,
+        "bytes": 292264,
+        "droppedCodes": []
+      },
+      "municipalities/38.topojson": {
+        "features": 54,
+        "bytes": 74400,
+        "droppedCodes": []
+      },
+      "municipalities/39.topojson": {
+        "features": 102,
+        "bytes": 97695,
+        "droppedCodes": []
+      },
+      "municipalities/40.topojson": {
+        "features": 209,
+        "bytes": 145828,
+        "droppedCodes": []
+      },
+      "municipalities/41.topojson": {
+        "features": 106,
+        "bytes": 144195,
+        "droppedCodes": []
+      },
+      "municipalities/42.topojson": {
+        "features": 183,
+        "bytes": 128223,
+        "droppedCodes": []
+      },
+      "municipalities/43.topojson": {
+        "features": 184,
+        "bytes": 151118,
+        "droppedCodes": []
+      },
+      "municipalities/44.topojson": {
+        "features": 236,
+        "bytes": 194300,
+        "droppedCodes": []
+      },
+      "municipalities/45.topojson": {
+        "features": 204,
+        "bytes": 201910,
+        "droppedCodes": []
+      },
+      "municipalities/46.topojson": {
+        "features": 266,
+        "bytes": 184638,
+        "droppedCodes": []
+      },
+      "municipalities/47.topojson": {
+        "features": 225,
+        "bytes": 167300,
+        "droppedCodes": []
+      },
+      "municipalities/48.topojson": {
+        "features": 112,
+        "bytes": 82875,
+        "droppedCodes": []
+      },
+      "municipalities/49.topojson": {
+        "features": 248,
+        "bytes": 174254,
+        "droppedCodes": []
+      },
+      "municipalities/50.topojson": {
+        "features": 293,
+        "bytes": 235460,
+        "droppedCodes": []
+      },
+      "municipalities/51.topojson": {
+        "features": 1,
+        "bytes": 2668,
+        "droppedCodes": []
+      },
+      "municipalities/52.topojson": {
+        "features": 1,
+        "bytes": 1326,
+        "droppedCodes": []
+      }
+    },
+    "municipalitiesWithoutGeometry": [
+      "36011",
+      "15026",
+      "36012",
+      "12066",
+      "15063",
+      "17122",
+      "48916"
+    ]
+  },
+  "population": {
+    "source": "INE municipal register (table 29005)",
+    "year": 2026,
+    "aggregation": "province/region/ES = sum of municipalities"
+  },
+  "unmatchedLabels": {
+    "mivau-valor-tasado": [],
+    "mivau-valor-tasado-mun": []
+  },
+  "droppedOrphanGeoCodes": [],
+  "downloads": {
+    "mivau-valor-tasado": {
+      "url": "https://cdn.transportes.gob.es/estadistica/BoletinOnline2/35101000.xls",
+      "file": "mivau/35101000.xls",
+      "downloadedAt": "2026-12-05T12:53:16.582Z",
+      "bytes": 236032,
+      "sha256": "a5999820279a86fdb4aae386ec914939db12d9fef7ba6e5715e0a062a0b72501"
+    },
+    "mivau-valor-tasado-municipios": {
+      "url": "https://cdn.transportes.gob.es/estadistica/BoletinOnline2/35103500.xls",
+      "file": "mivau/35103500.xls",
+      "downloadedAt": "2026-12-05T12:53:17.498Z",
+      "bytes": 4024320,
+      "sha256": "e85101b09adf46a382b5a92a7f62f0ef636432c45fc8e4cee700313c5269ad26"
+    },
+    "serpavi": {
+      "url": "https://cdn.mivau.gob.es/portal-web-mivau/vivienda/serpavi/2026-03_09_bd_SERPAVI_2011-2024%20-%20DEFINITIVO%20WEB_v2.xlsx",
+      "file": "mivau/serpavi_2011-2024.xlsx",
+      "downloadedAt": "2026-12-05T12:53:30.070Z",
+      "bytes": 71155784,
+      "sha256": "f00ca4d7f27d23f811b229d97e65e3854c4563f8a5f3f16afdb023e326226ce9"
+    },
+    "ine-ipv-25171": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/25171?tip=AM&nult=200",
+      "file": "ine/ipv_25171.json",
+      "downloadedAt": "2026-12-05T12:53:31.206Z",
+      "bytes": 2106021,
+      "sha256": "33f817f1ddecd61d7435f31381efdc58afdd8a935a4296bbda5fb18741d84ad7"
+    },
+    "ine-adrh-53689": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/53689?tip=AM&nult=30",
+      "file": "ine/adrh_53689.json",
+      "downloadedAt": "2026-12-05T12:53:31.721Z",
+      "bytes": 774229,
+      "sha256": "80b6a5e2651cad10a2382ccc951dd2d1446c106489a5a5f904d9f1c4744f4dbc"
+    },
+    "ine-padron-ccaa-2853": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/2853?tip=AM&nult=1&tv=18:451",
+      "file": "ine/padron_ccaa_2853.json",
+      "downloadedAt": "2026-12-05T12:53:31.961Z",
+      "bytes": 12395,
+      "sha256": "4edf9894892fa057f96dbac516e7751fdac3761f173e8221ec172ee9d61a4f2f"
+    },
+    "ine-padron-provincias-2852": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/2852?tip=AM&nult=1&tv=18:451",
+      "file": "ine/padron_provincias_2852.json",
+      "downloadedAt": "2026-12-05T12:53:32.380Z",
+      "bytes": 31003,
+      "sha256": "dea60b33d9f7e5c0eb9db9784305bf84e87cb7b207245e1e8a8ca94299e92c90"
+    },
+    "ine-padron-municipios-29005": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29005?tip=AM&nult=1&tv=18:451",
+      "file": "ine/padron_municipios_29005.json",
+      "downloadedAt": "2026-12-05T12:53:36.000Z",
+      "bytes": 4841547,
+      "sha256": "32a857729f82981435e950161ca78723ad1979537c67c8a7d203ac87bcafcc5e"
+    },
+    "ine-census-regions-2853": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/2853?tip=AM&nult=1&tv=18:451",
+      "file": "ine/census_regions_2853.json",
+      "downloadedAt": "2026-12-05T14:45:06.207Z",
+      "bytes": 12395,
+      "sha256": "4edf9894892fa057f96dbac516e7751fdac3761f173e8221ec172ee9d61a4f2f"
+    },
+    "ine-census-provinces-2852": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/2852?tip=AM&nult=1&tv=18:451",
+      "file": "ine/census_provinces_2852.json",
+      "downloadedAt": "2026-12-05T14:45:06.648Z",
+      "bytes": 31003,
+      "sha256": "dea60b33d9f7e5c0eb9db9784305bf84e87cb7b207245e1e8a8ca94299e92c90"
+    },
+    "ine-census-municipalities-29005": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29005?tip=AM&nult=1&tv=18:451",
+      "file": "ine/census_municipalities_29005.json",
+      "downloadedAt": "2026-12-05T14:45:10.340Z",
+      "bytes": 4841547,
+      "sha256": "32a857729f82981435e950161ca78723ad1979537c67c8a7d203ac87bcafcc5e"
+    },
+    "ign-municipalities": {
+      "url": "https://cdn.mivau.gob.es/portal-web-mivau/vivienda/serpavi/EGRN_Municipios_WM_20201021.zip",
+      "file": "ign/EGRN_Municipios_WM_20201021.zip",
+      "downloadedAt": "2026-12-05T14:45:17.870Z",
+      "bytes": 42737626,
+      "sha256": "b2dcf190378c8cbda24cdd77d1052cf8dada8532c97b596d94a729e7bcbb0ff1"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "@viviendaencrisis/etl",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "ETL pipeline: downloads Spanish open housing data (MIVAU, INE, IGN), normalizes it and loads it into MongoDB",
+  "scripts": {
+    "extract": "tsx src/extract.ts",
+    "transform": "tsx --max-old-space-size=4096 src/transform.ts",
+    "load": "tsx src/load.ts",
+    "etl": "pnpm run extract && pnpm run transform && pnpm run load",
+    "test": "vitest run",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@viviendaencrisis/shared": "workspace:*",
+    "mapshaper": "^0.6.121",
+    "mongodb": "^6.20.0",
+    "polygon-clipping": "^0.15.7",
+    "topojson-client": "^3.1.0",
+    "xlsx": "0.18.5"
+  },
+  "devDependencies": {
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^22.15.0",
+    "@types/topojson-client": "^3.1.5",
+    "@types/topojson-specification": "^1.0.5",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0"
+  }
+}
