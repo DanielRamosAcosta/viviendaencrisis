@@ -10,6 +10,7 @@ import { geoRoutes } from "./routes/geo";
 import { pricesRoutes } from "./routes/prices";
 import { authRoutes } from "./routes/auth";
 import { usersRoutes } from "./routes/users";
+import { webOrigins } from "./auth/auth";
 
 export const createApp = (env: Env) => {
   const app = new Hono<AppEnv>();
@@ -19,7 +20,11 @@ export const createApp = (env: Env) => {
   app.use(
     "/api/*",
     cors({
-      origin: env.CORS_ORIGINS.split(",").map((s) => s.trim()),
+      // Session cookie is sent cross-origin from the web app: credentials + explicit origins (never "*")
+      origin: [
+        ...new Set([...env.CORS_ORIGINS.split(",").map((s) => s.trim()), ...webOrigins(env)]),
+      ],
+      credentials: true,
       allowHeaders: ["Content-Type", "Authorization"],
       allowMethods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
       maxAge: 600,
