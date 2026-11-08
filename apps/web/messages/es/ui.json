@@ -1,0 +1,18 @@
+{
+  "breadcrumbsLabel": "Ruta de navegación",
+  "home": "Inicio",
+  "chartData": "Ver los datos del gráfico en una tabla",
+  "trendUp": "Sube",
+  "trendDown": "Baja",
+  "trendFlat": "Sin cambios",
+  "loading": "Cargando…",
+  "required": "obligatorio",
+  "noData": "Sin datos",
+  "source": "Fuente: {source}",
+  "notice": {
+    "info": "Información",
+    "success": "Hecho",
+    "warning": "Atención",
+    "error": "Error"
+  }
+}

@@ -2,5 +2,10 @@
   "about": "Open data observatory on housing in Spain. Master's thesis, UOC.",
   "sources": "Data: Ministry of Housing and Urban Agenda, INE and IGN.",
   "methodology": "Sources and methodology",
-  "privacy": "Privacy"
+  "privacy": "Privacy",
+  "slogan": "Housing is a right. So is data.",
+  "sitemapLabel": "Sitemap",
+  "legalLabel": "Legal",
+  "license": "Open source. Data reused from official public sources.",
+  "sourceCode": "Source code"
 }

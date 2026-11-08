@@ -1,0 +1,43 @@
+.card {
+  position: relative;
+  padding: var(--space-6);
+  border: var(--border-medium) solid var(--color-black);
+  border-radius: var(--radius);
+}
+
+.paper {
+  background: var(--color-offwhite);
+  color: var(--color-black);
+}
+
+.ink {
+  background: var(--color-black);
+  color: var(--color-cream);
+}
+.ink a {
+  color: var(--color-cream);
+}
+
+.red {
+  background: var(--color-red);
+  border-color: var(--color-red);
+  color: var(--color-offwhite);
+}
+.red a {
+  color: var(--color-offwhite);
+}
+
+.wedge::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--border-medium) * -1);
+  right: calc(var(--border-medium) * -1);
+  width: 3.25rem;
+  height: 3.25rem;
+  background: var(--color-red);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  pointer-events: none;
+}
+.red.wedge::after {
+  background: var(--color-black);
+}

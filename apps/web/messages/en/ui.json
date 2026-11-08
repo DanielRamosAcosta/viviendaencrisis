@@ -1,0 +1,18 @@
+{
+  "breadcrumbsLabel": "Breadcrumb",
+  "home": "Home",
+  "chartData": "Show chart data as a table",
+  "trendUp": "Up",
+  "trendDown": "Down",
+  "trendFlat": "No change",
+  "loading": "Loading…",
+  "required": "required",
+  "noData": "No data",
+  "source": "Source: {source}",
+  "notice": {
+    "info": "Information",
+    "success": "Done",
+    "warning": "Warning",
+    "error": "Error"
+  }
+}

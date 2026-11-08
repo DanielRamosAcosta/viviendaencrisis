@@ -2,5 +2,10 @@
   "about": "Observatorio de datos abiertos sobre vivienda en España. Trabajo Final de Máster, UOC.",
   "sources": "Datos: Ministerio de Vivienda y Agenda Urbana, INE e IGN.",
   "methodology": "Fuentes y metodología",
-  "privacy": "Privacidad"
+  "privacy": "Privacidad",
+  "slogan": "La vivienda es un derecho. Los datos, también.",
+  "sitemapLabel": "Mapa del sitio",
+  "legalLabel": "Legal",
+  "license": "Código abierto. Datos reutilizados de fuentes públicas oficiales.",
+  "sourceCode": "Código fuente"
 }

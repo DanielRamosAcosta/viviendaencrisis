@@ -8,6 +8,8 @@
   --color-gray: #3d3d3d;
   --color-gray-light: #8a8378;
   --color-focus: #cc0000;
+  /* red lifted for AA text contrast on black backgrounds */
+  --color-red-on-ink: #ff5a4d;
 
   --font-display: var(--font-oswald), "Oswald", "Arial Narrow", sans-serif;
   --font-heading: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
@@ -27,6 +29,61 @@
   --space-16: 4rem;
   --content-max: 1200px;
 
+  /* semantic aliases (prefer these in new components) */
+  --surface-paper: var(--color-cream);
+  --surface-card: var(--color-offwhite);
+  --surface-ink: var(--color-black);
+  --text-ink: var(--color-black);
+  --text-muted: var(--color-gray);
+  --text-on-ink: var(--color-cream);
+  --accent: var(--color-red);
+  --accent-strong: var(--color-red-dark);
+  --rule: var(--color-black);
+  --success: #1d5e2f;
+  --warning: #7a4b00;
+
+  /* type scale (1.25 minor third on body, display jumps for posters) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --text-3xl: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);
+  --text-4xl: clamp(2.25rem, 1.5rem + 3.4vw, 4rem);
+  --text-display: clamp(2.75rem, 1.6rem + 5.4vw, 6rem);
+  --text-number: clamp(2.5rem, 1.8rem + 3vw, 4.25rem);
+  --leading-tight: 1;
+  --leading-snug: 1.15;
+  --leading-body: 1.6;
+  --tracking-display: 0.02em;
+  --tracking-label: 0.1em;
+  --measure: 68ch;
+
+  --space-5: 1.25rem;
+  --space-10: 2.5rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+
+  /* textures: tiny inline SVG noise (≈0.4 KB) and CSS halftone, no bitmaps */
+  --texture-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1 0 0 0 0 .08 0 0 0 0 .05 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --texture-fibers: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='3' seed='7'/><feColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .16 0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  --halftone-ink: radial-gradient(circle at center, rgb(26 26 26 / 0.85) 0 1.1px, transparent 1.6px)
+    0 0 / 7px 7px;
+  --halftone-red: radial-gradient(circle at center, rgb(204 0 0 / 0.9) 0 1.4px, transparent 2px) 0
+    0 / 8px 8px;
+  --halftone-cream: radial-gradient(
+      circle at center,
+      rgb(245 230 200 / 0.35) 0 1.1px,
+      transparent 1.6px
+    )
+    0 0 / 7px 7px;
+
   /* choropleth scale: cream (low) -> red (high) */
   --scale-0: #f5e6c8;
   --scale-1: #ecc3a0;
@@ -44,11 +101,23 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+  accent-color: var(--color-red);
+  scrollbar-color: var(--color-black) var(--color-cream);
+}
+
+::selection {
+  background: var(--color-black);
+  color: var(--color-cream);
 }
 
 body {
   margin: 0;
-  background: var(--color-cream);
+  background-color: var(--color-cream);
+  background-image: var(--texture-grain), var(--texture-fibers);
+  background-size:
+    160px 160px,
+    420px 420px;
   color: var(--color-black);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -65,10 +134,15 @@ h2 {
   margin: 0 0 var(--space-4);
 }
 h1 {
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: var(--text-4xl);
+  text-wrap: balance;
 }
 h2 {
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-size: var(--text-3xl);
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
 }
 h3,
 h4 {
@@ -78,8 +152,9 @@ h4 {
 }
 
 a {
-  color: var(--color-red);
-  text-underline-offset: 3px;
+  color: var(--color-red-dark);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 0.08em;
 }
 a:hover {
   color: var(--color-black);
@@ -92,6 +167,46 @@ a:hover {
 
 table {
   border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* Reading column for long-form content (methodology, privacy, FAQ). */
+.prose {
+  max-width: var(--measure);
+  font-size: var(--text-lg);
+  line-height: var(--leading-body);
+}
+.prose > * + * {
+  margin-top: var(--space-4);
+}
+.prose h2 {
+  margin-top: var(--space-12);
+  font-size: var(--text-2xl);
+}
+.prose h3 {
+  margin-top: var(--space-8);
+}
+.prose ul,
+.prose ol {
+  padding-left: var(--space-6);
+}
+.prose li + li {
+  margin-top: var(--space-2);
+}
+
+/* Decorative texture helpers (aria-hidden elements only). */
+.halftone-ink {
+  background: var(--halftone-ink);
+}
+.halftone-red {
+  background: var(--halftone-red);
+}
+.tabular {
   font-variant-numeric: tabular-nums;
 }
 

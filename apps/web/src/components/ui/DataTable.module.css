@@ -1,0 +1,76 @@
+.wrapper {
+  width: 100%;
+}
+
+.scroll {
+  overflow-x: auto;
+  border: var(--border-medium) solid var(--color-black);
+  background: var(--color-offwhite);
+}
+.scroll:focus-visible {
+  outline: 3px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+.table {
+  width: 100%;
+  min-width: max-content;
+  font-size: var(--text-sm);
+}
+
+.caption {
+  padding: var(--space-3) var(--space-4);
+  caption-side: top;
+  text-align: left;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--text-base);
+  background: var(--color-cream);
+  border-bottom: var(--border-medium) solid var(--color-black);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-4);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgb(26 26 26 / 0.18);
+}
+
+.table thead th {
+  background: var(--color-black);
+  color: var(--color-cream);
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-bottom: var(--border-thick) solid var(--color-red);
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+.table tbody tr:hover {
+  background: rgb(204 0 0 / 0.06);
+}
+
+.num {
+  text-align: right !important;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.empty {
+  padding: var(--space-6) var(--space-4) !important;
+  text-align: center !important;
+  color: var(--text-muted);
+}
+
+.footnote {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}

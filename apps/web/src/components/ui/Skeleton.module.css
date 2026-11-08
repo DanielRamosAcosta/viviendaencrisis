@@ -1,0 +1,33 @@
+.root {
+  display: block;
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.skeleton {
+  display: block;
+  background-color: rgb(26 26 26 / 0.08);
+  background-image: var(--halftone-ink);
+  background-blend-mode: multiply;
+  opacity: 0.35;
+  animation: pulse 1.4s var(--ease-out) infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

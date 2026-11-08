@@ -1,0 +1,28 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.15rem var(--space-2);
+  border: var(--border-medium) solid var(--color-black);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.outline {
+  background: transparent;
+  color: var(--color-black);
+}
+.ink {
+  background: var(--color-black);
+  color: var(--color-cream);
+}
+.red {
+  background: var(--color-red);
+  border-color: var(--color-red);
+  color: var(--color-offwhite);
+}
