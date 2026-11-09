@@ -1,0 +1,32 @@
+/* Matches the navbar link look (Navbar.module.css .account a) for the sign-out <button>. */
+.navButton {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-cream);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: var(--space-2) 0;
+  cursor: pointer;
+}
+.navButton:hover:not(:disabled) {
+  border-bottom-color: var(--color-red);
+  color: var(--color-offwhite);
+}
+.navButton:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+/* Reserves the width of "Entrar" while the session loads (avoids layout shift). */
+.placeholder {
+  display: inline-block;
+  min-width: 4.5rem;
+  min-height: 2.5rem;
+}
+.error {
+  color: var(--color-red-dark);
+  font-size: 0.875rem;
+  font-weight: 600;
+}

@@ -1,0 +1,46 @@
+{
+  "metaTitle": "My account",
+  "title": "My account",
+  "lead": "Manage your profile and session.",
+  "profile": {
+    "title": "Profile",
+    "nameLabel": "Display name",
+    "nameHint": "Between 2 and 60 characters.",
+    "nameInvalid": "The name must be between 2 and 60 characters.",
+    "save": "Save changes",
+    "saving": "Saving…",
+    "saved": "Profile updated."
+  },
+  "session": {
+    "title": "Session",
+    "email": "Email",
+    "role": "Role",
+    "memberSince": "Account created",
+    "expires": "Session expires",
+    "roles": {
+      "user": "Registered user",
+      "admin": "Administrator"
+    },
+    "adminLink": "Go to the admin panel"
+  },
+  "danger": {
+    "title": "Delete account",
+    "body": "Your account and all your sessions will be deleted. This cannot be undone. The observatory's open data remains available without an account.",
+    "action": "Delete my account",
+    "confirmTitle": "Delete your account?",
+    "confirmBody": "You are about to permanently delete the account {email}.",
+    "confirm": "Yes, delete permanently",
+    "cancel": "Cancel",
+    "deleting": "Deleting…"
+  },
+  "privacy": "See how we process your data in the <link>privacy policy</link>.",
+  "errors": {
+    "unauthorized": "Your session has expired. Sign in again.",
+    "forbidden": "You are not allowed to do this.",
+    "notFound": "We could not find the account.",
+    "validation": "Check the form fields.",
+    "last_admin": "You cannot delete the only admin account. Appoint another admin first.",
+    "self_demotion": "You cannot remove your own admin role.",
+    "generic": "Something went wrong. Try again in a few minutes."
+  }
+}

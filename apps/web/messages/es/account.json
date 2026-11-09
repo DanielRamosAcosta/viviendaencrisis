@@ -1,0 +1,46 @@
+{
+  "metaTitle": "Mi cuenta",
+  "title": "Mi cuenta",
+  "lead": "Gestiona tu perfil y tu sesión.",
+  "profile": {
+    "title": "Perfil",
+    "nameLabel": "Nombre visible",
+    "nameHint": "Entre 2 y 60 caracteres.",
+    "nameInvalid": "El nombre debe tener entre 2 y 60 caracteres.",
+    "save": "Guardar cambios",
+    "saving": "Guardando…",
+    "saved": "Perfil actualizado."
+  },
+  "session": {
+    "title": "Sesión",
+    "email": "Correo",
+    "role": "Rol",
+    "memberSince": "Cuenta creada",
+    "expires": "La sesión caduca",
+    "roles": {
+      "user": "Usuario registrado",
+      "admin": "Administración"
+    },
+    "adminLink": "Ir al panel de administración"
+  },
+  "danger": {
+    "title": "Eliminar cuenta",
+    "body": "Se borrarán tu cuenta y todas tus sesiones. Esta acción no se puede deshacer. Los datos abiertos del observatorio siguen disponibles sin cuenta.",
+    "action": "Eliminar mi cuenta",
+    "confirmTitle": "¿Eliminar tu cuenta?",
+    "confirmBody": "Vas a eliminar la cuenta {email} de forma permanente.",
+    "confirm": "Sí, eliminar definitivamente",
+    "cancel": "Cancelar",
+    "deleting": "Eliminando…"
+  },
+  "privacy": "Consulta cómo tratamos tus datos en la <link>política de privacidad</link>.",
+  "errors": {
+    "unauthorized": "Tu sesión ha caducado. Vuelve a entrar.",
+    "forbidden": "No tienes permiso para esta acción.",
+    "notFound": "No hemos encontrado la cuenta.",
+    "validation": "Revisa los datos del formulario.",
+    "last_admin": "No puedes eliminar la única cuenta de administración. Nombra antes a otra persona administradora.",
+    "self_demotion": "No puedes quitarte tu propio rol de administración.",
+    "generic": "Algo ha fallado. Inténtalo de nuevo en unos minutos."
+  }
+}

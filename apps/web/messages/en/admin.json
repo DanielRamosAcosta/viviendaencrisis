@@ -1,0 +1,104 @@
+{
+  "metaTitle": "Administration",
+  "title": "Administration",
+  "lead": "Observatory overview and account management.",
+  "subnav": {
+    "label": "Admin sections",
+    "dashboard": "Overview",
+    "users": "Users"
+  },
+  "stats": {
+    "usersTitle": "Accounts",
+    "dataTitle": "Data",
+    "total": "Registered users",
+    "admins": "Admins",
+    "banned": "Banned",
+    "last7d": "Sign-ups last 7 days",
+    "zones": "Geographic zones",
+    "observations": "Price observations",
+    "lastLoad": "Last data load",
+    "never": "No loads yet",
+    "manageUsers": "Manage users"
+  },
+  "users": {
+    "metaTitle": "User management",
+    "title": "Users",
+    "searchLabel": "Search by name or email",
+    "roleLabel": "Role",
+    "roleAll": "All",
+    "search": "Search",
+    "clear": "Clear",
+    "caption": "Registered users ({total} in total)",
+    "colName": "Name",
+    "colEmail": "Email",
+    "colRole": "Role",
+    "colStatus": "Status",
+    "colCreated": "Joined",
+    "colActions": "Actions",
+    "you": "(you)",
+    "roles": {
+      "user": "User",
+      "admin": "Admin"
+    },
+    "status": {
+      "active": "Active",
+      "banned": "Banned"
+    },
+    "empty": "No users match the search.",
+    "pagination": "Pagination",
+    "prev": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {pages}",
+    "rowActions": "Actions for {name}"
+  },
+  "actions": {
+    "grant": "Make admin",
+    "revoke": "Remove admin",
+    "ban": "Ban",
+    "unban": "Unban",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "confirm": {
+      "grant": {
+        "title": "Grant the admin role?",
+        "body": "{who} will be able to manage accounts and see the admin panel."
+      },
+      "revoke": {
+        "title": "Remove the admin role?",
+        "body": "{who} will become a registered user without panel access."
+      },
+      "ban": {
+        "title": "Ban the account?",
+        "body": "{who} will not be able to sign in and their active sessions will be closed."
+      },
+      "unban": {
+        "title": "Unban the account?",
+        "body": "{who} will be able to sign in again."
+      },
+      "delete": {
+        "title": "Delete the account?",
+        "body": "The account of {who} and all its sessions will be deleted. This cannot be undone."
+      }
+    },
+    "done": {
+      "grant": "{name} now has the admin role.",
+      "revoke": "{name} no longer has the admin role.",
+      "ban": "{name}'s account banned.",
+      "unban": "{name}'s account unbanned.",
+      "delete": "{name}'s account deleted."
+    },
+    "pending": "Applying…"
+  },
+  "errors": {
+    "loadTitle": "Data could not be loaded",
+    "loadBody": "The API is not responding or returned an error. Reload the page in a few minutes.",
+    "retry": "Retry",
+    "unauthorized": "Your session has expired. Sign in again.",
+    "forbidden": "Your account has no admin permissions.",
+    "notFound": "That user no longer exists. Reload the list.",
+    "validation": "The request is not valid.",
+    "last_admin": "Not possible: this is the last admin account. Appoint another admin first.",
+    "self_demotion": "You cannot remove your own admin role. Ask another admin to do it.",
+    "generic": "The action failed. Try again."
+  }
+}

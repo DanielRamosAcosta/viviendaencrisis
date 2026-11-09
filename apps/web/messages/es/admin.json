@@ -1,0 +1,104 @@
+{
+  "metaTitle": "Administración",
+  "title": "Administración",
+  "lead": "Resumen del observatorio y gestión de cuentas.",
+  "subnav": {
+    "label": "Secciones de administración",
+    "dashboard": "Resumen",
+    "users": "Usuarios"
+  },
+  "stats": {
+    "usersTitle": "Cuentas",
+    "dataTitle": "Datos",
+    "total": "Usuarios registrados",
+    "admins": "Administradores",
+    "banned": "Bloqueados",
+    "last7d": "Altas últimos 7 días",
+    "zones": "Zonas geográficas",
+    "observations": "Observaciones de precio",
+    "lastLoad": "Última carga de datos",
+    "never": "Sin cargas",
+    "manageUsers": "Gestionar usuarios"
+  },
+  "users": {
+    "metaTitle": "Gestión de usuarios",
+    "title": "Usuarios",
+    "searchLabel": "Buscar por nombre o correo",
+    "roleLabel": "Rol",
+    "roleAll": "Todos",
+    "search": "Buscar",
+    "clear": "Limpiar",
+    "caption": "Usuarios registrados ({total} en total)",
+    "colName": "Nombre",
+    "colEmail": "Correo",
+    "colRole": "Rol",
+    "colStatus": "Estado",
+    "colCreated": "Alta",
+    "colActions": "Acciones",
+    "you": "(tú)",
+    "roles": {
+      "user": "Usuario",
+      "admin": "Admin"
+    },
+    "status": {
+      "active": "Activo",
+      "banned": "Bloqueado"
+    },
+    "empty": "No hay usuarios que coincidan con la búsqueda.",
+    "pagination": "Paginación",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "pageOf": "Página {page} de {pages}",
+    "rowActions": "Acciones para {name}"
+  },
+  "actions": {
+    "grant": "Hacer admin",
+    "revoke": "Quitar admin",
+    "ban": "Bloquear",
+    "unban": "Desbloquear",
+    "delete": "Eliminar",
+    "cancel": "Cancelar",
+    "confirm": {
+      "grant": {
+        "title": "¿Dar rol de administración?",
+        "body": "{who} podrá gestionar cuentas y ver el panel de administración."
+      },
+      "revoke": {
+        "title": "¿Quitar rol de administración?",
+        "body": "{who} pasará a ser un usuario registrado sin acceso al panel."
+      },
+      "ban": {
+        "title": "¿Bloquear la cuenta?",
+        "body": "{who} no podrá iniciar sesión y se cerrarán sus sesiones activas."
+      },
+      "unban": {
+        "title": "¿Desbloquear la cuenta?",
+        "body": "{who} podrá volver a iniciar sesión."
+      },
+      "delete": {
+        "title": "¿Eliminar la cuenta?",
+        "body": "Se eliminará la cuenta de {who} y todas sus sesiones. No se puede deshacer."
+      }
+    },
+    "done": {
+      "grant": "{name} ahora tiene rol de administración.",
+      "revoke": "{name} ya no tiene rol de administración.",
+      "ban": "Cuenta de {name} bloqueada.",
+      "unban": "Cuenta de {name} desbloqueada.",
+      "delete": "Cuenta de {name} eliminada."
+    },
+    "pending": "Aplicando…"
+  },
+  "errors": {
+    "loadTitle": "No se han podido cargar los datos",
+    "loadBody": "La API no responde o ha devuelto un error. Recarga la página en unos minutos.",
+    "retry": "Reintentar",
+    "unauthorized": "Tu sesión ha caducado. Vuelve a entrar.",
+    "forbidden": "Tu cuenta no tiene permisos de administración.",
+    "notFound": "Ese usuario ya no existe. Recarga la lista.",
+    "validation": "La petición no es válida.",
+    "last_admin": "No se puede: es la última cuenta de administración. Nombra antes a otra persona administradora.",
+    "self_demotion": "No puedes quitarte tu propio rol de administración. Pide a otra persona administradora que lo haga.",
+    "generic": "La acción ha fallado. Inténtalo de nuevo."
+  }
+}
