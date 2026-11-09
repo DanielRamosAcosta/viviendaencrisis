@@ -1,10 +1,10 @@
 ---
 id: VC-0017
 title: Sistema de autenticación (JWT + roles user/admin, registro, login)
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-03-01T17:55:00Z'
-updated_date: '2026-11-05T21:34:11Z'
+updated_date: '2026-11-09T16:58:23Z'
 labels:
   - auth
 milestone: m-2
