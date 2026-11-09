@@ -1,10 +1,10 @@
 ---
 id: VC-0034
 title: Panel admin general (gestión usuarios, dashboard moderación)
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-03-01T17:56:00Z'
-updated_date: '2026-11-05T21:34:17Z'
+updated_date: '2026-11-09T16:58:25Z'
 labels:
   - admin
 milestone: m-2
