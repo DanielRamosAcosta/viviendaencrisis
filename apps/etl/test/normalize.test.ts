@@ -27,7 +27,7 @@ describe("parseSpanishNumber", () => {
     [" 987 ", 987],
     [1842.3000000000002, 1842.3000000000002],
   ])("parses %j", (input, expected) => {
-    expect(parseSpanishNumber(input)).toBeCloseTo(expected as number, 8);
+    expect(parseSpanishNumber(input)).toBeCloseTo(expected, 8);
   });
 
   it.each([null, undefined, "", "n.r", "N.R.", "-", "..", "abc", Number.NaN])(

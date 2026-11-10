@@ -11,7 +11,7 @@ export const ApiError = z.object({
 });
 export type ApiError = z.infer<typeof ApiError>;
 
-export const Paginated = <T extends z.ZodTypeAny>(item: T) =>
+export const Paginated = <T extends z.ZodType>(item: T) =>
   z.object({
     items: z.array(item),
     page: z.number().int(),
@@ -23,8 +23,17 @@ export const UserPage = Paginated(PublicUser);
 export type UserPage = z.infer<typeof UserPage>;
 
 export const AdminStats = z.object({
-  users: z.object({ total: z.number(), admins: z.number(), banned: z.number(), last7d: z.number() }),
-  data: z.object({ zones: z.number(), observations: z.number(), lastLoadAt: z.iso.datetime().nullable() }),
+  users: z.object({
+    total: z.number(),
+    admins: z.number(),
+    banned: z.number(),
+    last7d: z.number(),
+  }),
+  data: z.object({
+    zones: z.number(),
+    observations: z.number(),
+    lastLoadAt: z.iso.datetime().nullable(),
+  }),
 });
 export type AdminStats = z.infer<typeof AdminStats>;
 

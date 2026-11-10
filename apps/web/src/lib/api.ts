@@ -20,7 +20,8 @@ export class ApiRequestError extends Error {
 
 type Query = Record<string, string | number | boolean | string[] | undefined | null>;
 
-export interface ApiOptions extends Omit<RequestInit, "body"> {
+export interface ApiOptions extends Omit<RequestInit, "body" | "headers"> {
+  headers?: Record<string, string>;
   query?: Query;
   body?: unknown;
   token?: string | null;
@@ -39,9 +40,13 @@ const toSearch = (query?: Query) => {
 
 /**
  * Typed fetch against the Hono API. Validates the response with the shared Zod schema.
- * Usage: `await api("/api/prices/series", Series.array(), { query: { geo: ["CA13"], indicator: "alquiler" } })`
+ * Usage: `await api("/api/prices/series", Series.array(), { query: { geo: ["CA13"], indicator: "rent" } })`
  */
-export async function api<T>(path: string, schema: ZodType<T> | null, opts: ApiOptions = {}): Promise<T> {
+export async function api<T>(
+  path: string,
+  schema: ZodType<T> | null,
+  opts: ApiOptions = {},
+): Promise<T> {
   const { query, body, token, headers, ...init } = opts;
   const res = await fetch(`${apiBaseUrl()}${path}${toSearch(query)}`, {
     ...init,

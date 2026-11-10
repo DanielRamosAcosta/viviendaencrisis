@@ -249,7 +249,7 @@ export const getAffordability = async ({
     byZone.set(_id.geoCode, years);
     const inputs = years.get(_id.year) ?? {};
     years.set(_id.year, inputs);
-    inputs[inputOf[_id.indicator]!] = Math.round(value * 100) / 100;
+    inputs[inputOf[_id.indicator]] = Math.round(value * 100) / 100;
   }
   return [...byZone.keys()].sort().flatMap((geoCode) => {
     const item = affordabilityFor(byZone.get(geoCode)!, year);

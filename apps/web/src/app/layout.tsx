@@ -7,7 +7,11 @@ import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
 const oswald = Oswald({ subsets: ["latin"], variable: "--font-oswald", weight: ["500", "700"] });
-const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat", weight: ["600", "700"] });
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  variable: "--font-montserrat",
+  weight: ["600", "700"],
+});
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
@@ -24,7 +28,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const locale = await getLocale();
   const t = await getTranslations("common");
   return (
-    <html lang={locale} className={`${oswald.variable} ${montserrat.variable} ${inter.variable} ${jetbrains.variable}`}>
+    <html
+      lang={locale}
+      className={`${oswald.variable} ${montserrat.variable} ${inter.variable} ${jetbrains.variable}`}
+    >
       <body>
         <NextIntlClientProvider>
           <a href="#main" className="skip-link">

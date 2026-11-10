@@ -14,15 +14,22 @@ export class ApiException extends HTTPException {
   }
 }
 
-export const notFound = (what = "Resource") => new ApiException(404, "not_found", `${what} not found`);
+export const notFound = (what = "Resource") =>
+  new ApiException(404, "not_found", `${what} not found`);
 
 /** Converts any thrown error into the shared ApiError envelope. */
 export const errorHandler = (err: Error, c: Context) => {
   if (err instanceof ApiException) {
-    return c.json({ error: { code: err.code, message: err.message, details: err.details } }, err.status);
+    return c.json(
+      { error: { code: err.code, message: err.message, details: err.details } },
+      err.status,
+    );
   }
   if (err instanceof ZodError) {
-    return c.json({ error: { code: "validation_error", message: "Invalid input", details: err.issues } }, 400);
+    return c.json(
+      { error: { code: "validation_error", message: "Invalid input", details: err.issues } },
+      400,
+    );
   }
   if (err instanceof HTTPException) {
     return c.json({ error: { code: "http_error", message: err.message } }, err.status);

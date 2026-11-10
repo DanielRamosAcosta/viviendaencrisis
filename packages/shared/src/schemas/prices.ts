@@ -49,7 +49,7 @@ export const Series = z.object({
 });
 export type Series = z.infer<typeof Series>;
 
-const csv = <T extends z.ZodTypeAny>(item: T) =>
+const csv = <T extends z.ZodType>(item: T) =>
   z.preprocess(
     (v) => (typeof v === "string" ? v.split(",").filter(Boolean) : v),
     z.array(item).min(1).max(10),

@@ -14,7 +14,7 @@ const TEM_URL = "https://api.scaleway.com/transactional-email/v1alpha1/regions/f
 /** Parses `Name <address>` (or a bare address) as used in EMAIL_FROM. */
 export const parseAddress = (value: string): { email: string; name?: string } => {
   const match = /^\s*(.*?)\s*<([^>]+)>\s*$/.exec(value);
-  return match ? { name: match[1] || undefined, email: match[2]! } : { email: value.trim() };
+  return match ? { name: match[1] || undefined, email: match[2] } : { email: value.trim() };
 };
 
 const escapeHtml = (s: string) =>

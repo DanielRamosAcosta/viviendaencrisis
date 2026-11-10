@@ -3,16 +3,14 @@ import { z } from "zod";
 /**
  * Territorial codes:
  * - Spain: `ES`
- * - Region (comunidad autónoma): `CA` + 2-digit INE code (e.g. `CA13` Madrid)
+ * - Region (autonomous community): `CA` + 2-digit INE code (e.g. `CA13` Madrid)
  * - Province: 2-digit INE code (e.g. `28`)
  * - Municipality: 5-digit INE code (e.g. `28079`)
  */
 export const GeoLevel = z.enum(["country", "region", "province", "municipality"]);
 export type GeoLevel = z.infer<typeof GeoLevel>;
 
-export const GeoCode = z
-  .string()
-  .regex(/^(ES|CA\d{2}|\d{2}|\d{5})$/, "Invalid territorial code");
+export const GeoCode = z.string().regex(/^(ES|CA\d{2}|\d{2}|\d{5})$/, "Invalid territorial code");
 export type GeoCode = z.infer<typeof GeoCode>;
 
 export const GeoProperties = z.object({

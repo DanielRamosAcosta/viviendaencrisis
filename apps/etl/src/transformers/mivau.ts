@@ -64,7 +64,7 @@ export function parseAppraisalSheet(
   const columns: { col: number; year: number; quarter: number }[] = [];
   let currentYear: number | null = null;
   for (let c = 0; c < qRow.length; c++) {
-    const y = str(yearRow[c]).match(/^Año\s+(\d{4})/i);
+    const y = /^Año\s+(\d{4})/i.exec(str(yearRow[c]));
     if (y) currentYear = Number(y[1]);
     if (/variaci/i.test(str(yearRow[c]))) currentYear = null;
     const q = parseQuarter(qRow[c]);
@@ -157,13 +157,13 @@ export function matchMunicipality(
     const p = index.byProvince.get(provinceCode);
     for (const k of keys) {
       const hit = p?.get(k);
-      if (hit && hit.size === 1) return [...hit][0];
+      if (hit?.size === 1) return [...hit][0];
     }
   }
   // Fallback: unique match nationwide (the source sometimes lists a town under the wrong province).
   for (const k of keys) {
     const hit = index.national.get(k);
-    if (hit && hit.size === 1) return [...hit][0];
+    if (hit?.size === 1) return [...hit][0];
   }
   return null;
 }
@@ -243,9 +243,9 @@ export function parseSerpaviSheet(
   if (codeIdx < 0) throw new Error(`SERPAVI: column ${codeColumn} not found`);
   const measures: { col: number; unit: "eur_m2" | "eur_month"; year: number }[] = [];
   header.forEach((h, col) => {
-    let m = h.match(/^ALQM2(?:mes)?_LV_M_VC_(\d{2})$/i);
+    let m = /^ALQM2(?:mes)?_LV_M_VC_(\d{2})$/i.exec(h);
     if (m) measures.push({ col, unit: "eur_m2", year: 2000 + Number(m[1]) });
-    m = h.match(/^ALQTBID12_M_VC_(\d{2})$/i);
+    m = /^ALQTBID12_M_VC_(\d{2})$/i.exec(h);
     if (m) measures.push({ col, unit: "eur_month", year: 2000 + Number(m[1]) });
   });
   for (let i = 1; i < rows.length; i++) {

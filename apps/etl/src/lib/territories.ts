@@ -1,6 +1,6 @@
 import { nameKeys } from "./normalize.js";
 
-/** INE codes of the regions (comunidades and ciudades autónomas) with official names and aliases. */
+/** INE codes of the regions (autonomous communities and cities) with official names and aliases. */
 export const REGIONS: { ine: string; name: string; aliases: string[] }[] = [
   { ine: "01", name: "Andalucía", aliases: [] },
   { ine: "02", name: "Aragón", aliases: [] },

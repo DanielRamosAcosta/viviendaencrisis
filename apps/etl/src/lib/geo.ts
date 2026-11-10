@@ -26,7 +26,7 @@ export function cleanRing(ring: Position[]): Position[] | null {
   for (const p of ring) {
     const q = [Math.round(p[0] * 1e6) / 1e6, Math.round(p[1] * 1e6) / 1e6];
     const last = out[out.length - 1];
-    if (!last || last[0] !== q[0] || last[1] !== q[1]) out.push(q);
+    if (last?.[0] !== q[0] || last[1] !== q[1]) out.push(q);
   }
   if (out.length && (out[0][0] !== out[out.length - 1][0] || out[0][1] !== out[out.length - 1][1]))
     out.push([...out[0]]);

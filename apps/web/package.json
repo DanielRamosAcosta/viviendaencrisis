@@ -6,9 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
+    "lint": "eslint .",
     "check-types": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@viviendaencrisis/shared": "workspace:*",
@@ -23,9 +24,10 @@
     "react-leaflet": "^5.0.0",
     "recharts": "^3.3.0",
     "topojson-client": "^3.1.0",
-    "zod": "^4.1.0"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.56.0",
     "@testing-library/jest-dom": "^6.9.0",
     "@testing-library/react": "^16.3.0",
@@ -38,8 +40,6 @@
     "@types/react-dom": "^19",
     "@types/topojson-client": "^3.1.5",
     "@vitejs/plugin-react": "^5.1.0",
-    "eslint": "^10",
-    "eslint-config-next": "16.5.0",
     "jsdom": "^27.0.0",
     "typescript": "^5",
     "vitest": "^4.0.0"

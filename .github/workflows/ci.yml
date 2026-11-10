@@ -1,0 +1,265 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  TURBO_TELEMETRY_DISABLED: "1"
+  NEXT_TELEMETRY_DISABLED: "1"
+  # On PRs only the workspaces affected by the change (vs. the base branch) are checked
+  TURBO_AFFECTED: ${{ github.event_name == 'pull_request' && '--affected' || '' }}
+
+# Every job name below is a required status check on main. Jobs skipped by the path filter
+# report "skipped", which satisfies branch protection.
+jobs:
+  changes:
+    name: changes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    outputs:
+      code: ${{ steps.filter.outputs.code }}
+      web: ${{ steps.filter.outputs.web }}
+      api: ${{ steps.filter.outputs.api }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            shared: &shared
+              - "packages/shared/**"
+              - "package.json"
+              - "pnpm-lock.yaml"
+              - "pnpm-workspace.yaml"
+              - "turbo.json"
+              - ".github/workflows/ci.yml"
+              - ".github/actions/**"
+            code:
+              - *shared
+              - "apps/api/**"
+              - "apps/web/**"
+              - "apps/etl/**"
+              - "*.config.*"
+              - ".prettierrc"
+              - ".prettierignore"
+              - ".jscpd.json"
+              - "knip.json"
+              - "cspell.config.yaml"
+            web:
+              - *shared
+              - "apps/web/**"
+              - "lighthouserc.cjs"
+            api:
+              - *shared
+              - "apps/api/**"
+
+  quality:
+    name: quality
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+      - name: Restore ESLint cache
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.cache/eslint
+          key: eslint-${{ hashFiles('pnpm-lock.yaml', 'eslint.config.mjs') }}-${{ github.sha }}
+          restore-keys: eslint-${{ hashFiles('pnpm-lock.yaml', 'eslint.config.mjs') }}-
+      - name: ESLint
+        run: pnpm lint
+      - name: Prettier
+        if: ${{ !cancelled() }}
+        run: pnpm format:check
+      - name: cspell (English-only code)
+        if: ${{ !cancelled() }}
+        run: pnpm spell
+      - name: knip (unused files, exports, dependencies)
+        if: ${{ !cancelled() }}
+        run: pnpm knip
+      - name: jscpd (duplication)
+        if: ${{ !cancelled() }}
+        run: pnpm dup
+      - name: TypeScript
+        if: ${{ !cancelled() }}
+        run: pnpm turbo run check-types $TURBO_AFFECTED
+
+  test-unit:
+    name: test-unit
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+      - name: Vitest (all workspaces except the API integration suite)
+        run: pnpm turbo run test --filter='!@viviendaencrisis/api'
+
+  test-api-integration:
+    name: test-api-integration
+    needs: changes
+    if: needs.changes.outputs.api == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    services:
+      mongo:
+        image: mongo:8.0
+        ports: ["27017:27017"]
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand(\"ping\")'"
+          --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Vitest (API against MongoDB 8)
+        run: pnpm --filter @viviendaencrisis/api test
+        env:
+          MONGO_TEST_URI: mongodb://localhost:27017
+
+  e2e-web:
+    name: e2e-web
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      mongo:
+        image: mongo:8.0
+        ports: ["27017:27017"]
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand(\"ping\")'"
+          --health-interval 5s --health-retries 20
+    env:
+      MONGO_URI: mongodb://localhost:27017/viviendaencrisis
+      CORS_ORIGINS: http://localhost:3000
+      API_URL: http://localhost:8080
+      NEXT_PUBLIC_API_URL: http://localhost:8080
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/next-cache
+      - name: Install Playwright Chromium
+        run: pnpm --filter @viviendaencrisis/web exec playwright install --with-deps chromium
+      - name: Build API and web
+        run: pnpm turbo run build --filter=@viviendaencrisis/api --filter=@viviendaencrisis/web
+      - name: Seed MongoDB (when a seed script exists)
+        run: pnpm -r --if-present run seed
+      - name: Start API and web
+        run: |
+          node apps/api/dist/server.js > api.log 2>&1 &
+          pnpm --filter @viviendaencrisis/web start > web.log 2>&1 &
+          npx --yes wait-on@8 -t 60000 http-get://localhost:8080/api/health http-get://localhost:3000
+      - name: Playwright
+        run: pnpm e2e
+        env:
+          E2E_BASE_URL: http://localhost:3000
+      - name: Server logs
+        if: failure()
+        run: tail -n 100 api.log web.log
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: apps/web/playwright-report
+          retention-days: 7
+
+  lighthouse:
+    name: lighthouse
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      LHCI_BASE_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/next-cache
+      - name: Build web
+        run: pnpm turbo run build --filter=@viviendaencrisis/web
+      - name: Start web
+        run: |
+          pnpm --filter @viviendaencrisis/web start > web.log 2>&1 &
+          npx --yes wait-on@8 -t 60000 http-get://localhost:3000
+      - name: Lighthouse CI
+        run: pnpm lhci
+
+  design:
+    name: design
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Impeccable anti-pattern detector
+        run: npx --yes impeccable@4.13.2 detect --github apps/web/src
+
+  security:
+    name: security
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks
+        run: |
+          curl -sSfL https://github.com/gitleaks/gitleaks/releases/download/v8.28.0/gitleaks_8.28.0_linux_x64.tar.gz \
+            | tar -xz -C /usr/local/bin gitleaks
+      - name: gitleaks (PR commits)
+        if: github.event_name == 'pull_request'
+        run: gitleaks git --redact --verbose --log-opts="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+      - name: gitleaks (whole history)
+        if: github.event_name != 'pull_request'
+        run: gitleaks git --redact --verbose
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Dependency audit (high and critical)
+        run: pnpm audit:prod
+
+  commits:
+    name: commits
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        with:
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+        if: github.event_name == 'pull_request'
+      - name: commitlint (PR commits)
+        if: github.event_name == 'pull_request'
+        run: >-
+          pnpm exec commitlint --verbose
+          --from ${{ github.event.pull_request.base.sha }}
+          --to ${{ github.event.pull_request.head.sha }}
+      - name: commitlint (PR title)
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "$PR_TITLE" | pnpm exec commitlint --verbose

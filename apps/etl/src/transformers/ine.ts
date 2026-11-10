@@ -58,7 +58,7 @@ export function transformHpi(series: IneSeries[], dataset = "ine-ipv-25171"): Pr
     if (!geoCode) continue;
     for (const d of s.Data) {
       const p = parseInePeriod(d.T3_Periodo ?? d.FK_Periodo);
-      if (!p || p.periodicity !== "Q" || d.Valor === null || d.Secreto) continue;
+      if (p?.periodicity !== "Q" || d.Valor === null || d.Secreto) continue;
       out.push({
         geoCode,
         indicator: "hpi",

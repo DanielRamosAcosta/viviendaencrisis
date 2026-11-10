@@ -1,0 +1,22 @@
+{
+  "threshold": 3,
+  "minTokens": 60,
+  "reporters": ["console"],
+  "format": ["typescript", "tsx", "javascript", "css"],
+  "gitignore": true,
+  "absolute": false,
+  "path": ["apps", "packages"],
+  "ignore": [
+    "**/apps/wireframe/**",
+    "**/messages/**",
+    "**/*.config.*",
+    "**/node_modules/**",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/test/**",
+    "**/e2e/**",
+    "**/data/**",
+    "**/.next/**",
+    "**/dist/**"
+  ]
+}

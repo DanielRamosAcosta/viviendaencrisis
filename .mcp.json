@@ -2,13 +2,7 @@
   "mcpServers": {
     "paper_search": {
       "command": "uvx",
-      "args": [
-        "--from",
-        "paper-search-mcp",
-        "python",
-        "-m",
-        "paper_search_mcp.server"
-      ],
+      "args": ["--from", "paper-search-mcp", "python", "-m", "paper_search_mcp.server"],
       "env": {
         "SEMANTIC_SCHOLAR_API_KEY": "${SEMANTIC_SCHOLAR_API_KEY}"
       }
@@ -23,17 +17,13 @@
     "backlog": {
       "type": "stdio",
       "command": "bash",
-      "args": [
-        "scripts/mcp/backlog.sh"
-      ],
+      "args": ["scripts/mcp/backlog.sh"],
       "env": {}
     },
     "mcp-image": {
       "type": "stdio",
       "command": "bash",
-      "args": [
-        "scripts/mcp/mcp-image.sh"
-      ],
+      "args": ["scripts/mcp/mcp-image.sh"],
       "env": {}
     }
   }

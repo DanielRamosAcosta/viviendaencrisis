@@ -1,3 +1,4 @@
+// cspell:ignore acceso
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { ApiError, SessionInfo } from "@viviendaencrisis/shared";
 import { setupAuthTestApp, WEB } from "./helpers";
@@ -29,7 +30,7 @@ describe("magic link sign-in", () => {
     expect(setCookie).toMatch(/HttpOnly/i);
     expect(setCookie).toMatch(/SameSite=Lax/i);
 
-    const me = await t.call(setCookie.split(";")[0]!, "/api/me");
+    const me = await t.call(setCookie.split(";")[0], "/api/me");
     expect(me.status).toBe(200);
     const info = SessionInfo.parse(await me.json());
     expect(info.user).toMatchObject({

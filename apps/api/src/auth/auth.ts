@@ -98,7 +98,7 @@ let cached: { env: Env; db: Db; auth: Auth } | null = null;
 /** One Better Auth instance per (env, db); rebuilt when tests inject another database. */
 export const getAuth = (env: Env): Auth => {
   const db = getDb();
-  if (!cached || cached.env !== env || cached.db !== db) {
+  if (cached?.env !== env || cached.db !== db) {
     cached = { env, db, auth: createAuth(env, db) };
     ensureAuthIndexes(db).catch((err) => console.error("auth indexes:", err));
   }

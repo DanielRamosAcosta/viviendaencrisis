@@ -8,9 +8,9 @@ const Env = z.object({
   /** Better Auth secret (signs session cookies and tokens) */
   BETTER_AUTH_SECRET: z.string().min(32).default("dev-only-secret-change-me-dev-only-secret"),
   /** Public base URL of this API, e.g. https://api.viviendaencrisis.com */
-  API_PUBLIC_URL: z.string().url().default("http://localhost:8080"),
+  API_PUBLIC_URL: z.url().default("http://localhost:8080"),
   /** Public base URL of the web app (magic link redirects), e.g. https://viviendaencrisis.com */
-  WEB_PUBLIC_URL: z.string().url().default("http://localhost:3000"),
+  WEB_PUBLIC_URL: z.url().default("http://localhost:3000"),
   /** Parent domain for the shared session cookie in production, e.g. viviendaencrisis.com */
   COOKIE_DOMAIN: z.string().optional(),
   /** Scaleway Transactional Email (SMTP or API); when unset, magic links are logged to stdout (dev only) */

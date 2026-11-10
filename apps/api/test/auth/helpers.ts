@@ -35,7 +35,7 @@ export const setupAuthTestApp = async () => {
     const verified = await verify(lastLinkFor(email));
     const cookie = verified.headers
       .getSetCookie()
-      .map((c) => c.split(";")[0]!)
+      .map((c) => c.split(";")[0])
       .find((c) => c.includes("session_token="));
     if (!cookie) throw new Error(`no session cookie (status ${verified.status})`);
     return cookie;

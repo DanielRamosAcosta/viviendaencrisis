@@ -5,7 +5,7 @@ import { BrandMark } from "./BrandMark";
 import { NavAccount } from "./NavAccount";
 import styles from "./Navbar.module.css";
 
-/** Top bar: black background, condensed uppercase links (STYLEGUIDE §Navegación). */
+/** Top bar: black background, condensed uppercase links (STYLEGUIDE, navigation section). */
 export async function Navbar() {
   const t = await getTranslations("nav");
   return (

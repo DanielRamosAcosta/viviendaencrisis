@@ -1,6 +1,17 @@
 dist
 node_modules
+.next
+coverage
+playwright-report
+test-results
+.lighthouseci
 pnpm-lock.yaml
-docs/memory
-docs/features
-data/processed
+# Prose and generated content are not formatted by Prettier
+docs
+backlog
+data
+.claude
+*.md
+*.typ
+*.pdf
+skills-lock.json

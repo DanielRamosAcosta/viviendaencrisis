@@ -5,30 +5,66 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "lint": "turbo run lint",
-    "check-types": "turbo run check-types",
-    "build:docs": "typst compile docs/memory/main.typ",
-    "build:features": "typst compile docs/features/main.typ",
+    "lint": "eslint . --cache --cache-location node_modules/.cache/eslint/",
+    "lint:fix": "eslint . --fix --cache --cache-location node_modules/.cache/eslint/",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "spell": "cspell --no-progress --dot --gitignore \"**/*.{ts,tsx,js,mjs,cjs,json,yml,yaml,css}\" \"**/Dockerfile\"",
+    "knip": "knip",
+    "dup": "jscpd",
+    "check-types": "turbo run check-types",
     "test": "turbo run test",
-    "etl": "pnpm --filter @viviendaencrisis/etl etl"
+    "e2e": "pnpm --filter @viviendaencrisis/web e2e",
+    "lhci": "lhci autorun",
+    "check": "pnpm lint && pnpm format:check && pnpm spell && pnpm knip && pnpm dup && pnpm check-types && pnpm test",
+    "build:docs": "typst compile docs/memory/main.typ",
+    "build:features": "typst compile docs/features/main.typ",
+    "etl": "pnpm --filter @viviendaencrisis/etl etl",
+    "commitlint": "commitlint --from origin/main --to HEAD",
+    "audit:prod": "pnpm audit --prod --audit-level high"
   },
   "pnpm": {
     "overrides": {
-      "wired-elements>roughjs": "4.3.1"
+      "wired-elements>roughjs": "4.3.1",
+      "d3-color": "^3.1.0",
+      "browserslist": "^4.28.7",
+      "source-map-js": "^1.2.2",
+      "adm-zip": "^0.6.1",
+      "postcss": "^8.5.23",
+      "nanoid@3": "^3.3.18",
+      "picomatch@4": "^4.0.4",
+      "vite@8": "^8.1.6",
+      "fflate": "^0.8.3",
+      "@babel/core": "^7.29.6"
     },
     "onlyBuiltDependencies": [
       "esbuild",
       "mongodb-memory-server",
       "sharp",
       "unrs-resolver"
-    ]
+    ],
+    "auditConfig": {
+      "ignoreGhsas": [
+        "GHSA-4r6h-8v6p-xvw6",
+        "GHSA-5pgg-2g8v-p4x9"
+      ]
+    }
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@lhci/cli": "^0.16.1",
+    "cspell": "^10.7.0",
     "cz-conventional-changelog": "^3.3.0",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "16.5.0",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "jscpd": "^5.4.3",
+    "knip": "^6.52.0",
     "prettier": "^3.8.1",
-    "turbo": "^2"
+    "turbo": "^2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.57.1"
   },
   "config": {
     "commitizen": {

@@ -71,7 +71,7 @@ describe("GET /api/prices/series", () => {
       source: "MIVAU",
       dataset: "mivau-valor-tasado",
     });
-    expect(series[0]!.points).toEqual([
+    expect(series[0].points).toEqual([
       { year: 2025, period: 1, label: "2025-Q1", value: 3200 },
       { year: 2025, period: 2, label: "2025-Q2", value: 3150 },
     ]);
@@ -84,7 +84,7 @@ describe("GET /api/prices/series", () => {
       await ok("/api/prices/series?geo=CA13&indicator=rent&unit=eur_month&to=2023"),
     );
     expect(month).toHaveLength(1);
-    expect(month[0]!.points).toEqual([{ year: 2023, period: 0, label: "2023", value: 1000 }]);
+    expect(month[0].points).toEqual([{ year: 2023, period: 0, label: "2023", value: 1000 }]);
   });
 
   it("returns an empty list for zones without data", async () => {

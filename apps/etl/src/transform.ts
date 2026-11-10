@@ -183,14 +183,14 @@ async function main() {
   {
     const wb = XLSX.readFile(rawPath("serpavi"), { sheets: ["CCAA", "Provincias", "Municipios"] });
     const regions = parseSerpaviSheet(
-      sheetRows(wb.Sheets["CCAA"]),
+      sheetRows(wb.Sheets.CCAA),
       "CCAA",
       (c) => `CA${c.padStart(2, "0")}`,
     );
-    const provinces = parseSerpaviSheet(sheetRows(wb.Sheets["Provincias"]), "CPRO", (c) =>
+    const provinces = parseSerpaviSheet(sheetRows(wb.Sheets.Provincias), "CPRO", (c) =>
       c.padStart(2, "0"),
     );
-    const munis = parseSerpaviSheet(sheetRows(wb.Sheets["Municipios"]), "CUMUN", (c) =>
+    const munis = parseSerpaviSheet(sheetRows(wb.Sheets.Municipios), "CUMUN", (c) =>
       c.padStart(5, "0"),
     );
     all.push(...regions, ...provinces, ...munis);

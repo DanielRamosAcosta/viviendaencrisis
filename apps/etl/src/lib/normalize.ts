@@ -1,3 +1,4 @@
+// cspell:ignore tercer tercero cuarto
 import type { GeoLevel } from "@viviendaencrisis/shared";
 
 /**
@@ -48,10 +49,10 @@ export function normalizeName(input: string): string {
     .replace(/\s+/g, " ")
     .trim();
   // "Palmas (Las)" -> "las palmas", "Asturias (Principado de )" -> "principado de asturias"
-  const paren = s.match(/^(.*?)\s*\(([^)]*)\)\s*$/);
+  const paren = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(s);
   if (paren) s = `${paren[2].trim()} ${paren[1].trim()}`;
   // "Ejido, El" -> "el ejido", "Rozas de Madrid, Las" -> "las rozas de madrid"
-  const comma = s.match(/^(.*),\s*(el|la|los|las|l'|lo|o|a|os|as|es|sa|ses|s'|els|les|en|na)$/);
+  const comma = /^(.*),\s*(el|la|los|las|l'|lo|o|a|os|as|es|sa|ses|s'|els|les|en|na)$/.exec(s);
   if (comma) s = `${comma[2]}${comma[2].endsWith("'") ? "" : " "}${comma[1].trim()}`;
   return s
     .replace(/[^a-z0-9ñ/' ]/g, " ")
@@ -71,7 +72,7 @@ export function displayName(input: string): string {
     .split("/")
     .map((part) => {
       const s = part.trim();
-      const m = s.match(/^(.+?),\s*([^,]+)$/);
+      const m = /^(.+?),\s*([^,]+)$/.exec(s);
       if (!m) return s;
       const [, base, art] = m;
       if (art.length > 25) return s;
@@ -135,13 +136,13 @@ export function parseQuarter(label: unknown): number | null {
     cuarto: 4,
   };
   for (const [w, q] of Object.entries(words)) if (s.startsWith(w)) return q;
-  const m = s.match(/^(?:t\s*)?([1-4])\s*(?:o|º|t)?\b/) ?? s.match(/^t([1-4])$/);
+  const m = /^(?:t\s*)?([1-4])\s*(?:o|º|t)?\b/.exec(s) ?? /^t([1-4])$/.exec(s);
   return m ? Number(m[1]) : null;
 }
 
 /** Parses MIVAU sheet names like "T1A2005" or "T3A2024 " -> {year, quarter}. */
 export function parseQuarterSheetName(name: string): { year: number; quarter: number } | null {
-  const m = name.trim().match(/^T([1-4])A(\d{4})$/i);
+  const m = /^T([1-4])A(\d{4})$/i.exec(name.trim());
   return m ? { year: Number(m[2]), quarter: Number(m[1]) } : null;
 }
 
@@ -159,7 +160,7 @@ export function parseInePeriod(
     return null;
   }
   const s = rawPeriod.trim().toUpperCase();
-  const q = s.match(/^T([1-4])$/);
+  const q = /^T([1-4])$/.exec(s);
   if (q) return { periodicity: "Q", period: Number(q[1]) };
   if (s === "A" || s === "") return { periodicity: "A", period: 0 };
   return null;

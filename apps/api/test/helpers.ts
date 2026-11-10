@@ -13,7 +13,10 @@ export const setupTestApp = async () => {
   const client = await MongoClient.connect(external ?? mongod!.getUri());
   const db = client.db(`test_${process.pid}_${Math.random().toString(36).slice(2, 8)}`);
   setDb(db);
-  const env = loadEnv({ NODE_ENV: "test", BETTER_AUTH_SECRET: "test-secret-test-secret-test-secret-1234" });
+  const env = loadEnv({
+    NODE_ENV: "test",
+    BETTER_AUTH_SECRET: "test-secret-test-secret-test-secret-1234",
+  });
   const app = createApp(env);
   const teardown = async () => {
     setDb(null);

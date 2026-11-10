@@ -1,0 +1,103 @@
+# Spell-check code in English (en-US). Its main purpose is to block Spanish identifiers and comments:
+# user-facing Spanish copy belongs in apps/web/messages/es/**, which is ignored.
+version: "0.2"
+language: en-US
+dictionaries:
+  [typescript, node, npm, html, css, softwareTerms, companies, misc, fullstack, bash, docker]
+ignorePaths:
+  - "**/node_modules/**"
+  - "**/dist/**"
+  - "**/.next/**"
+  - "**/coverage/**"
+  - "**/playwright-report/**"
+  - "**/test-results/**"
+  - "**/.lighthouseci/**"
+  - pnpm-lock.yaml
+  - "**/*.svg"
+  - "**/*.ico"
+  - "**/*.typ"
+  - "**/*.md"
+  - apps/web/messages/es/**
+  - apps/wireframe/**
+  # Source-data adapters mirror Spanish column names of INE/MIVAU/IGN files
+  - apps/etl/src/transformers/**
+  - apps/etl/test/**
+  # Tests assert on Spanish UI copy (JSX text, accessible names)
+  - apps/web/**/*.test.tsx
+  - apps/web/e2e/specs/**
+  - apps/web/e2e/pages/**
+  - data/**
+  - docs/**
+  - backlog/**
+  - .claude/**
+  - .mcp.json
+  - skills-lock.json
+  - .vscode/**
+  # User-facing Spanish PR comment
+  - .github/workflows/ci-docs.yml
+# Only identifiers and comments must be English: string literals may hold Spanish source-data
+# headers (INE, MIVAU), place names or email copy, so they are not checked in code files.
+languageSettings:
+  - languageId: [typescript, typescriptreact, javascript, javascriptreact]
+    ignoreRegExpList:
+      - /"(?:[^"\\\n]|\\.)*"/g
+      - /'(?:[^'\\\n]|\\.)*'/g
+      - /`(?:[^`\\]|\\.)*`/g
+      # References to STYLEGUIDE.md sections, whose headings are Spanish
+      - /§[\p{L}-]+/gu
+words:
+  # Project and brand names
+  - viviendaencrisis
+  - Vivienda
+  - STYLEGUIDE
+  - Umami
+  - Scaleway
+  - Hono
+  # Domain terms and data sources (proper nouns)
+  - MIVAU
+  - INE
+  - Catastro
+  - Idealista
+  - Fotocasa
+  - choropleth
+  - choropleths
+  - geodata
+  - topojson
+  - Topo
+  - passwordless
+  - unban
+  # Tooling
+  - lhci
+  - lighthouseci
+  - typst
+  - roughjs
+  - jscpd
+  - knip
+  - gitleaks
+  - commitlint
+  - sonarjs
+  - tsup
+  - autorun
+  - MONGOMS
+  - dorny
+  - lighthouserc
+  - upserted
+  - upserts
+  - dsphere
+  - defval
+  - aeiounc
+  - munis
+  - mapshaper
+  - colour
+  - colours
+  - logomark
+  - fflate
+  - sanitised
+  - sanitises
+  # Official Spanish data-source names and column headers (proper nouns)
+  - SERPAVI
+  - Serpavi
+  - CCAA
+  - Periodo
+  - Provincias
+  - Municipios
