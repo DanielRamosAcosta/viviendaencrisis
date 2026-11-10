@@ -1,10 +1,10 @@
 ---
 id: VC-0015
 title: 'CI/CD básico (GitHub Actions: lint, test, build)'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-03-01T17:55:00Z'
-updated_date: '2026-11-05T21:34:09Z'
+updated_date: '2026-11-10T19:19:37Z'
 labels:
   - infra
 milestone: m-2
