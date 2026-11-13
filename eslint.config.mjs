@@ -55,6 +55,11 @@ export default defineConfig([
       "@typescript-eslint/consistent-type-definitions": "off",
       // Hono context values set by middleware (c.get("user")!) make this rule mostly noise
       "@typescript-eslint/no-non-null-assertion": "off",
+      // Empty strings (unset env vars, form fields) should fall back with `||`
+      "@typescript-eslint/prefer-nullish-coalescing": [
+        "error",
+        { ignorePrimitives: { string: true } },
+      ],
       "@typescript-eslint/no-unused-vars": [
         "error",
         { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },

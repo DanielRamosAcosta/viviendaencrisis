@@ -94,6 +94,7 @@ words:
   - fflate
   - sanitised
   - sanitises
+  - nologin
   # Official Spanish data-source names and column headers (proper nouns)
   - SERPAVI
   - Serpavi

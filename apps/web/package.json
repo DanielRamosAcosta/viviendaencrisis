@@ -12,6 +12,7 @@
     "e2e": "playwright test"
   },
   "dependencies": {
+    "@sentry/nextjs": "^11.23.0",
     "@viviendaencrisis/shared": "workspace:*",
     "better-auth": "1.7.29",
     "d3-scale": "^4.0.2",

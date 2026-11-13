@@ -1,0 +1,150 @@
+name: Deploy
+
+# Main is protected (CI must pass on the PR), so every push to main that touches the apps deploys.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/api/**"
+      - "apps/web/**"
+      - "packages/shared/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".dockerignore"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  REGISTRY: rg.fr-par.scw.cloud/viviendaencrisis
+  SCW_API: https://api.scaleway.com/containers/v1beta1/regions/fr-par/containers
+
+jobs:
+  build:
+    name: build-${{ matrix.app }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: true
+      matrix:
+        app: [api, web]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Scaleway Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: rg.fr-par.scw.cloud
+          username: nologin
+          password: ${{ secrets.SCW_SECRET_KEY }}
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/${{ matrix.app }}/Dockerfile
+          push: true
+          provenance: false
+          tags: |
+            ${{ env.REGISTRY }}/${{ matrix.app }}:${{ github.sha }}
+            ${{ env.REGISTRY }}/${{ matrix.app }}:latest
+          cache-from: type=gha,scope=${{ matrix.app }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.app }}
+          build-args: |
+            SENTRY_RELEASE=${{ github.sha }}
+            SENTRY_ORG=${{ vars.SENTRY_ORG }}
+            SENTRY_URL=${{ vars.SENTRY_URL }}
+            NEXT_PUBLIC_API_URL=${{ vars.NEXT_PUBLIC_API_URL }}
+            NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL }}
+            NEXT_PUBLIC_SENTRY_DSN=${{ vars.NEXT_PUBLIC_SENTRY_DSN }}
+            NEXT_PUBLIC_UMAMI_WEBSITE_ID=${{ vars.NEXT_PUBLIC_UMAMI_WEBSITE_ID }}
+          # Used only by the web build to upload source maps to Sentry
+          secrets: |
+            sentry_auth_token=${{ secrets.SENTRY_AUTH_TOKEN }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://viviendaencrisis.com
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - app: api
+            container_id: ${{ vars.SCW_CONTAINER_API_ID }}
+          - app: web
+            container_id: ${{ vars.SCW_CONTAINER_WEB_ID }}
+    steps:
+      - name: Update container image and wait for the rollout
+        env:
+          SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
+          CONTAINER_ID: ${{ matrix.container_id }}
+          IMAGE: ${{ env.REGISTRY }}/${{ matrix.app }}:${{ github.sha }}
+        run: |
+          set -euo pipefail
+          api() { curl -fsS -H "X-Auth-Token: $SCW_SECRET_KEY" -H "Content-Type: application/json" "$@"; }
+          # Wait for any previous rollout to settle before patching
+          for _ in $(seq 1 60); do
+            status="$(api "$SCW_API/$CONTAINER_ID" | jq -r .status)"
+            [[ "$status" == "ready" || "$status" == "error" ]] && break
+            sleep 5
+          done
+          api -X PATCH "$SCW_API/$CONTAINER_ID" \
+            --data "$(jq -n --arg img "$IMAGE" '{registry_image: $img, redeploy: true}')" >/dev/null
+          sleep 10
+          for _ in $(seq 1 90); do
+            body="$(api "$SCW_API/$CONTAINER_ID")"
+            status="$(jq -r .status <<<"$body")"
+            echo "status=$status"
+            if [[ "$status" == "ready" ]]; then exit 0; fi
+            if [[ "$status" == "error" ]]; then jq -r .error_message <<<"$body"; exit 1; fi
+            sleep 5
+          done
+          echo "Timed out waiting for the container" && exit 1
+
+  smoke:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Smoke check public endpoints
+        run: |
+          set -euo pipefail
+          check() {
+            for url in "$@"; do
+              for _ in 1 2 3 4 5 6; do
+                if curl -fsS -m 30 -o /dev/null "$url"; then echo "OK $url"; return 0; fi
+                sleep 10
+              done
+              echo "WARN $url not reachable"
+            done
+            return 1
+          }
+          check https://api.viviendaencrisis.com/api/health \
+            https://viviendaencrisis0af3b1f1-api.functions.fnc.fr-par.scw.cloud/api/health
+          check https://viviendaencrisis.com/ https://www.viviendaencrisis.com/ \
+            https://viviendaencrisis0af3b1f1-web.functions.fnc.fr-par.scw.cloud/
+          curl -fsS https://api.viviendaencrisis.com/api/health | jq -e '.db == "ok"'
+
+      - name: Create Sentry release for the API
+        continue-on-error: true
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          SENTRY_URL: ${{ vars.SENTRY_URL }}
+        run: |
+          npx --yes @sentry/cli@2 releases new -p viviendaencrisis-api "$GITHUB_SHA"
+          npx --yes @sentry/cli@2 releases finalize "$GITHUB_SHA"
+          npx --yes @sentry/cli@2 releases deploys "$GITHUB_SHA" new -e production

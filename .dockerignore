@@ -1,0 +1,25 @@
+**/node_modules
+**/.next
+**/dist
+**/.turbo
+**/coverage
+**/playwright-report
+**/test-results
+**/.env
+**/.env.*
+!**/.env.example
+.git
+.github
+.claude
+backlog
+docs
+assets
+# Only the processed geometries are needed (copied into public/geo by the web build)
+data/*
+!data/processed
+data/processed/*
+!data/processed/geometries
+apps/wireframe
+infra
+**/*.pdf
+**/*.md

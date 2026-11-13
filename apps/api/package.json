@@ -15,6 +15,7 @@
   "dependencies": {
     "@hono/node-server": "^1.19.0",
     "@hono/zod-validator": "^0.7.0",
+    "@sentry/node": "^11.23.0",
     "@viviendaencrisis/shared": "workspace:*",
     "better-auth": "1.7.29",
     "hono": "^4.10.0",
