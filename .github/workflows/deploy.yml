@@ -104,15 +104,18 @@ jobs:
           api -X PATCH "$SCW_API/$CONTAINER_ID" \
             --data "$(jq -n --arg img "$IMAGE" '{registry_image: $img, redeploy: true}')" >/dev/null
           sleep 10
+          # A cold start (Mongo connection, index creation) can briefly report "error" before
+          # Scaleway's own retry turns it "ready", so only the final state after the timeout counts.
+          message=""
           for _ in $(seq 1 90); do
             body="$(api "$SCW_API/$CONTAINER_ID")"
             status="$(jq -r .status <<<"$body")"
             echo "status=$status"
             if [[ "$status" == "ready" ]]; then exit 0; fi
-            if [[ "$status" == "error" ]]; then jq -r .error_message <<<"$body"; exit 1; fi
+            if [[ "$status" == "error" ]]; then message="$(jq -r .error_message <<<"$body")"; echo "$message"; fi
             sleep 5
           done
-          echo "Timed out waiting for the container" && exit 1
+          echo "Timed out waiting for the container. Last error: ${message:-none}" && exit 1
 
   smoke:
     needs: deploy
