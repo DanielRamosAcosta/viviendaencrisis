@@ -1,3 +1,4 @@
+import * as Sentry from "@sentry/node";
 import type { Context } from "hono";
 import { HTTPException } from "hono/http-exception";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
@@ -34,6 +35,8 @@ export const errorHandler = (err: Error, c: Context) => {
   if (err instanceof HTTPException) {
     return c.json({ error: { code: "http_error", message: err.message } }, err.status);
   }
+  // Unexpected errors only: expected 4xx are handled above and are not reported
+  Sentry.captureException(err);
   console.error(err);
   return c.json({ error: { code: "internal_error", message: "Internal server error" } }, 500);
 };
