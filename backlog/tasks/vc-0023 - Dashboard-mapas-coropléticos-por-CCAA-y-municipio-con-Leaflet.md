@@ -1,10 +1,10 @@
 ---
 id: VC-0023
 title: 'Dashboard: mapas coropléticos (por CCAA y municipio con Leaflet)'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-03-01T17:55:00Z'
-updated_date: '2026-11-05T21:34:15Z'
+updated_date: '2026-11-15T12:34:56Z'
 labels:
   - dashboard
 milestone: m-2
