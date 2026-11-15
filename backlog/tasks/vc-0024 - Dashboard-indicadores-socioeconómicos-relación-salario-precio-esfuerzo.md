@@ -1,10 +1,10 @@
 ---
 id: VC-0024
 title: 'Dashboard: indicadores socioeconómicos (relación salario/precio, esfuerzo)'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-03-01T17:55:00Z'
-updated_date: '2026-11-05T21:34:16Z'
+updated_date: '2026-11-15T12:22:06Z'
 labels:
   - dashboard
 milestone: m-2
