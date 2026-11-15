@@ -107,3 +107,14 @@ words:
   # Dataset ids served by the API (mivau-valor-tasado, ine-adrh)
   - tasado
   - adrh
+  # Maps (VC-0023): chart/map terms and Spanish place names in comments and English copy
+  - sparkline
+  - sparklines
+  - basemap
+  - prerendered
+  - Balearics
+  - Baleares
+  - Ceuta
+  - Melilla
+  - Palmas
+  - Getafe

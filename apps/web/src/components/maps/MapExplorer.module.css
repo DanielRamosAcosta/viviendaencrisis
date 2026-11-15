@@ -1,0 +1,217 @@
+.explorer {
+  display: grid;
+  gap: var(--space-4);
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-6);
+  align-items: end;
+  padding-block: var(--space-4);
+  border-block: var(--border-thick) solid var(--color-black);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+  flex: 1 1 18rem;
+  max-width: 26rem;
+}
+
+.levels {
+  min-width: 0;
+}
+
+.segmented {
+  display: flex;
+  border: var(--border-medium) solid var(--color-black);
+}
+
+.segment {
+  position: relative;
+  display: flex;
+}
+
+.segment + .segment {
+  border-left: var(--border-medium) solid var(--color-black);
+}
+
+.segment input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.segment span {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-offwhite);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.segment input:checked + span {
+  background: var(--color-black);
+  color: var(--color-cream);
+}
+
+.segment input:focus-visible + span {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+.segment[data-disabled] span {
+  color: var(--color-gray-light);
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.segment[data-disabled] input {
+  cursor: not-allowed;
+}
+
+/* Breadcrumb + period */
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.crumbs li + li::before {
+  content: "/";
+  margin-right: var(--space-2);
+  color: var(--color-red);
+}
+
+.crumbLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.period {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-gray);
+}
+
+/* Map + side */
+.layout {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+}
+
+.mapCol {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+/* Fixed aspect ratio reserves the space before the Leaflet chunk loads: no layout shift. */
+.mapBox {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  max-height: 75vh;
+  min-height: 20rem;
+  border: var(--border-medium) solid var(--color-black);
+  background: var(--color-offwhite);
+}
+
+@media (min-width: 40rem) {
+  .mapBox {
+    aspect-ratio: 16 / 11;
+  }
+}
+
+/* Side-by-side with the panel: taller map so both columns end together. */
+@media (min-width: 64rem) {
+  .mapBox {
+    aspect-ratio: 6 / 5;
+    max-height: 85vh;
+  }
+}
+
+.mapPlaceholder {
+  width: 100%;
+  height: 100%;
+  background: var(--color-offwhite);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 600;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.mapHint {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-gray);
+}
+
+.side {
+  display: grid;
+  gap: var(--space-6);
+  align-content: start;
+}
+
+.tableSection {
+  margin-top: var(--space-8);
+}
+
+.loading {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-black);
+  color: var(--color-cream);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.error {
+  pointer-events: auto;
+  max-width: 24rem;
+}
+
+.error p {
+  margin: 0 0 var(--space-3);
+}

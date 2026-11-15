@@ -24,16 +24,10 @@
         "@viviendaencrisis/shared",
         "d3-scale",
         "d3-scale-chromatic",
-        "leaflet",
-        "react-leaflet",
         "recharts",
-        "topojson-client",
         "zod",
         "@types/d3-scale",
-        "@types/d3-scale-chromatic",
-        "@types/geojson",
-        "@types/leaflet",
-        "@types/topojson-client"
+        "@types/d3-scale-chromatic"
       ]
     },
     "packages/shared": {

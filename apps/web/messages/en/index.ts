@@ -13,6 +13,7 @@ import priceEvolution from "./priceEvolution.json";
 import priceCompare from "./priceCompare.json";
 import priceAffordability from "./priceAffordability.json";
 import priceRanking from "./priceRanking.json";
+import maps from "./maps.json";
 
 const messages = {
   common,
@@ -29,5 +30,6 @@ const messages = {
   priceCompare,
   priceAffordability,
   priceRanking,
+  maps,
 };
 export default messages;

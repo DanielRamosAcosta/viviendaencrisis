@@ -1,0 +1,140 @@
+{
+  "page": {
+    "title": "Price map",
+    "description": "Choropleth map of housing prices in Spain by region, province and municipality: sale and rent per m², monthly rent and house price index.",
+    "lead": "Where living costs the most. Each zone is coloured by its latest published value, from cream (cheapest) to red (most expensive). Select a zone to see its trend, or drill down into the municipalities of each province.",
+    "sources": "Sources: Ministry of Housing and Urban Agenda (appraised value of free-market housing, State Rental Price Reference System) and INE (House Price Index). Geometries: National Geographic Institute. Classes are quantiles: each colour groups roughly the same number of zones."
+  },
+  "metrics": {
+    "sale_eur_m2": "Sale price per m²",
+    "rent_eur_m2": "Rent per m²",
+    "rent_eur_month": "Monthly rent",
+    "hpi_index": "House price index"
+  },
+  "units": {
+    "eur_m2": "€/m²",
+    "eur_month": "€/month",
+    "eur_year": "€/year",
+    "index": "index"
+  },
+  "levels": {
+    "region": "Regions",
+    "province": "Provinces",
+    "municipality": "Municipalities"
+  },
+  "spain": "Spain",
+  "period": "Latest data: {period}",
+  "summary": "{metric} by {level} in {scope}, {period}. {count, plural, =0 {No zones with data} one {# zone with data} other {# zones with data}}.",
+  "mapLabel": "Choropleth map. {summary} Use the zones table to browse the data with the keyboard.",
+  "canaryInset": "Canary Islands inset",
+  "attribution": "Geometries: IGN · Data: MIVAU, INE",
+  "mapHint": "Hover or tap a zone to see its value; click to select it. All the data is also in the table below the map.",
+  "sideLabel": "Selected zone and legend",
+  "tooltipYoy": "{value} year on year",
+  "controls": {
+    "label": "Map options",
+    "metric": "Indicator",
+    "level": "Territorial level"
+  },
+  "crumbs": {
+    "label": "Map scope"
+  },
+  "status": {
+    "loading": "Loading data…",
+    "error": "The map data could not be loaded. Check your connection and try again.",
+    "retry": "Retry"
+  },
+  "legend": {
+    "empty": "No data for this indicator and level.",
+    "noData": "{count, plural, =0 {No data} one {No data (# zone)} other {No data (# zones)}}",
+    "method": "Quantile classes (5 groups with a similar number of zones)."
+  },
+  "table": {
+    "title": "{level} · {scope}",
+    "intro": "The same information as the map, as a table. Search for a zone, sort by column and select it to see its details.",
+    "search": "Search zone",
+    "searchPlaceholder": "Name or INE code",
+    "count": "{total, plural, =0 {No zones} one {# zone} other {Showing {shown} of # zones}}",
+    "zone": "Zone",
+    "value": "Value",
+    "yoy": "YoY change",
+    "noData": "No data",
+    "empty": "No zone matches the search.",
+    "more": "Show more ({count} left)",
+    "sort": "Sort by",
+    "sorts": {
+      "value_desc": "Value (high to low)",
+      "value_asc": "Value (low to high)",
+      "name_asc": "Name (A-Z)",
+      "yoy_desc": "Largest YoY rise",
+      "yoy_asc": "Smallest YoY rise"
+    }
+  },
+  "panel": {
+    "emptyTitle": "No zone selected",
+    "emptyHint": "Click the map or pick a zone in the table to see its value, its trend and links to the comparisons.",
+    "level": {
+      "region": "Region",
+      "province": "Province",
+      "municipality": "Municipality"
+    },
+    "rank": "Rank",
+    "rankValue": "{rank} of {total}",
+    "trend": "Trend",
+    "loading": "Loading series…",
+    "trendError": "The historical series could not be loaded.",
+    "trendEmpty": "No historical series for this zone.",
+    "trendLabel": "Trend from {from} ({fromLabel}) to {to} ({toLabel})",
+    "evolution": "See price trend",
+    "compare": "Compare with other zones",
+    "explorer": "Municipality profile",
+    "drillProvince": "See the province's municipalities",
+    "drillParent": "See its province in detail",
+    "clear": "Clear selection",
+    "yoyContext": "year on year",
+    "periodNote": "Data for {period}"
+  },
+  "explorer": {
+    "page": {
+      "title": "Municipality explorer",
+      "description": "Rent and sale prices, population and trends for any municipality in Spain.",
+      "lead": "Search for your municipality to see the latest rent and sale prices, how they have changed and which province and region it belongs to.",
+      "sources": "Sources: Ministry of Housing and Urban Agenda (SERPAVI, appraised value), INE (municipal register) and National Geographic Institute."
+    },
+    "search": {
+      "label": "Search municipality",
+      "placeholder": "Type at least 2 letters, e.g. Getafe",
+      "listLabel": "Municipalities found",
+      "searching": "Searching…",
+      "error": "The search could not be completed.",
+      "results": "{count, plural, one {# result; use the arrow keys to choose} other {# results; use the arrow keys to choose}}",
+      "noResults": "No municipality matches the search.",
+      "minChars": "Type at least 2 letters."
+    },
+    "near": {
+      "button": "Use my location",
+      "locating": "Locating…",
+      "privacy": "Only used to find your municipality; never stored.",
+      "denied": "Location permission denied. You can search the municipality by name.",
+      "notFound": "We could not find a Spanish municipality at your location.",
+      "unsupported": "Your browser cannot provide a location.",
+      "error": "Your location could not be obtained."
+    },
+    "emptyState": "Search a municipality by name or use your location to see its profile.",
+    "card": {
+      "loading": "Loading municipality profile…",
+      "error": "This municipality's profile could not be loaded.",
+      "population": "Population",
+      "area": "Area",
+      "code": "INE code",
+      "noData": "No published data for this municipality.",
+      "trendLabel": "{metric}: from {from} ({fromLabel}) to {to} ({toLabel})",
+      "toMap": "See on the map",
+      "toEvolution": "Price trend",
+      "toCompare": "Compare",
+      "locatorLabel": "Location of {name} in the province of {province}",
+      "yoyContext": "year on year",
+      "periodNote": "Latest data: {period}"
+    }
+  }
+}

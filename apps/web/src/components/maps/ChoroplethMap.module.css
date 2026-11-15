@@ -1,0 +1,61 @@
+.frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+  background: var(--color-offwhite);
+  font-family: var(--font-body);
+}
+
+.map :global(.leaflet-control-zoom a) {
+  border-radius: 0;
+  color: var(--color-black);
+  font-family: var(--font-mono);
+}
+
+.map :global(.leaflet-bar) {
+  border: var(--border-medium) solid var(--color-black);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.map :global(.leaflet-control-attribution) {
+  background: color-mix(in srgb, var(--color-offwhite) 85%, transparent);
+  font-size: var(--text-xs);
+  color: var(--color-gray);
+}
+
+.map :global(.leaflet-control-attribution a) {
+  color: var(--color-gray);
+}
+
+.inset {
+  position: absolute;
+  left: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 500;
+  width: min(34%, 15rem);
+  aspect-ratio: 5 / 2.2;
+  border: var(--border-medium) solid var(--color-black);
+  background: var(--color-offwhite);
+}
+
+.tooltip {
+  border: var(--border-medium) solid var(--color-black);
+  border-radius: 0;
+  background: var(--color-offwhite);
+  box-shadow: none;
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  padding: var(--space-1) var(--space-2);
+}
+
+.tooltip::before {
+  display: none;
+}

@@ -1,0 +1,140 @@
+{
+  "page": {
+    "title": "Mapa de precios",
+    "description": "Mapa coroplético del precio de la vivienda en España por comunidad autónoma, provincia y municipio: compraventa y alquiler por m², alquiler mensual e índice de precios.",
+    "lead": "Dónde cuesta más vivir. Cada zona se colorea según el último dato publicado, de crema (más barato) a rojo (más caro). Selecciona una zona para ver su evolución o baja hasta los municipios de cada provincia.",
+    "sources": "Fuentes: Ministerio de Vivienda y Agenda Urbana (valor tasado de la vivienda libre, Sistema Estatal de Referencia del Precio del Alquiler) e INE (Índice de Precios de Vivienda). Geometrías: Instituto Geográfico Nacional. Las clases son cuantiles: cada color agrupa aproximadamente el mismo número de zonas."
+  },
+  "metrics": {
+    "sale_eur_m2": "Compraventa por m²",
+    "rent_eur_m2": "Alquiler por m²",
+    "rent_eur_month": "Alquiler mensual",
+    "hpi_index": "Índice de precios de vivienda"
+  },
+  "units": {
+    "eur_m2": "€/m²",
+    "eur_month": "€/mes",
+    "eur_year": "€/año",
+    "index": "índice"
+  },
+  "levels": {
+    "region": "Comunidades",
+    "province": "Provincias",
+    "municipality": "Municipios"
+  },
+  "spain": "España",
+  "period": "Último dato: {period}",
+  "summary": "{metric} por {level} en {scope}, {period}. {count, plural, =0 {Ninguna zona con datos} one {# zona con datos} other {# zonas con datos}}.",
+  "mapLabel": "Mapa coroplético. {summary} Usa la tabla de zonas para consultar los datos con teclado.",
+  "canaryInset": "Recuadro de las Islas Canarias",
+  "attribution": "Geometrías: IGN · Datos: MIVAU, INE",
+  "mapHint": "Pasa el cursor o toca una zona para ver su valor; haz clic para seleccionarla. Todos los datos están también en la tabla bajo el mapa.",
+  "sideLabel": "Zona seleccionada y leyenda",
+  "tooltipYoy": "{value} interanual",
+  "controls": {
+    "label": "Opciones del mapa",
+    "metric": "Indicador",
+    "level": "Nivel territorial"
+  },
+  "crumbs": {
+    "label": "Ámbito del mapa"
+  },
+  "status": {
+    "loading": "Cargando datos…",
+    "error": "No se han podido cargar los datos del mapa. Comprueba tu conexión e inténtalo de nuevo.",
+    "retry": "Reintentar"
+  },
+  "legend": {
+    "empty": "Sin datos para este indicador y nivel.",
+    "noData": "{count, plural, =0 {Sin datos} one {Sin datos (# zona)} other {Sin datos (# zonas)}}",
+    "method": "Clases por cuantiles (5 grupos con un número similar de zonas)."
+  },
+  "table": {
+    "title": "{level} · {scope}",
+    "intro": "La misma información del mapa en formato tabla. Busca una zona, ordena por columna y selecciónala para ver su detalle.",
+    "search": "Buscar zona",
+    "searchPlaceholder": "Nombre o código INE",
+    "count": "{total, plural, =0 {Ninguna zona} one {# zona} other {Mostrando {shown} de # zonas}}",
+    "zone": "Zona",
+    "value": "Valor",
+    "yoy": "Var. interanual",
+    "noData": "Sin datos",
+    "empty": "Ninguna zona coincide con la búsqueda.",
+    "more": "Mostrar más ({count} restantes)",
+    "sort": "Ordenar por",
+    "sorts": {
+      "value_desc": "Valor (mayor a menor)",
+      "value_asc": "Valor (menor a mayor)",
+      "name_asc": "Nombre (A-Z)",
+      "yoy_desc": "Mayor subida interanual",
+      "yoy_asc": "Menor subida interanual"
+    }
+  },
+  "panel": {
+    "emptyTitle": "Ninguna zona seleccionada",
+    "emptyHint": "Haz clic en el mapa o elige una zona en la tabla para ver su valor, su evolución y enlaces a las comparativas.",
+    "level": {
+      "region": "Comunidad autónoma",
+      "province": "Provincia",
+      "municipality": "Municipio"
+    },
+    "rank": "Posición",
+    "rankValue": "{rank}.ª de {total}",
+    "trend": "Evolución",
+    "loading": "Cargando serie…",
+    "trendError": "No se ha podido cargar la serie histórica.",
+    "trendEmpty": "Sin serie histórica para esta zona.",
+    "trendLabel": "Evolución de {from} ({fromLabel}) a {to} ({toLabel})",
+    "evolution": "Ver evolución temporal",
+    "compare": "Comparar con otras zonas",
+    "explorer": "Ficha del municipio",
+    "drillProvince": "Ver municipios de la provincia",
+    "drillParent": "Ver su provincia en detalle",
+    "clear": "Quitar selección",
+    "yoyContext": "interanual",
+    "periodNote": "Dato de {period}"
+  },
+  "explorer": {
+    "page": {
+      "title": "Explorador por municipio",
+      "description": "Consulta los precios de alquiler y compraventa, la población y la evolución de cualquier municipio de España.",
+      "lead": "Busca tu municipio para ver el último precio del alquiler y de la compraventa, cómo han evolucionado y en qué provincia y comunidad se sitúa.",
+      "sources": "Fuentes: Ministerio de Vivienda y Agenda Urbana (SERPAVI, valor tasado), INE (padrón municipal) e Instituto Geográfico Nacional."
+    },
+    "search": {
+      "label": "Buscar municipio",
+      "placeholder": "Escribe al menos 2 letras, p. ej. Getafe",
+      "listLabel": "Municipios encontrados",
+      "searching": "Buscando…",
+      "error": "No se ha podido completar la búsqueda.",
+      "results": "{count, plural, one {# resultado; usa las flechas para elegir} other {# resultados; usa las flechas para elegir}}",
+      "noResults": "Ningún municipio coincide con la búsqueda.",
+      "minChars": "Escribe al menos 2 letras."
+    },
+    "near": {
+      "button": "Usar mi ubicación",
+      "locating": "Localizando…",
+      "privacy": "Solo se usa para encontrar tu municipio; no se guarda.",
+      "denied": "Permiso de ubicación denegado. Puedes buscar el municipio por su nombre.",
+      "notFound": "No hemos encontrado un municipio español en tu ubicación.",
+      "unsupported": "Tu navegador no permite obtener la ubicación.",
+      "error": "No se ha podido obtener tu ubicación."
+    },
+    "emptyState": "Busca un municipio por su nombre o usa tu ubicación para ver su ficha.",
+    "card": {
+      "loading": "Cargando ficha del municipio…",
+      "error": "No se ha podido cargar la ficha de este municipio.",
+      "population": "Población",
+      "area": "Superficie",
+      "code": "Código INE",
+      "noData": "Sin datos publicados para este municipio.",
+      "trendLabel": "{metric}: de {from} ({fromLabel}) a {to} ({toLabel})",
+      "toMap": "Ver en el mapa",
+      "toEvolution": "Evolución temporal",
+      "toCompare": "Comparar",
+      "locatorLabel": "Localización de {name} en la provincia de {province}",
+      "yoyContext": "interanual",
+      "periodNote": "Último dato: {period}"
+    }
+  }
+}

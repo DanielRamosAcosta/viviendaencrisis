@@ -15,3 +15,5 @@ data
 *.typ
 *.pdf
 skills-lock.json
+# copied from data/processed/geometries by apps/web/scripts/copy-geo.mjs
+apps/web/public/geo

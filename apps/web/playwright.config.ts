@@ -16,6 +16,10 @@ export default defineConfig({
     locale: "es-ES",
     timezoneId: "Europe/Madrid",
     trace: "retain-on-failure",
+    // Optional system browser (e.g. NixOS, where Playwright's downloaded builds do not run).
+    launchOptions: process.env.PLAYWRIGHT_CHROMIUM_PATH
+      ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH }
+      : undefined,
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   // Locally, reuse `pnpm dev`/`pnpm start` if it is already running; CI starts the servers itself.
