@@ -1,0 +1,20 @@
+{
+  "title": "Price trends over time",
+  "intro": "How sale prices, rents and the house price index have changed in Spain and in the zones you choose. Compare up to five territories and share the URL with your selection.",
+  "filtersLabel": "Price trend filters",
+  "zones": "Zones",
+  "measure": "Indicator",
+  "from": "From",
+  "to": "To",
+  "chartTitle": "{measure}, {from}–{to}",
+  "tableCaption": "{measure} by period and zone",
+  "noData": "None of the selected zones has {measure} data in this period.",
+  "missingTitle": "Zones without data",
+  "missing": "There is no {measure} data for: {zones}.",
+  "descriptions": {
+    "sale_eur_m2": "Average appraised value of open-market housing in euros per square metre, quarterly.",
+    "rent_eur_m2": "Average rent of primary homes in euros per square metre per month, annual. Not published for Spain as a whole.",
+    "rent_eur_month": "Average monthly rent of primary homes, annual. Not published for Spain as a whole.",
+    "hpi_index": "INE House Price Index (2015 = 100), quarterly. Spain and regions only."
+  }
+}

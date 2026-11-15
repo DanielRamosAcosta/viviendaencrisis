@@ -1,0 +1,22 @@
+{
+  "placeholder": "Search a region, province or municipality",
+  "hint": "Up to {max} zones. Type at least two letters to search municipalities.",
+  "full": "Maximum of {max} zones reached",
+  "selected": "Selected zones",
+  "remove": "Remove {name}",
+  "added": "{name} added",
+  "removed": "{name} removed",
+  "level": "Territorial level",
+  "levels": {
+    "country": "Country",
+    "region": "Region",
+    "province": "Province",
+    "municipality": "Municipality"
+  },
+  "levelsPlural": {
+    "country": "Spain",
+    "region": "Regions",
+    "province": "Provinces",
+    "municipality": "Municipalities"
+  }
+}

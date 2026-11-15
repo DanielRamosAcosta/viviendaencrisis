@@ -1,0 +1,41 @@
+{
+  "units": {
+    "eur_month": "€/mes",
+    "eur_m2": "€/m²",
+    "eur_year": "€/año",
+    "index": "",
+    "pct": "%",
+    "years": "años"
+  },
+  "apply": "Aplicar filtros",
+  "source": "Fuente",
+  "table": {
+    "show": "Ver los datos en una tabla",
+    "period": "Periodo"
+  },
+  "states": {
+    "loading": "Cargando datos…",
+    "emptyTitle": "Sin datos",
+    "empty": "No hay datos publicados para esta selección. Prueba con otra zona, indicador o periodo.",
+    "errorTitle": "No se han podido cargar los datos",
+    "error": "El servicio de datos no responde ahora mismo. Vuelve a intentarlo en unos minutos."
+  },
+  "summary": {
+    "line": "Gráfico de líneas, {measure}.",
+    "trend": "{name}: de {from} en {fromLabel} a {to} en {toLabel} ({change})"
+  },
+  "measures": {
+    "sale_eur_m2": "Compraventa (€/m²)",
+    "rent_eur_month": "Alquiler (€/mes)",
+    "rent_eur_m2": "Alquiler (€/m² al mes)",
+    "hpi_index": "Índice de precios de vivienda (IPV)",
+    "household_income_eur_year": "Renta media del hogar (€/año)"
+  },
+  "datasets": {
+    "mivau-valor-tasado": "Valor tasado de la vivienda libre",
+    "mivau-valor-tasado-mun": "Valor tasado de la vivienda libre (municipios de más de 25.000 habitantes)",
+    "serpavi": "Sistema Estatal de Referencia del Precio del Alquiler de Vivienda (SERPAVI)",
+    "ine-ipv-25171": "Índice de Precios de Vivienda (base 2015)",
+    "ine-adrh": "Atlas de Distribución de Renta de los Hogares"
+  }
+}

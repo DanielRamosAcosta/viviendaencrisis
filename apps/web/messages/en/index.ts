@@ -7,6 +7,27 @@ import ui from "./ui.json";
 import auth from "./auth.json";
 import account from "./account.json";
 import admin from "./admin.json";
+import charts from "./charts.json";
+import filters from "./filters.json";
+import priceEvolution from "./priceEvolution.json";
+import priceCompare from "./priceCompare.json";
+import priceAffordability from "./priceAffordability.json";
+import priceRanking from "./priceRanking.json";
 
-const messages = { common, nav, footer, pages, ui, auth, account, admin };
+const messages = {
+  common,
+  nav,
+  footer,
+  pages,
+  ui,
+  auth,
+  account,
+  admin,
+  charts,
+  filters,
+  priceEvolution,
+  priceCompare,
+  priceAffordability,
+  priceRanking,
+};
 export default messages;

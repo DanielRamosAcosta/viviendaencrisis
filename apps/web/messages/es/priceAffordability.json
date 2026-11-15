@@ -1,0 +1,49 @@
+{
+  "title": "Asequibilidad",
+  "intro": "Qué parte de la renta de un hogar se va en el alquiler y cuántos años de ingresos cuesta comprar una vivienda, por comunidad autónoma y provincia.",
+  "filtersLabel": "Filtros de asequibilidad",
+  "metric": "Indicador",
+  "metrics": {
+    "rent": "Esfuerzo del alquiler",
+    "sale": "Años de renta para comprar"
+  },
+  "statsLabel": "Resumen",
+  "stats": {
+    "median": "Mediana",
+    "medianNote": "{level}, {year}",
+    "max": "Máximo",
+    "min": "Mínimo",
+    "above": "Por encima del umbral",
+    "aboveNote": "Zonas donde el alquiler supera el {threshold} % de la renta",
+    "reference": "Vivienda de referencia",
+    "referenceValue": "80 m²",
+    "referenceNote": "Superficie usada para el cálculo"
+  },
+  "chartTitle": {
+    "rent": "Esfuerzo del alquiler sobre la renta del hogar. {level}, {year}",
+    "sale": "Años de renta para comprar 80 m². {level}, {year}"
+  },
+  "rentHighlight": "En rojo, las zonas por encima del {threshold} % (línea discontinua), el umbral habitual de sobreesfuerzo.",
+  "saleHighlight": "En rojo, las zonas por encima de la mediana.",
+  "thresholdLabel": "Umbral {threshold} %",
+  "source": "MIVAU (SERPAVI, valor tasado) e INE (Atlas de Distribución de Renta de los Hogares)",
+  "table": {
+    "zone": "Zona",
+    "rent": "Alquiler (€/mes)",
+    "income": "Renta del hogar (€/año)",
+    "rentEffort": "Esfuerzo alquiler (%)",
+    "salePrice": "Compraventa (€/m²)",
+    "saleEffort": "Años de renta (80 m²)"
+  },
+  "summary": {
+    "rent": "Gráfico de barras ordenado, esfuerzo del alquiler por {level}. Máximo: {max}, {maxValue}. Mínimo: {min}, {minValue}. {above} de {total} zonas superan el {threshold} %.",
+    "sale": "Gráfico de barras ordenado, años de renta para comprar 80 m² por {level}. Máximo: {max}, {maxValue}. Mínimo: {min}, {minValue}."
+  },
+  "howTitle": "Cómo se calcula",
+  "howRent": "El esfuerzo del alquiler es el alquiler mensual medio multiplicado por doce y dividido entre la renta media anual del hogar.",
+  "formulaRent": "esfuerzo (%) = alquiler mensual × 12 ÷ renta anual del hogar × 100",
+  "howSale": "Los años de renta comparan el precio de una vivienda de referencia de 80 m² (media anual del valor tasado por m²) con la renta media anual del hogar.",
+  "formulaSale": "años = precio €/m² × 80 ÷ renta anual del hogar",
+  "noMunicipality": "No se muestra el nivel municipal: la renta de los hogares no se publica de forma homogénea para todos los municipios.",
+  "methodologyLink": "Fuentes y metodología"
+}

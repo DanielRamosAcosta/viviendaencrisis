@@ -1,0 +1,34 @@
+{
+  "title": "Zone ranking",
+  "intro": "Rank regions, provinces or municipalities by price and by their change over the last year.",
+  "filtersLabel": "Ranking filters",
+  "measure": "Indicator",
+  "province": "Province",
+  "topLabel": "Zones with the highest value",
+  "topItem": "Rank {rank}",
+  "bottomLabel": "Zones with the lowest value",
+  "bottomItem": "Rank {rank} of {total}",
+  "tableTitle": "{measure}. {level}, {period}",
+  "caption": "{measure} ranking, sorted by {sort} in {dir} order",
+  "sorts": {
+    "value": "value",
+    "name": "name",
+    "yoy": "year-over-year change"
+  },
+  "dirs": {
+    "asc": "ascending",
+    "desc": "descending"
+  },
+  "rank": "Rank",
+  "zone": "Zone",
+  "yoy": "Year-over-year change",
+  "sortBy": "Sort by {column}",
+  "sources": {
+    "sale": "MIVAU · Appraised value of open-market housing",
+    "rent": "MIVAU · SERPAVI",
+    "hpi": "INE · House Price Index",
+    "household_income": "INE · Household Income Distribution Atlas"
+  },
+  "yoyContext": "vs. same period last year",
+  "tableDescription": "Select a column header to sort. Rank is always by value, highest first."
+}

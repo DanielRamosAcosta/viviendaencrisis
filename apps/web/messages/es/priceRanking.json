@@ -1,0 +1,34 @@
+{
+  "title": "Ranking de zonas",
+  "intro": "Ordena comunidades, provincias o municipios por precio y por su variación en el último año.",
+  "filtersLabel": "Filtros del ranking",
+  "measure": "Indicador",
+  "province": "Provincia",
+  "topLabel": "Zonas con el valor más alto",
+  "topItem": "Puesto {rank}",
+  "bottomLabel": "Zonas con el valor más bajo",
+  "bottomItem": "Puesto {rank} de {total}",
+  "tableTitle": "{measure}. {level}, {period}",
+  "caption": "Ranking de {measure}, ordenado por {sort} en orden {dir}",
+  "sorts": {
+    "value": "valor",
+    "name": "nombre",
+    "yoy": "variación interanual"
+  },
+  "dirs": {
+    "asc": "ascendente",
+    "desc": "descendente"
+  },
+  "rank": "Puesto",
+  "zone": "Zona",
+  "yoy": "Variación interanual",
+  "sortBy": "Ordenar por {column}",
+  "sources": {
+    "sale": "MIVAU · Valor tasado de la vivienda libre",
+    "rent": "MIVAU · SERPAVI",
+    "hpi": "INE · Índice de Precios de Vivienda",
+    "household_income": "INE · Atlas de Distribución de Renta de los Hogares"
+  },
+  "yoyContext": "vs. mismo periodo del año anterior",
+  "tableDescription": "Pulsa la cabecera de una columna para ordenar. El puesto se calcula siempre por valor, de mayor a menor."
+}

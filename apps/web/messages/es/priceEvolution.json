@@ -1,0 +1,20 @@
+{
+  "title": "Evolución temporal de precios",
+  "intro": "Cómo han cambiado el precio de compraventa, el alquiler y el índice de precios de vivienda en España y en las zonas que elijas. Compara hasta cinco territorios y comparte la URL con tu selección.",
+  "filtersLabel": "Filtros de la evolución de precios",
+  "zones": "Zonas",
+  "measure": "Indicador",
+  "from": "Desde",
+  "to": "Hasta",
+  "chartTitle": "{measure}, {from}–{to}",
+  "tableCaption": "Evolución de {measure} por periodo y zona",
+  "noData": "Ninguna de las zonas seleccionadas tiene datos de {measure} en este periodo.",
+  "missingTitle": "Zonas sin datos",
+  "missing": "No hay datos de {measure} para: {zones}.",
+  "descriptions": {
+    "sale_eur_m2": "Valor tasado medio de la vivienda libre en euros por metro cuadrado, trimestral.",
+    "rent_eur_m2": "Alquiler medio de la vivienda habitual en euros por metro cuadrado al mes, anual. No se publica para el conjunto de España.",
+    "rent_eur_month": "Alquiler mensual medio de la vivienda habitual, anual. No se publica para el conjunto de España.",
+    "hpi_index": "Índice de Precios de Vivienda del INE (2015 = 100), trimestral. Solo España y comunidades autónomas."
+  }
+}

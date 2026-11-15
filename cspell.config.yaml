@@ -27,6 +27,8 @@ ignorePaths:
   - apps/web/e2e/specs/**
   - apps/web/e2e/pages/**
   - data/**
+  # Test fixtures: a slice of the processed open data (Spanish place names)
+  - apps/web/**/__fixtures__/*.json
   - docs/**
   - backlog/**
   - .claude/**
@@ -102,3 +104,6 @@ words:
   - Periodo
   - Provincias
   - Municipios
+  # Dataset ids served by the API (mivau-valor-tasado, ine-adrh)
+  - tasado
+  - adrh

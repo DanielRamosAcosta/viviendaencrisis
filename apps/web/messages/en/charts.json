@@ -1,0 +1,41 @@
+{
+  "units": {
+    "eur_month": "€/month",
+    "eur_m2": "€/m²",
+    "eur_year": "€/year",
+    "index": "",
+    "pct": "%",
+    "years": "years"
+  },
+  "apply": "Apply filters",
+  "source": "Source",
+  "table": {
+    "show": "Show the data as a table",
+    "period": "Period"
+  },
+  "states": {
+    "loading": "Loading data…",
+    "emptyTitle": "No data",
+    "empty": "No data is published for this selection. Try another zone, indicator or period.",
+    "errorTitle": "The data could not be loaded",
+    "error": "The data service is not responding right now. Please try again in a few minutes."
+  },
+  "summary": {
+    "line": "Line chart, {measure}.",
+    "trend": "{name}: from {from} in {fromLabel} to {to} in {toLabel} ({change})"
+  },
+  "measures": {
+    "sale_eur_m2": "Sale (€/m²)",
+    "rent_eur_month": "Rent (€/month)",
+    "rent_eur_m2": "Rent (€/m² per month)",
+    "hpi_index": "House price index (HPI)",
+    "household_income_eur_year": "Average household income (€/year)"
+  },
+  "datasets": {
+    "mivau-valor-tasado": "Appraised value of open-market housing",
+    "mivau-valor-tasado-mun": "Appraised value of open-market housing (municipalities over 25,000 inhabitants)",
+    "serpavi": "State Reference System for Housing Rental Prices (SERPAVI)",
+    "ine-ipv-25171": "House Price Index (base 2015)",
+    "ine-adrh": "Household Income Distribution Atlas"
+  }
+}

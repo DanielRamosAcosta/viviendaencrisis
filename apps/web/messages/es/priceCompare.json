@@ -1,0 +1,22 @@
+{
+  "title": "Comparar zonas",
+  "intro": "Pon varias zonas una al lado de otra: precio por metro cuadrado, evolución relativa desde un año base y variación interanual.",
+  "filtersLabel": "Filtros de la comparativa",
+  "zones": "Zonas a comparar",
+  "measure": "Indicador de la evolución relativa",
+  "baseYear": "Año base (= 100)",
+  "zone": "Zona",
+  "perM2Title": "Precio por m², último dato",
+  "perM2Description": "Compraventa (valor tasado, €/m²) y alquiler (€/m² al mes) en el último periodo publicado de cada zona.",
+  "grossYield": "Rentabilidad bruta del alquiler",
+  "latestSummary": "Gráfico de barras, {measure}, último dato por zona.",
+  "highlightNote": "La barra roja marca la zona con el valor más alto. La rentabilidad bruta de la tabla es alquiler anual entre precio de compraventa por m².",
+  "relativeTitle": "Evolución relativa de {measure} (base 100 = {year})",
+  "relativeDescription": "Cada zona vale 100 en {year}; 120 significa un 20 % más caro que entonces. Permite comparar ritmos aunque los precios absolutos sean muy distintos.",
+  "baseLabel": "Base {year}",
+  "noCommonYears": "Las zonas seleccionadas no comparten ningún año con datos para este indicador.",
+  "yoyTitle": "Variación interanual",
+  "yoyDescription": "Cambio del último dato frente al mismo periodo del año anterior (mismo trimestre en compraventa).",
+  "fewZonesTitle": "Añade otra zona",
+  "fewZones": "La comparativa tiene más sentido con al menos dos zonas."
+}

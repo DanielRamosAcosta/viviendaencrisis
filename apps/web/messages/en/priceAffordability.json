@@ -1,0 +1,49 @@
+{
+  "title": "Affordability",
+  "intro": "How much of a household's income goes on rent and how many years of income it takes to buy a home, by region and province.",
+  "filtersLabel": "Affordability filters",
+  "metric": "Indicator",
+  "metrics": {
+    "rent": "Rent burden",
+    "sale": "Years of income to buy"
+  },
+  "statsLabel": "Summary",
+  "stats": {
+    "median": "Median",
+    "medianNote": "{level}, {year}",
+    "max": "Highest",
+    "min": "Lowest",
+    "above": "Above the threshold",
+    "aboveNote": "Zones where rent exceeds {threshold}% of income",
+    "reference": "Reference home",
+    "referenceValue": "80 m²",
+    "referenceNote": "Floor area used in the calculation"
+  },
+  "chartTitle": {
+    "rent": "Rent burden on household income. {level}, {year}",
+    "sale": "Years of income to buy 80 m². {level}, {year}"
+  },
+  "rentHighlight": "In red, zones above {threshold}% (dashed line), the usual overburden threshold.",
+  "saleHighlight": "In red, zones above the median.",
+  "thresholdLabel": "Threshold {threshold}%",
+  "source": "MIVAU (SERPAVI, appraised value) and INE (Household Income Distribution Atlas)",
+  "table": {
+    "zone": "Zone",
+    "rent": "Rent (€/month)",
+    "income": "Household income (€/year)",
+    "rentEffort": "Rent burden (%)",
+    "salePrice": "Sale (€/m²)",
+    "saleEffort": "Years of income (80 m²)"
+  },
+  "summary": {
+    "rent": "Ranked bar chart, rent burden by {level}. Highest: {max}, {maxValue}. Lowest: {min}, {minValue}. {above} of {total} zones exceed {threshold}%.",
+    "sale": "Ranked bar chart, years of income to buy 80 m² by {level}. Highest: {max}, {maxValue}. Lowest: {min}, {minValue}."
+  },
+  "howTitle": "How it is calculated",
+  "howRent": "Rent burden is the average monthly rent times twelve divided by the average yearly household income.",
+  "formulaRent": "burden (%) = monthly rent × 12 ÷ yearly household income × 100",
+  "howSale": "Years of income compare the price of an 80 m² reference home (yearly average of the appraised value per m²) with the average yearly household income.",
+  "formulaSale": "years = price €/m² × 80 ÷ yearly household income",
+  "noMunicipality": "The municipal level is not shown: household income is not published consistently for every municipality.",
+  "methodologyLink": "Sources and methodology"
+}

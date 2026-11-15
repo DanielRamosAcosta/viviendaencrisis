@@ -1,0 +1,27 @@
+.pair {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 60rem) {
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.subTitle {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-2);
+}
+
+.footnote {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  max-width: var(--measure);
+}
+
+.yoy {
+  display: grid;
+  gap: var(--space-4);
+}

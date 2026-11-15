@@ -1,0 +1,22 @@
+{
+  "title": "Compare zones",
+  "intro": "Put several zones side by side: price per square metre, relative change since a base year and year-over-year change.",
+  "filtersLabel": "Comparison filters",
+  "zones": "Zones to compare",
+  "measure": "Indicator for the relative change",
+  "baseYear": "Base year (= 100)",
+  "zone": "Zone",
+  "perM2Title": "Price per m², latest data",
+  "perM2Description": "Sale (appraised value, €/m²) and rent (€/m² per month) in each zone's latest published period.",
+  "grossYield": "Gross rental yield",
+  "latestSummary": "Bar chart, {measure}, latest value per zone.",
+  "highlightNote": "The red bar marks the zone with the highest value. The gross yield in the table is yearly rent divided by the sale price per m².",
+  "relativeTitle": "Relative change of {measure} (base 100 = {year})",
+  "relativeDescription": "Every zone equals 100 in {year}; 120 means 20% more expensive than then. It compares pace even when absolute prices differ a lot.",
+  "baseLabel": "Base {year}",
+  "noCommonYears": "The selected zones do not share any year with data for this indicator.",
+  "yoyTitle": "Year-over-year change",
+  "yoyDescription": "Change of the latest value versus the same period of the previous year (same quarter for sales).",
+  "fewZonesTitle": "Add another zone",
+  "fewZones": "The comparison makes more sense with at least two zones."
+}

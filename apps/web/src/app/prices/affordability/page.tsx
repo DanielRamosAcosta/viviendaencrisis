@@ -1,12 +1,23 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
-import { PagePlaceholder } from "@/components/ui/PagePlaceholder";
+import { ChartSkeleton } from "@/components/charts/ChartStates";
+import { PricePage } from "@/components/charts/PricePage";
+import type { SearchParams } from "@/lib/charts/params";
+import { AffordabilityView } from "./AffordabilityView";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("pages.pricesAffordability");
-  return { title: t("title") };
+  const t = await getTranslations("priceAffordability");
+  return { title: t("title"), description: t("intro") };
 }
 
-export default function Page() {
-  return <PagePlaceholder page="pricesAffordability" owner="WEB-CHARTS" />;
+export default async function Page({ searchParams }: { searchParams: Promise<SearchParams> }) {
+  const t = await getTranslations("priceAffordability");
+  return (
+    <PricePage navKey="pricesAffordability" title={t("title")} intro={t("intro")}>
+      <Suspense fallback={<ChartSkeleton />}>
+        <AffordabilityView searchParams={searchParams} />
+      </Suspense>
+    </PricePage>
+  );
 }

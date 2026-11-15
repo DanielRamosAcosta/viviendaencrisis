@@ -1,0 +1,22 @@
+{
+  "placeholder": "Busca una comunidad, provincia o municipio",
+  "hint": "Hasta {max} zonas. Escribe al menos dos letras para buscar municipios.",
+  "full": "Máximo de {max} zonas alcanzado",
+  "selected": "Zonas seleccionadas",
+  "remove": "Quitar {name}",
+  "added": "{name} añadida",
+  "removed": "{name} quitada",
+  "level": "Nivel territorial",
+  "levels": {
+    "country": "País",
+    "region": "Comunidad autónoma",
+    "province": "Provincia",
+    "municipality": "Municipio"
+  },
+  "levelsPlural": {
+    "country": "España",
+    "region": "Comunidades autónomas",
+    "province": "Provincias",
+    "municipality": "Municipios"
+  }
+}

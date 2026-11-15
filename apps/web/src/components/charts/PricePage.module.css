@@ -1,0 +1,22 @@
+.page {
+  display: grid;
+  gap: var(--space-8);
+  padding-block: var(--space-8) var(--space-16);
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-4);
+}
+
+.note {
+  max-width: var(--measure);
+}
+
+.note code {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  background: var(--color-offwhite);
+  padding: 0 var(--space-1);
+}
