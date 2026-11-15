@@ -1,10 +1,10 @@
 ---
 id: VC-0022
 title: 'Dashboard: comparativas entre zonas (precio/m², evolución relativa)'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-03-01T17:55:00Z'
-updated_date: '2026-11-05T21:34:14Z'
+updated_date: '2026-11-15T12:22:00Z'
 labels:
   - dashboard
 milestone: m-2
