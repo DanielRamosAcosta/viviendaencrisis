@@ -1,10 +1,10 @@
 ---
 id: VC-0020
 title: 'Dashboard: estructura base + primeras visualizaciones (evolución precios)'
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-03-01T17:55:00Z'
-updated_date: '2026-11-05T21:34:13Z'
+updated_date: '2026-11-15T12:21:54Z'
 labels:
   - dashboard
 milestone: m-2
