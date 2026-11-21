@@ -50,6 +50,8 @@ export type AdminStats = z.infer<typeof AdminStats>;
  *  GET    /api/prices/snapshot               SnapshotQuery      -> Snapshot
  *  GET    /api/prices/affordability          AffordabilityQuery -> AffordabilityItem[]
  *  GET    /api/prices/export.csv             SeriesQuery        -> text/csv (open data download)
+ *  GET    /api/prices/tension                TensionQuery       -> Tension (Ley 12/2023 approximation)
+ *  GET    /api/prices/affordability/series   AffordabilitySeriesQuery -> AffordabilitySeries[]
  *
  * Auth (Better Auth, passwordless magic link, mounted at /api/auth/*)
  *  POST   /api/auth/sign-in/magic-link       MagicLinkRequest   -> 200 (email sent)
@@ -82,6 +84,8 @@ export const API_ROUTES = {
   pricesSnapshot: "/api/prices/snapshot",
   pricesAffordability: "/api/prices/affordability",
   pricesExport: "/api/prices/export.csv",
+  pricesTension: "/api/prices/tension",
+  pricesAffordabilitySeries: "/api/prices/affordability/series",
   authMagicLink: "/api/auth/sign-in/magic-link",
   authSignOut: "/api/auth/sign-out",
   me: "/api/me",

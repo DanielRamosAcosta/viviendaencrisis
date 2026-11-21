@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { GeoCode, GeoLevel } from "./geo";
 
-export const Indicator = z.enum(["rent", "sale", "household_income", "hpi"]);
+/** cpi = INE consumer price index (annual average, base 2021=100), used by the tension indicator. */
+export const Indicator = z.enum(["rent", "sale", "household_income", "hpi", "cpi"]);
 export type Indicator = z.infer<typeof Indicator>;
 
 export const Unit = z.enum(["eur_month", "eur_m2", "eur_year", "index"]);
@@ -138,3 +139,74 @@ export const PricesMeta = z.object({
   ),
 });
 export type PricesMeta = z.infer<typeof PricesMeta>;
+
+/**
+ * Tension indicator — APPROXIMATION of the "zona de mercado residencial tensionado" criteria of Ley 12/2023
+ * (not the official declaration):
+ *  - effort criterion: rent effort (rent €/month × 12 / household income) > 30 % (regions/provinces only; no
+ *    municipal income data; utilities are not included, so it underestimates the legal ratio)
+ *  - price criterion: 5-year rent growth (SERPAVI €/m²) exceeds CPI growth over the same years by > 3 points
+ */
+export const TensionStatus = z.enum(["both", "price", "effort", "none", "no_data"]);
+export type TensionStatus = z.infer<typeof TensionStatus>;
+
+export const TensionItem = z.object({
+  geoCode: GeoCode,
+  name: z.string(),
+  rentGrowthPct: z.number().nullable(),
+  cpiGrowthPct: z.number().nullable(),
+  /** rentGrowthPct − cpiGrowthPct, in percentage points */
+  excessPp: z.number().nullable(),
+  priceCriterion: z.boolean().nullable(),
+  rentEffortPct: z.number().nullable(),
+  effortCriterion: z.boolean().nullable(),
+  status: TensionStatus,
+});
+export type TensionItem = z.infer<typeof TensionItem>;
+
+export const Tension = z.object({
+  level: GeoLevel,
+  fromYear: z.number().int(),
+  toYear: z.number().int(),
+  items: z.array(TensionItem),
+});
+export type Tension = z.infer<typeof Tension>;
+
+/** GET /api/prices/tension?level=municipality[&parent=28][&toYear=2024] — fromYear = toYear − 5 */
+export const TensionQuery = z.object({
+  level: GeoLevel,
+  parent: GeoCode.optional(),
+  toYear: z.coerce.number().int().optional(),
+});
+export type TensionQuery = z.infer<typeof TensionQuery>;
+
+/** Yearly affordability for one zone; indices are base 100 at `baseYear` (first common year). */
+export const AffordabilityPoint = z.object({
+  year: z.number().int(),
+  rentEurMonth: z.number().nullable(),
+  saleEurM2: z.number().nullable(),
+  householdIncomeEurYear: z.number().nullable(),
+  rentEffortPct: z.number().nullable(),
+  saleEffortYears: z.number().nullable(),
+  rentIndex: z.number().nullable(),
+  incomeIndex: z.number().nullable(),
+  saleIndex: z.number().nullable(),
+});
+export type AffordabilityPoint = z.infer<typeof AffordabilityPoint>;
+
+export const AffordabilitySeries = z.object({
+  geoCode: GeoCode,
+  name: z.string(),
+  baseYear: z.number().int().nullable(),
+  points: z.array(AffordabilityPoint),
+});
+export type AffordabilitySeries = z.infer<typeof AffordabilitySeries>;
+
+/** GET /api/prices/affordability/series?geo=ES,CA13 (≤5; country/region/province — no municipal income) */
+export const AffordabilitySeriesQuery = z.object({
+  geo: z.preprocess(
+    (v) => (typeof v === "string" ? v.split(",").filter(Boolean) : v),
+    z.array(GeoCode).min(1).max(5),
+  ),
+});
+export type AffordabilitySeriesQuery = z.infer<typeof AffordabilitySeriesQuery>;
