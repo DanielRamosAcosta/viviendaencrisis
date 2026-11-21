@@ -23,6 +23,8 @@ export interface DataTableProps<Row> {
   rowKey: (row: Row, index: number) => string;
   /** Shown in a single full-width cell when `rows` is empty. */
   empty?: ReactNode;
+  /** Wrap long text in cells (prose tables) instead of sizing columns to their content (numeric tables). */
+  wrap?: boolean;
   /** Small print under the table (source, notes). */
   footnote?: ReactNode;
   className?: string;
@@ -40,6 +42,7 @@ export function DataTable<Row>({
   rowKey,
   empty,
   footnote,
+  wrap = false,
   className,
 }: DataTableProps<Row>) {
   return (
@@ -50,7 +53,7 @@ export function DataTable<Row>({
         role="region"
         aria-label={typeof caption === "string" ? caption : undefined}
       >
-        <table className={styles.table}>
+        <table className={wrap ? `${styles.table} ${styles.wrap}` : styles.table}>
           <caption className={captionHidden ? "visually-hidden" : styles.caption}>
             {caption}
           </caption>

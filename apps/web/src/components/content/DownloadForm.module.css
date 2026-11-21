@@ -1,0 +1,108 @@
+.form {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-8);
+  border: var(--border-thick) solid var(--color-black);
+  background: var(--color-offwhite);
+}
+@media (max-width: 640px) {
+  .form {
+    padding: var(--space-5);
+  }
+}
+.title {
+  margin: 0;
+  font-size: var(--text-2xl);
+}
+
+.row {
+  align-items: end;
+  display: grid;
+  gap: var(--space-6);
+}
+@media (min-width: 768px) {
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.zones {
+  display: block;
+}
+.checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0 var(--space-4);
+  max-height: 22rem;
+  overflow-y: auto;
+  margin-block: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-medium) solid var(--color-black);
+  background: var(--color-cream);
+}
+.hint {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+.label {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--text-sm);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.search {
+  display: grid;
+  gap: var(--space-3);
+  align-items: end;
+}
+@media (min-width: 768px) {
+  .search {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chips li {
+  display: inline-flex;
+  align-items: stretch;
+}
+.remove {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 32px;
+  border: var(--border-medium) solid var(--color-black);
+  border-left: 0;
+  background: var(--color-red);
+  color: var(--color-offwhite);
+  cursor: pointer;
+}
+.remove:hover {
+  background: var(--color-red-dark);
+}
+
+.result {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+  padding-top: var(--space-6);
+  border-top: var(--border-medium) solid var(--color-black);
+}
+.result > div {
+  width: 100%;
+}
+.url {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}

@@ -17,8 +17,8 @@
       "project": ["src/**/*.ts", "test/**/*.ts", "scripts/**/*.ts"]
     },
     "apps/web": {
-      "entry": ["messages/*/index.ts"],
-      "project": ["src/**/*.{ts,tsx}", "e2e/**/*.ts", "messages/**/*.ts"],
+      "entry": ["messages/*/index.ts", "scripts/images/*.mts"],
+      "project": ["src/**/*.{ts,tsx}", "e2e/**/*.ts", "messages/**/*.ts", "scripts/**/*.mts"],
       "ignore": ["src/lib/api.ts", "src/components/ui/*.tsx"],
       "ignoreDependencies": [
         "@viviendaencrisis/shared",

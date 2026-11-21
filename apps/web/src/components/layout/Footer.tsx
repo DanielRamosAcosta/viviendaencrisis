@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { ConsentPreferencesButton } from "@/components/consent/ConsentPreferencesButton";
 import { NAV_ITEMS } from "@/lib/nav";
 import { BrandMark } from "./BrandMark";
 import styles from "./Footer.module.css";
@@ -49,6 +50,9 @@ export async function Footer() {
             </li>
             <li>
               <Link href="/privacy">{t("privacy")}</Link>
+            </li>
+            <li>
+              <ConsentPreferencesButton className={styles.linkButton} />
             </li>
             <li>
               <a href={REPO_URL}>{t("sourceCode")}</a>

@@ -1,0 +1,89 @@
+{
+  "metaTitle": "Vivienda en Crisis · Observatorio de datos abiertos sobre vivienda",
+  "metaDescription": "Precios de alquiler y compraventa en España por comunidad, provincia y municipio, con esfuerzo de los hogares, mapas y datos descargables de fuentes oficiales.",
+  "hero": {
+    "titleLine1": "La vivienda es un derecho.",
+    "titleLine2": "Los precios dicen otra cosa.",
+    "lead": "Reunimos los datos oficiales de alquiler y compraventa en España, por comunidad, provincia y municipio, para que cualquiera pueda comprobar lo que está pasando. Sin registro, con fuentes y descargables.",
+    "ctaMap": "Ver el mapa de precios",
+    "ctaEvolution": "Evolución desde 1995",
+    "imageAlt": "Ilustración de estilo constructivista: bloques de viviendas atravesados por una gran cuña roja ascendente; abajo, una multitud mira hacia arriba."
+  },
+  "stats": {
+    "title": "La crisis, en cifras",
+    "description": "Últimos datos publicados por el Ministerio de Vivienda y Agenda Urbana y el INE.",
+    "saleLabel": "Precio medio de compra en España",
+    "saleValue": "{value} €/m²",
+    "saleContext": "en un año",
+    "saleFootnote": "Valor tasado de vivienda libre, {period}. Fuente: MIVAU.",
+    "hpiLabel": "Subida del precio de la vivienda desde 2015",
+    "hpiValue": "+{value} %",
+    "hpiContext": "en el último año",
+    "hpiFootnote": "Índice de Precios de Vivienda (2015 = 100), {period}. Fuente: INE.",
+    "rentLabel": "Alquiler mediano en {zone}",
+    "rentValue": "{value} €/mes",
+    "rentContext": "en un año",
+    "rentFootnote": "Comunidad con el alquiler más alto, {year}. Pisos en edificios plurifamiliares. Fuente: MIVAU (SERPAVI).",
+    "effortLabel": "Años de ingresos de un hogar para comprar 80 m²",
+    "effortValue": "{value} años",
+    "effortFootnote": "Media de España, {year}, sin gastar en nada más. Fuente: MIVAU e INE.",
+    "unavailable": "Ahora mismo no podemos cargar las cifras actualizadas.",
+    "unavailableHint": "Puedes consultarlas directamente en las herramientas de precios.",
+    "howCalculated": "Cómo se calcula cada cifra"
+  },
+  "band": {
+    "rent": "En {zone}, el alquiler de un piso se lleva el {pct} % de los ingresos de un hogar medio.",
+    "sale": "Comprar 80 m² en {zone} cuesta {years} años de ingresos íntegros.",
+    "cta": "Ver la asequibilidad por zona",
+    "note": "Datos de {year}. Alquiler mediano anual frente a la renta neta media por hogar."
+  },
+  "tools": {
+    "title": "Herramientas para entender el mercado",
+    "description": "Todas son públicas, funcionan sin registro y muestran sus datos en tablas accesibles.",
+    "map": {
+      "title": "Mapa de precios",
+      "description": "Precio por m² de compra y alquiler en cada comunidad, provincia y municipio, de un vistazo."
+    },
+    "evolution": {
+      "title": "Evolución temporal",
+      "description": "Cómo han cambiado los precios desde 1995, trimestre a trimestre."
+    },
+    "compare": {
+      "title": "Comparar zonas",
+      "description": "Pon varias zonas una al lado de otra y compara su precio por m²."
+    },
+    "affordability": {
+      "title": "Asequibilidad",
+      "description": "Qué parte de los ingresos de un hogar se va en vivienda, zona por zona."
+    },
+    "ranking": {
+      "title": "Ranking de zonas",
+      "description": "Las zonas más caras, las más baratas y las que más suben."
+    },
+    "explorer": {
+      "title": "Explorador por municipio",
+      "description": "Busca tu municipio y consulta todos sus indicadores."
+    },
+    "download": {
+      "title": "Descargar datos",
+      "description": "Exporta las series en CSV para reutilizarlas libremente."
+    },
+    "open": "Abrir"
+  },
+  "sources": {
+    "title": "Datos oficiales, abiertos y verificables",
+    "description": "No interpolamos ni inventamos valores: si la fuente no publica un dato, aquí tampoco aparece.",
+    "mivau": "Valor tasado de la vivienda y Sistema Estatal de Referencia del Precio del Alquiler (SERPAVI).",
+    "ine": "Índice de Precios de Vivienda, renta media de los hogares y padrón municipal.",
+    "ign": "Límites oficiales de comunidades, provincias y municipios.",
+    "mivauName": "Ministerio de Vivienda y Agenda Urbana",
+    "ineName": "Instituto Nacional de Estadística",
+    "ignName": "Instituto Geográfico Nacional",
+    "methodology": "Fuentes y metodología",
+    "download": "Descargar los datos"
+  },
+  "period": {
+    "quarter": "{quarter}.º trimestre de {year}",
+    "year": "{year}"
+  }
+}

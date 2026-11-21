@@ -30,7 +30,7 @@
 .value {
   order: 1;
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 400;
   font-size: var(--text-number);
   line-height: var(--leading-tight);
   letter-spacing: -0.01em;

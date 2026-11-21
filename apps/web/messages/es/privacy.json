@@ -1,0 +1,68 @@
+{
+  "lead": "Qué datos personales tratamos, para qué, durante cuánto tiempo y cómo puedes ejercer tus derechos. En resumen: consultar la web no requiere ningún dato tuyo.",
+  "metaDescription": "Política de privacidad y cookies de Vivienda en Crisis conforme al RGPD y la LOPDGDD.",
+  "updated": "Última actualización: diciembre de 2026.",
+  "summaryTitle": "En resumen",
+  "summary": [
+    "Puedes consultar y descargar todos los datos sin registrarte ni dar ningún dato personal.",
+    "Si creas una cuenta, guardamos tu correo electrónico y tu nombre solo para que puedas entrar.",
+    "Solo usamos una cookie técnica imprescindible para mantener la sesión.",
+    "Las estadísticas de visitas (Umami) solo se activan si las aceptas.",
+    "Todo se aloja en la Unión Europea y no vendemos ni cedemos datos a nadie."
+  ],
+  "controllerTitle": "Responsable del tratamiento",
+  "controllerBody": "El responsable es el autor de Vivienda en Crisis, proyecto desarrollado como Trabajo Final de Máster en la Universitat Oberta de Catalunya (UOC). La UOC no es responsable de este tratamiento.",
+  "contactBody": "Para cualquier cuestión sobre privacidad o para ejercer tus derechos, escribe a:",
+  "contactLink": "privacidad@viviendaencrisis.com",
+  "dataTitle": "Qué datos tratamos y para qué",
+  "colData": "Datos",
+  "colPurpose": "Finalidad",
+  "colBasis": "Base jurídica",
+  "colRetention": "Conservación",
+  "dataCaption": "Tratamientos de datos personales",
+  "rows": [
+    {
+      "data": "Correo electrónico y nombre",
+      "purpose": "Crear y gestionar tu cuenta y enviarte el enlace de acceso",
+      "basis": "Ejecución de la relación que solicitas (art. 6.1.b RGPD)",
+      "retention": "Mientras mantengas la cuenta. Puedes borrarla tú mismo en «Mi cuenta»."
+    },
+    {
+      "data": "Cookie de sesión",
+      "purpose": "Mantener la sesión iniciada",
+      "basis": "Interés legítimo; cookie técnica exenta de consentimiento",
+      "retention": "Hasta que cierres sesión o caduque"
+    },
+    {
+      "data": "Estadísticas de visitas anónimas (Umami)",
+      "purpose": "Saber qué páginas se usan para mejorar la web",
+      "basis": "Tu consentimiento (art. 6.1.a RGPD)",
+      "retention": "Datos agregados, sin identificarte"
+    },
+    {
+      "data": "Datos técnicos de errores (Sentry)",
+      "purpose": "Detectar y corregir fallos de la aplicación",
+      "basis": "Interés legítimo en mantener el servicio seguro y operativo",
+      "retention": "Según la política de retención de Sentry (30 días en el plan gratuito)",
+      "url": "https://docs.sentry.io/security-legal-pii/security/data-retention-periods/"
+    }
+  ],
+  "cookiesTitle": "Cookies",
+  "cookiesBody": "Usamos una única cookie propia, técnica e imprescindible, para mantener la sesión cuando entras en tu cuenta; no necesita consentimiento. Si aceptas la medición de visitas, cargamos Umami, una herramienta de analítica respetuosa con la privacidad que no usa cookies publicitarias ni rastrea entre sitios. Si la rechazas, no se carga. Tu elección se guarda en tu navegador durante 6 meses.",
+  "cookiesChange": "Puedes cambiar tu elección en cualquier momento:",
+  "providersTitle": "Proveedores y ubicación de los datos",
+  "providers": [
+    "Scaleway (Francia): alojamiento de la web y de la API en la Unión Europea.",
+    "MongoDB Atlas: base de datos alojada en una región de la Unión Europea.",
+    "Sentry: monitorización de errores en su región de la Unión Europea.",
+    "Umami Cloud: estadísticas de visitas, solo si das tu consentimiento.",
+    "Servicio de correo transaccional: únicamente para enviarte el enlace de acceso."
+  ],
+  "providersNote": "Estos proveedores actúan como encargados del tratamiento y solo usan los datos para prestar su servicio. No hay transferencias internacionales fuera del Espacio Económico Europeo para los datos de tu cuenta.",
+  "rightsTitle": "Tus derechos",
+  "rightsBody": "Puedes acceder a tus datos, rectificarlos, suprimirlos, oponerte a su tratamiento, limitarlo y pedir su portabilidad. También puedes retirar tu consentimiento en cualquier momento, sin que afecte a lo anterior. Desde «Mi cuenta» puedes modificar tu nombre y borrar tu cuenta directamente.",
+  "complaintBody": "Si consideras que no hemos atendido bien tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos.",
+  "complaintLink": "Agencia Española de Protección de Datos (aepd.es)",
+  "minorsTitle": "Menores",
+  "minorsBody": "La creación de cuentas está dirigida a mayores de 14 años, edad mínima para consentir el tratamiento de datos en España."
+}

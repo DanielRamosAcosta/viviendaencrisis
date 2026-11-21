@@ -1,0 +1,65 @@
+.banner {
+  position: fixed;
+  z-index: 50;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding-block: var(--space-5);
+  background: var(--color-offwhite);
+  border-top: var(--border-thick) solid var(--color-black);
+  animation: rise var(--duration-base) var(--ease-out);
+}
+.banner:focus-visible {
+  outline: 3px solid var(--color-red);
+  outline-offset: -6px;
+}
+.banner::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--border-thick) * -1 - 0.75rem);
+  left: 0;
+  width: 9rem;
+  height: 0.75rem;
+  background: var(--color-red);
+  clip-path: polygon(0 0, calc(100% - 0.75rem) 0, 100% 100%, 0 100%);
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-4);
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .inner {
+    grid-template-columns: 1fr auto;
+    gap: var(--space-8);
+  }
+}
+
+.title {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-xl);
+}
+.text p {
+  margin: 0;
+  max-width: 70ch;
+  font-size: var(--text-sm);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+.choice {
+  min-width: 9rem;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}

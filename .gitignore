@@ -23,3 +23,4 @@ playwright-report/
 
 # ETL raw downloads (regenerable with `pnpm --filter @viviendaencrisis/etl extract`)
 data/raw/
+assets/stock/

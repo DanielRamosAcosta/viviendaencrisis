@@ -1,1 +1,46 @@
-[]
+[
+  {
+    "file": "apps/web/public/images/hero-agitprop.webp",
+    "title": "Bloques de viviendas atravesados por una cuña roja (ilustración original al estilo constructivista)",
+    "author": "Generada con IA (Google Gemini, vía mcp-image) para Vivienda en Crisis",
+    "sourceUrl": "assets/generated/hero-agitprop.jpg",
+    "license": "Original AI-generated work, no third-party rights; released under the project licence",
+    "aiGenerated": true,
+    "notes": "Prompt: original constructivist agitprop poster, apartment blocks sliced by a red diagonal wedge, crowd at the base; no copying of existing artworks."
+  },
+  {
+    "file": "apps/web/src/app/opengraph-image.jpg",
+    "title": "Cartel «Vivienda en Crisis» para redes sociales (ilustración original al estilo constructivista)",
+    "author": "Generada con IA (Google Gemini, vía mcp-image) para Vivienda en Crisis",
+    "sourceUrl": "assets/generated/og-agitprop.jpg",
+    "license": "Original AI-generated work, no third-party rights; released under the project licence",
+    "aiGenerated": true,
+    "notes": "Also used as twitter-image.jpg. Resized to 1200x630 with sharp."
+  },
+  {
+    "file": "font: Russo One (apps/web/src/app/layout.tsx, next/font/google, self-hosted at build time)",
+    "title": "Russo One",
+    "author": "Jovanny Lemonad",
+    "sourceUrl": "https://fonts.google.com/specimen/Russo+One",
+    "license": "SIL Open Font License 1.1 (https://openfontlicense.org)",
+    "aiGenerated": false,
+    "notes": "Display typeface. KONSTRUKT (rakapatakunta) was evaluated first but discarded: its OFL licence could only be found on a third-party aggregator, not on an original source."
+  },
+  {
+    "file": "font: Oswald, Montserrat, Inter, JetBrains Mono (next/font/google)",
+    "title": "Oswald · Montserrat · Inter · JetBrains Mono",
+    "author": "Vernon Adams et al. · Julieta Ulanovsky et al. · Rasmus Andersson · JetBrains",
+    "sourceUrl": "https://fonts.google.com/",
+    "license": "SIL Open Font License 1.1 (https://openfontlicense.org)",
+    "aiGenerated": false
+  },
+  {
+    "file": "apps/web/public/images/lissitzky-proun-street.webp",
+    "title": "Proposal for a PROUN street celebration",
+    "author": "El Lissitzky",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Lissitzky_-_Proposal_for_a_PROUN_street_celebration_-_Google_Art_Project.jpg",
+    "license": "Public domain (public domain in Spain: author died more than 80 years ago)",
+    "aiGenerated": false,
+    "notes": "Downloaded with apps/web/scripts/images/stock.mts (raw copy in assets/stock/, git-ignored). El Lissitzky, 1890-1941."
+  }
+]

@@ -7,7 +7,7 @@
   padding: var(--space-3) var(--space-6);
   border: var(--border-medium) solid var(--color-black);
   border-radius: var(--radius);
-  font-family: var(--font-display);
+  font-family: var(--font-condensed);
   font-weight: 700;
   font-size: var(--text-base);
   letter-spacing: var(--tracking-label);

@@ -11,15 +11,15 @@ colors:
   gray: "#3d3d3d"
 typography:
   display:
-    fontFamily: "Oswald, Arial Narrow, sans-serif"
-    fontSize: "clamp(2.75rem, 1.6rem + 5.4vw, 6rem)"
-    fontWeight: 700
+    fontFamily: "Russo One, Oswald, Arial Narrow, sans-serif"
+    fontSize: "clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem)"
+    fontWeight: 400
     lineHeight: 1
     letterSpacing: "0.02em"
   headline:
-    fontFamily: "Oswald, Arial Narrow, sans-serif"
-    fontSize: "clamp(2.25rem, 1.5rem + 3.4vw, 4rem)"
-    fontWeight: 700
+    fontFamily: "Russo One, Oswald, Arial Narrow, sans-serif"
+    fontSize: "clamp(2rem, 1.4rem + 2.6vw, 3.25rem)"
+    fontWeight: 400
     lineHeight: 1
   title:
     fontFamily: "Montserrat, system-ui, sans-serif"
@@ -37,9 +37,9 @@ typography:
     fontWeight: 600
     letterSpacing: "0.06em"
   number:
-    fontFamily: "Oswald, Arial Narrow, sans-serif"
-    fontSize: "clamp(2.5rem, 1.8rem + 3vw, 4.25rem)"
-    fontWeight: 700
+    fontFamily: "Russo One, Oswald, Arial Narrow, sans-serif"
+    fontSize: "clamp(2.125rem, 1.6rem + 2.2vw, 3.25rem)"
+    fontWeight: 400
     lineHeight: 1
     fontFeature: "tnum, lnum"
   data:
@@ -134,22 +134,25 @@ The palette is restricted and high-contrast, faithful to constructivist print ec
 
 ## Typography
 
-**Display Font:** Oswald 500/700 (Arial Narrow fallback)
+**Display Font:** Russo One 400 (`--font-display`; Oswald / Arial Narrow fallback), a heavy geometric poster face with constructivist proportions. SIL OFL 1.1.
+**Condensed Font:** Oswald 500/700 (`--font-condensed`), for secondary headings, buttons, nav links, tags and table headers.
 **Heading Font:** Montserrat 600/700
 **Body Font:** Inter
 **Data Font:** JetBrains Mono, for numeric table cells only
 
-**Character:** a condensed poster shout over a quiet, highly legible body. Hierarchy comes from size and weight, not from adding families.
+**Character:** a geometric poster shout (Russo One) backed by condensed labels (Oswald) over a quiet, highly legible body. Hierarchy comes from size and weight, not from adding families.
+
+Russo One ships in a single weight: never request 700 from `--font-display` (it would be faux-bolded). KONSTRUKT was evaluated and discarded because its OFL licence could not be verified at an original source.
 
 ### Hierarchy
 
-- **Display** (700, `--text-display`, line-height 1): the landing hero headline only.
-- **Headline** (700, `--text-4xl`): the page h1, uppercase and balanced.
-- **Section** (700, `--text-3xl`): h2 in SectionHeader, uppercase.
+- **Display** (Russo One 400, `--text-display`, line-height 0.95): the landing hero headline only.
+- **Headline** (Russo One 400, `--text-4xl`): the page h1, uppercase and balanced.
+- **Section** (Russo One 400, `--text-3xl`): h2 in SectionHeader, uppercase.
 - **Title** (600, Montserrat, `--text-xl`): h3 and card titles.
 - **Body** (400, 1rem–1.125rem, line-height 1.6, measure 68ch via `.prose`).
 - **Label** (600, Montserrat, 0.875rem, uppercase, tracking 0.06em): stat labels, field labels and breadcrumbs.
-- **Number** (700, Oswald, `--text-number`, tabular): StatCard figures.
+- **Number** (Russo One 400, `--text-number`, tabular): StatCard figures.
 
 ## Layout
 

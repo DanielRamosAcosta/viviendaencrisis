@@ -1,0 +1,89 @@
+{
+  "metaTitle": "Vivienda en Crisis · Open data housing observatory",
+  "metaDescription": "Rent and sale prices in Spain by region, province and municipality, with household effort, maps and downloadable data from official sources.",
+  "hero": {
+    "titleLine1": "Housing is a right.",
+    "titleLine2": "Prices say otherwise.",
+    "lead": "We gather official rent and sale data for Spain, by region, province and municipality, so anyone can check what is going on. No sign-up, with sources, downloadable.",
+    "ctaMap": "See the price map",
+    "ctaEvolution": "Trends since 1995",
+    "imageAlt": "Constructivist-style illustration: apartment blocks cut by a huge rising red wedge; below, a crowd looks up."
+  },
+  "stats": {
+    "title": "The crisis in numbers",
+    "description": "Latest figures published by the Ministry of Housing and Urban Agenda and INE.",
+    "saleLabel": "Average purchase price in Spain",
+    "saleValue": "{value} €/m²",
+    "saleContext": "in one year",
+    "saleFootnote": "Appraised value of free-market housing, {period}. Source: MIVAU.",
+    "hpiLabel": "House price increase since 2015",
+    "hpiValue": "+{value} %",
+    "hpiContext": "in the last year",
+    "hpiFootnote": "House Price Index (2015 = 100), {period}. Source: INE.",
+    "rentLabel": "Median rent in {zone}",
+    "rentValue": "{value} €/month",
+    "rentContext": "in one year",
+    "rentFootnote": "Region with the highest rent, {year}. Flats in multi-family buildings. Source: MIVAU (SERPAVI).",
+    "effortLabel": "Years of household income to buy 80 m²",
+    "effortValue": "{value} years",
+    "effortFootnote": "Spain average, {year}, spending nothing else. Source: MIVAU and INE.",
+    "unavailable": "We can't load the latest figures right now.",
+    "unavailableHint": "You can check them directly in the price tools.",
+    "howCalculated": "How each figure is calculated"
+  },
+  "band": {
+    "rent": "In {zone}, renting a flat takes {pct} % of an average household's income.",
+    "sale": "Buying 80 m² in {zone} costs {years} years of gross income.",
+    "cta": "See affordability by area",
+    "note": "{year} data. Annual median rent versus mean net household income."
+  },
+  "tools": {
+    "title": "Tools to understand the market",
+    "description": "All public, no sign-up, with their data in accessible tables.",
+    "map": {
+      "title": "Price map",
+      "description": "Sale and rent price per m² in every region, province and municipality at a glance."
+    },
+    "evolution": {
+      "title": "Trends over time",
+      "description": "How prices have changed since 1995, quarter by quarter."
+    },
+    "compare": {
+      "title": "Compare areas",
+      "description": "Put several areas side by side and compare their price per m²."
+    },
+    "affordability": {
+      "title": "Affordability",
+      "description": "How much of a household's income goes on housing, area by area."
+    },
+    "ranking": {
+      "title": "Area ranking",
+      "description": "The most expensive areas, the cheapest and the fastest rising."
+    },
+    "explorer": {
+      "title": "Municipality explorer",
+      "description": "Find your municipality and see all its indicators."
+    },
+    "download": {
+      "title": "Download data",
+      "description": "Export the series as CSV to reuse them freely."
+    },
+    "open": "Open"
+  },
+  "sources": {
+    "title": "Official, open and verifiable data",
+    "description": "We don't interpolate or invent values: if the source doesn't publish a figure, it doesn't appear here either.",
+    "mivau": "Appraised housing value and the State Rent Price Reference System (SERPAVI).",
+    "ine": "House Price Index, household income and municipal register.",
+    "ign": "Official boundaries of regions, provinces and municipalities.",
+    "mivauName": "Ministry of Housing and Urban Agenda",
+    "ineName": "National Statistics Institute",
+    "ignName": "National Geographic Institute",
+    "methodology": "Sources and methodology",
+    "download": "Download the data"
+  },
+  "period": {
+    "quarter": "Q{quarter} {year}",
+    "year": "{year}"
+  }
+}

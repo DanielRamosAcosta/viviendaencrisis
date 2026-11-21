@@ -1,0 +1,301 @@
+{
+  "prices": {
+    "lead": "Five ways to look at housing prices in Spain: over time, on the map, comparing areas, against household income and in a ranking.",
+    "metaDescription": "Tools to explore trends, maps, comparisons, affordability and rankings of housing prices in Spain."
+  },
+  "data": {
+    "lead": "All the data we use is public and reusable. Here you can explore it municipality by municipality, download it as CSV and understand where it comes from.",
+    "metaDescription": "Open housing data for Spain: municipality explorer, CSV download and methodology of the official sources.",
+    "explorer": "Find a municipality and see its sale and rent prices and how they have changed.",
+    "download": "Build your own download: choose areas and an indicator and get a CSV.",
+    "methodology": "Which sources we use, their licenses and how each indicator is calculated.",
+    "apiTitle": "Do you code?",
+    "apiBody": "The same data is available through a public JSON REST API. The endpoints are described in the methodology."
+  },
+  "about": {
+    "lead": "Vivienda en Crisis is a citizen open-data observatory of the Spanish housing market.",
+    "metaDescription": "What Vivienda en Crisis is, frequently asked questions, glossary and privacy.",
+    "project": "Why it exists, who makes it and how it is built.",
+    "faq": "Short answers to the most common questions.",
+    "glossary": "What each term means: €/m², SERPAVI, appraised value, effort…",
+    "privacy": "What data we process, why, and what your rights are."
+  },
+  "project": {
+    "lead": "A public observatory so anyone can check, with official data, how housing prices have changed where they live.",
+    "metaDescription": "Vivienda en Crisis is a UOC Master's thesis: an open data platform for transparency in the Spanish housing market.",
+    "whyTitle": "Why",
+    "why1": "Housing data exists, but it is scattered across ministry and institute spreadsheets, in different formats that are hard to compare. Meanwhile, rent and mortgages take an ever larger share of household income.",
+    "why2": "Vivienda en Crisis brings those sources together, organizes them by territory and presents them in charts, maps and tables that anyone can understand, cite and download.",
+    "whatTitle": "What you can do",
+    "what": [
+      "See how sale prices have changed since 1995 and rents since 2011.",
+      "Compare regions, provinces and municipalities by price per m².",
+      "Browse choropleth maps of all of Spain.",
+      "Work out how much of a household's income goes on housing.",
+      "Download the data as CSV to reuse it."
+    ],
+    "principlesTitle": "Principles",
+    "principles": [
+      "Official, cited data: every figure states its source and period.",
+      "Nothing invented: we do not interpolate or fill gaps.",
+      "Free access: everything can be browsed without signing up.",
+      "Accessible: every chart has a data table and the site works with keyboard and screen readers."
+    ],
+    "whoTitle": "Who makes it",
+    "who": "It is the final project of the Master's Degree in Website and Web Application Development at the Universitat Oberta de Catalunya (UOC). The code is open source.",
+    "stackTitle": "How it is built",
+    "stack": "Next.js and React for the website, a Hono API with a MongoDB database, and an automated pipeline that downloads and normalizes the data from each source. It is hosted on servers in the European Union.",
+    "repo": "See the source code",
+    "artTitle": "The look",
+    "art": "The design is inspired by 1920s Russian constructivism, which took art to posters and streets to communicate directly. We use its language —diagonals, red and black, bold type— to give the data urgency without giving up rigor.",
+    "artCaption": "El Lissitzky, \"Proposal for a PROUN street celebration\" (1921). Public domain. Source: Wikimedia Commons.",
+    "artAlt": "Constructivist sketch with red, black and blue geometric shapes on light paper and, below, a photograph of a facade decorated with geometric posters."
+  },
+  "faq": {
+    "lead": "What people ask us most about the data and the platform.",
+    "metaDescription": "Frequently asked questions about Vivienda en Crisis: where the data comes from, how often it is updated and how to reuse it.",
+    "items": [
+      {
+        "q": "Where does the data come from?",
+        "a": "From official sources: the Ministry of Housing and Urban Agenda (appraised housing value and the rent reference system, SERPAVI), the National Statistics Institute (house price index, household income and municipal register) and the National Geographic Institute (territorial boundaries)."
+      },
+      {
+        "q": "Do I need to sign up?",
+        "a": "No. All data, charts and maps can be browsed and downloaded without an account. The account is only for personal features of the platform."
+      },
+      {
+        "q": "How often is it updated?",
+        "a": "It depends on the source. The appraised value is published every quarter; SERPAVI and household income once a year, about two years behind. Every figure states its period."
+      },
+      {
+        "q": "Why is there no rent figure for Spain as a whole?",
+        "a": "SERPAVI publishes data by region, province and municipality, but not a national total. Also, the Basque Country and Navarre have their own tax regime and only have recent years."
+      },
+      {
+        "q": "Why does my municipality have no sale price?",
+        "a": "The Ministry only publishes the appraised value for municipalities with more than 25,000 inhabitants. For the rest you can check the figure for their province."
+      },
+      {
+        "q": "Is appraised value the same as sale price?",
+        "a": "Not exactly. Appraised value is calculated by valuation companies for mortgages and usually tracks the real price closely, but it is not the price paid in each transaction."
+      },
+      {
+        "q": "Can I use the data in an article or research?",
+        "a": "Yes. The sources allow reuse as long as you cite them. Please cite the original source (e.g. \"Source: Ministry of Housing and Urban Agenda\") and, if it helped you, Vivienda en Crisis."
+      },
+      {
+        "q": "I found an error, how do I report it?",
+        "a": "Open an issue in the project repository stating the area, indicator and period. We will check the figure against the original source."
+      }
+    ]
+  },
+  "glossary": {
+    "lead": "The terms used in charts, maps and tables, explained in plain language.",
+    "metaDescription": "Vivienda en Crisis glossary: price per m², appraised value, SERPAVI, house price index, purchase and rent effort, and more.",
+    "items": [
+      {
+        "term": "Price per m² (€/m²)",
+        "def": "Housing price divided by its floor area. It lets you compare areas with homes of different sizes."
+      },
+      {
+        "term": "Appraised value",
+        "def": "Value assigned to a home by a valuation company, usually to grant a mortgage. Published quarterly by the Ministry of Housing."
+      },
+      {
+        "term": "Free-market housing",
+        "def": "Housing sold or rented at market price, without the public protection that caps the price of subsidized housing."
+      },
+      {
+        "term": "SERPAVI",
+        "def": "State Rent Price Reference System. It calculates rents from income tax returns and the Cadastre."
+      },
+      {
+        "term": "Median rent",
+        "def": "The value that leaves half of rents above and half below. It is more representative than the mean because very expensive rents distort it less."
+      },
+      {
+        "term": "House Price Index (IPV)",
+        "def": "INE indicator measuring how sale prices change relative to a base year (2015 = 100). A value of 187 means prices are 87 % higher than in 2015."
+      },
+      {
+        "term": "Year-on-year change",
+        "def": "Percentage change compared with the same period of the previous year. It avoids mistaking seasonal effects for real increases."
+      },
+      {
+        "term": "Mean net household income",
+        "def": "Average annual income of a household after taxes and contributions, according to INE's Household Income Distribution Atlas."
+      },
+      {
+        "term": "Rent effort",
+        "def": "Percentage of a household's annual income spent on rent. Above 30 % is considered overburden."
+      },
+      {
+        "term": "Purchase effort",
+        "def": "Years of a household's gross income it would take to buy an 80 m² home, spending nothing else."
+      },
+      {
+        "term": "Choropleth map",
+        "def": "A map where each territory is colored by the value of an indicator: on this site, from cream (cheaper) to red (more expensive)."
+      },
+      {
+        "term": "Quarter (Q1–Q4)",
+        "def": "A three-month period. Q1 runs from January to March; Q4, from October to December."
+      }
+    ]
+  },
+  "methodology": {
+    "lead": "Where the data comes from, its license, how we process it and how each indicator is calculated.",
+    "metaDescription": "Official sources, licenses, data processing and indicator formulas of Vivienda en Crisis.",
+    "tocLabel": "On this page",
+    "principlesTitle": "How we handle the data",
+    "principles": [
+      "We download files directly from the publishing bodies and record the date and fingerprint (SHA-256) of each download.",
+      "We do not interpolate or impute: if the source does not publish a value, it does not appear here either.",
+      "We give each territory its official INE code so sources can be cross-referenced.",
+      "We round only to remove spreadsheet noise (1 decimal for appraised value, 2 for rent)."
+    ],
+    "sourcesTitle": "Sources",
+    "sourcesCaption": "Integrated datasets",
+    "colSource": "Source",
+    "colIndicator": "Indicator",
+    "colLevels": "Territories",
+    "colCoverage": "Period",
+    "colLicense": "License",
+    "sources": [
+      {
+        "name": "Mean appraised value of free-market housing",
+        "publisher": "Ministry of Housing and Urban Agenda",
+        "url": "https://boletinestadistico.transportes.gob.es/2?nivel=2&orden=35000000",
+        "indicator": "Sale price (€/m²), quarterly",
+        "levels": "Spain, regions, provinces and 297 municipalities with more than 25,000 inhabitants",
+        "coverage": "1995 – 2026 (municipalities since 2005)",
+        "license": "Reuse of public sector information (Law 37/2007)"
+      },
+      {
+        "name": "SERPAVI — State Rent Price Reference System",
+        "publisher": "Ministry of Housing and Urban Agenda",
+        "url": "https://www.mivau.gob.es/vivienda/alquila-bien-es-tu-derecho/serpavi",
+        "indicator": "Median rent (€/m² and €/month), annual. Flats in multi-family buildings",
+        "levels": "Regions, provinces and 2,616 municipalities",
+        "coverage": "2011 – 2024",
+        "license": "Reuse of public sector information (Law 37/2007)"
+      },
+      {
+        "name": "House Price Index (IPV)",
+        "publisher": "National Statistics Institute",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736152838&menu=ultiDatos&idp=1254735976607",
+        "indicator": "General index (2015 = 100), quarterly",
+        "levels": "Spain and regions",
+        "coverage": "2007 – 2025",
+        "license": "Free reuse citing the source (INE legal notice)"
+      },
+      {
+        "name": "Household Income Distribution Atlas",
+        "publisher": "National Statistics Institute",
+        "url": "https://www.ine.es/experimental/atlas/experimental_atlas.htm",
+        "indicator": "Mean net income per household (€/year)",
+        "levels": "Spain, regions and provinces",
+        "coverage": "2015 – 2024 (Spain since 2021)",
+        "license": "Free reuse citing the source (INE legal notice)"
+      },
+      {
+        "name": "Official population figures (municipal register)",
+        "publisher": "National Statistics Institute",
+        "url": "https://www.ine.es/dynt3/inebase/es/index.htm?padre=517",
+        "indicator": "Population and official list of municipalities",
+        "levels": "8,138 municipalities",
+        "coverage": "1 January 2026",
+        "license": "Free reuse citing the source (INE legal notice)"
+      },
+      {
+        "name": "Municipal boundary lines",
+        "publisher": "National Geographic Institute",
+        "url": "https://centrodedescargas.cnig.es/",
+        "indicator": "Geometries of regions, provinces and municipalities",
+        "levels": "19 autonomous communities and cities, 52 provinces, 8,131 municipalities",
+        "coverage": "October 2020 edition",
+        "license": "CC BY 4.0 · © Instituto Geográfico Nacional"
+      }
+    ],
+    "indicatorsTitle": "Indicators and formulas",
+    "saleTitle": "Sale price (€/m²)",
+    "saleBody": "Mean appraised value of free-market housing per square metre, all building ages, published quarterly by the Ministry of Housing.",
+    "rentTitle": "Rent (€/m² and €/month)",
+    "rentBody": "Median monthly rent of flats in multi-family buildings (the most rented type) according to SERPAVI, which crosses income tax returns with the Cadastre. It is an annual figure.",
+    "hpiTitle": "House Price Index",
+    "hpiBody": "INE general index with base 2015 = 100. To read it as a percentage: an index of 187 means prices 87 % higher than in 2015.",
+    "yoyTitle": "Year-on-year change",
+    "yoyFormula": "change (%) = (value of the period ÷ value of the same period a year earlier − 1) × 100",
+    "rentEffortTitle": "Rent effort (% of income)",
+    "rentEffortFormula": "rent effort (%) = monthly rent (€) × 12 ÷ mean net household income (€/year) × 100",
+    "rentEffortBody": "The share of an average household's annual income that would go on paying the area's median rent. Above 30 % is considered overburden.",
+    "saleEffortTitle": "Purchase effort (years of income)",
+    "saleEffortFormula": "purchase effort (years) = price (€/m²) × 80 m² ÷ mean net household income (€/year)",
+    "saleEffortBody": "Years of gross income it would take to buy a reference 80 m² home, spending nothing else and without financing.",
+    "effortNote": "Both efforts are calculated with data from the same year and territory. As household income is not published by municipality, effort is only available for Spain, regions and provinces.",
+    "limitsTitle": "Known limitations",
+    "limits": [
+      "SERPAVI does not publish a national total, and the Basque Country and Navarre (own tax regime) only have recent years.",
+      "Municipal appraised value only exists for municipalities with more than 25,000 inhabitants.",
+      "Household income by municipality has not been included: INE publishes it in 52 large tables that its API does not allow downloading.",
+      "Cadastre data is not used directly: SERPAVI already incorporates it for rents.",
+      "Municipal geometries date from 2020; 7 municipalities created later do not appear on the map."
+    ],
+    "apiTitle": "Programmatic access",
+    "apiBody": "The data is available through a public REST API that returns JSON. The main endpoints are:",
+    "apiEndpoints": [
+      "GET /api/prices/series — time series by area and indicator",
+      "GET /api/prices/snapshot — latest value of every area of a level",
+      "GET /api/prices/affordability — purchase and rent effort",
+      "GET /api/prices/export.csv — CSV download"
+    ],
+    "citeTitle": "How to cite",
+    "citeBody": "Always cite the original source, for example: \"Source: Ministry of Housing and Urban Agenda (SERPAVI), via Vivienda en Crisis\"."
+  },
+  "download": {
+    "lead": "Choose areas and an indicator and download the full series as CSV. The data can be reused citing the original source.",
+    "metaDescription": "Download sale and rent prices, the house price index and household income by area as CSV.",
+    "formTitle": "Build your download",
+    "indicatorLabel": "Indicator",
+    "indicatorHint": "Each indicator is available at specific territorial levels.",
+    "levelLabel": "Territorial level",
+    "levels": {
+      "country": "Spain",
+      "region": "Autonomous communities",
+      "province": "Provinces",
+      "municipality": "Municipalities"
+    },
+    "zonesLegend": "Areas (up to {max})",
+    "zonesHint": "Tick up to {max} areas.",
+    "selectAll": "Select the first {max}",
+    "clear": "Remove all",
+    "searchLabel": "Search for a municipality",
+    "searchHint": "Type at least 2 letters and pick from the list.",
+    "searchPlaceholder": "For example, Getafe",
+    "add": "Add",
+    "remove": "Remove {name}",
+    "selected": "Selected areas",
+    "noneSelected": "You have not chosen any area yet.",
+    "tooMany": "You can choose at most {max} areas.",
+    "notFound": "We could not find that municipality. Pick one from the list.",
+    "fromLabel": "From (year)",
+    "toLabel": "To (year)",
+    "yearsHint": "Optional. Leave empty to download the whole series.",
+    "submit": "Download CSV",
+    "urlLabel": "Direct link to this download",
+    "urlHint": "You can use this link in a spreadsheet or in your code.",
+    "needZone": "Choose at least one area to generate the download.",
+    "loadError": "We could not load the list of areas. Please try again later.",
+    "indicators": {
+      "sale:eur_m2": "Sale price (€/m²) · quarterly · MIVAU",
+      "rent:eur_m2": "Rent (€/m²) · annual · MIVAU (SERPAVI)",
+      "rent:eur_month": "Rent (€/month) · annual · MIVAU (SERPAVI)",
+      "hpi:index": "House Price Index · quarterly · INE",
+      "household_income:eur_year": "Mean net household income (€/year) · annual · INE"
+    },
+    "formatTitle": "File format",
+    "formatBody": "UTF-8 comma-separated CSV, one row per area and period, with these columns:",
+    "columns": "geo_code, name, indicator, unit, periodicity, year, period, label, value, source, dataset",
+    "licenseNote": "When reusing the data, cite the original source shown in the \"source\" column and check the conditions in the methodology."
+  }
+}

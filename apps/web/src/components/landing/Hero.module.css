@@ -1,0 +1,96 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block: var(--space-12) var(--space-16);
+  border-bottom: var(--space-3) solid var(--color-black);
+}
+
+/* Big red wedge rising from the bottom-left corner behind the copy. */
+.wedge {
+  position: absolute;
+  z-index: -1;
+  left: -8%;
+  bottom: 0;
+  width: 75%;
+  height: 46%;
+  background: var(--color-red);
+  clip-path: polygon(0 100%, 100% 100%, 0 18%);
+  opacity: 0.1;
+}
+.wedge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--halftone-red);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-10);
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-display);
+  line-height: 0.95;
+  letter-spacing: 0.005em;
+}
+.line1 {
+  display: block;
+}
+.line2 {
+  display: block;
+  margin-top: var(--space-3);
+  color: var(--color-red);
+}
+
+.lead {
+  max-width: 54ch;
+  margin: var(--space-8) 0 0;
+  font-size: var(--text-xl);
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+}
+
+.figure {
+  position: relative;
+  margin: 0;
+  justify-self: center;
+  width: min(100%, 440px);
+}
+.figure::before {
+  content: "";
+  position: absolute;
+  inset: var(--space-4) calc(var(--space-4) * -1) calc(var(--space-4) * -1) var(--space-4);
+  z-index: -1;
+  background: var(--color-black);
+}
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--border-thick) solid var(--color-black);
+}
+
+@media (max-width: 899px) {
+  .hero {
+    padding-block: var(--space-8) var(--space-12);
+  }
+  .figure {
+    width: min(78%, 360px);
+  }
+}

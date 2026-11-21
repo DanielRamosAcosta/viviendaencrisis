@@ -1,0 +1,301 @@
+{
+  "prices": {
+    "lead": "Cinco formas de mirar los precios de la vivienda en España: en el tiempo, en el mapa, comparando zonas, frente a los ingresos de los hogares y en un ranking.",
+    "metaDescription": "Herramientas para consultar la evolución, el mapa, las comparativas, la asequibilidad y el ranking de precios de la vivienda en España."
+  },
+  "data": {
+    "lead": "Todos los datos que usamos son públicos y reutilizables. Aquí puedes explorarlos municipio a municipio, descargarlos en CSV y entender de dónde salen.",
+    "metaDescription": "Datos abiertos sobre vivienda en España: explorador por municipio, descarga en CSV y metodología de las fuentes oficiales.",
+    "explorer": "Busca un municipio y consulta sus precios de compra y alquiler y su evolución.",
+    "download": "Construye tu propia descarga: elige zonas e indicador y obtén un CSV.",
+    "methodology": "Qué fuentes usamos, qué licencias tienen y cómo se calcula cada indicador.",
+    "apiTitle": "¿Programas?",
+    "apiBody": "Los mismos datos están disponibles en una API REST pública en JSON. La descripción de los endpoints está en la metodología."
+  },
+  "about": {
+    "lead": "Vivienda en Crisis es un observatorio ciudadano de datos abiertos sobre el mercado de la vivienda en España.",
+    "metaDescription": "Qué es Vivienda en Crisis, preguntas frecuentes, glosario de términos y privacidad.",
+    "project": "Por qué existe, quién lo hace y cómo está construido.",
+    "faq": "Respuestas cortas a las dudas más habituales.",
+    "glossary": "Qué significa cada término: €/m², SERPAVI, valor tasado, esfuerzo…",
+    "privacy": "Qué datos tratamos, para qué y cuáles son tus derechos."
+  },
+  "project": {
+    "lead": "Un observatorio público para que cualquier persona pueda comprobar, con datos oficiales, cómo ha cambiado el precio de la vivienda donde vive.",
+    "metaDescription": "Vivienda en Crisis es un Trabajo Final de Máster de la UOC: una plataforma de datos abiertos para la transparencia del mercado de la vivienda en España.",
+    "whyTitle": "Por qué",
+    "why1": "Los datos sobre vivienda existen, pero están dispersos en hojas de cálculo de ministerios e institutos, con formatos distintos y difíciles de comparar. Mientras tanto, el alquiler y la compra se llevan una parte cada vez mayor de los ingresos de los hogares.",
+    "why2": "Vivienda en Crisis reúne esas fuentes, las ordena por territorio y las presenta en gráficos, mapas y tablas que cualquiera puede entender, citar y descargar.",
+    "whatTitle": "Qué puedes hacer",
+    "what": [
+      "Ver la evolución de los precios de compra desde 1995 y del alquiler desde 2011.",
+      "Comparar comunidades, provincias y municipios por precio por m².",
+      "Consultar mapas coropléticos de toda España.",
+      "Calcular qué parte de la renta de un hogar se va en vivienda.",
+      "Descargar los datos en CSV para reutilizarlos."
+    ],
+    "principlesTitle": "Principios",
+    "principles": [
+      "Datos oficiales y citados: cada cifra indica su fuente y su periodo.",
+      "Nada inventado: no interpolamos ni rellenamos huecos.",
+      "Acceso libre: todo se puede consultar sin registro.",
+      "Accesible: cada gráfico tiene su tabla de datos y la web se puede usar con teclado y lector de pantalla."
+    ],
+    "whoTitle": "Quién lo hace",
+    "who": "Es el Trabajo Final del Máster Universitario en Desarrollo de Sitios y Aplicaciones Web de la Universitat Oberta de Catalunya (UOC). El código es abierto.",
+    "stackTitle": "Cómo está hecho",
+    "stack": "Next.js y React en la web, una API en Hono con base de datos MongoDB, y un proceso automático que descarga y normaliza los datos de cada fuente. Se aloja en servidores de la Unión Europea.",
+    "repo": "Ver el código fuente",
+    "artTitle": "La estética",
+    "art": "El diseño se inspira en el constructivismo ruso de los años veinte, que llevó el arte a los carteles y a las calles para comunicar de forma directa. Usamos su lenguaje —diagonales, rojo y negro, tipografía rotunda— para dar urgencia a los datos sin renunciar al rigor.",
+    "artCaption": "El Lissitzky, «Propuesta para una celebración PROUN en la calle» (1921). Dominio público. Fuente: Wikimedia Commons.",
+    "artAlt": "Boceto constructivista con formas geométricas rojas, negras y azules sobre papel claro y, abajo, una fotografía de una fachada decorada con carteles geométricos."
+  },
+  "faq": {
+    "lead": "Lo que más nos preguntan sobre los datos y la plataforma.",
+    "metaDescription": "Preguntas frecuentes sobre Vivienda en Crisis: de dónde salen los datos, cada cuánto se actualizan y cómo reutilizarlos.",
+    "items": [
+      {
+        "q": "¿De dónde salen los datos?",
+        "a": "De fuentes oficiales: el Ministerio de Vivienda y Agenda Urbana (valor tasado de la vivienda y sistema de referencia del alquiler, SERPAVI), el Instituto Nacional de Estadística (índice de precios de vivienda, renta de los hogares y padrón) y el Instituto Geográfico Nacional (límites territoriales)."
+      },
+      {
+        "q": "¿Necesito registrarme?",
+        "a": "No. Todos los datos, gráficos y mapas se pueden consultar y descargar sin cuenta. La cuenta solo sirve para funciones personales de la plataforma."
+      },
+      {
+        "q": "¿Cada cuánto se actualizan?",
+        "a": "Depende de la fuente. El valor tasado se publica cada trimestre; el SERPAVI y la renta de los hogares, una vez al año y con unos dos años de retraso. Cada cifra indica su periodo."
+      },
+      {
+        "q": "¿Por qué no hay alquiler para toda España?",
+        "a": "El SERPAVI publica datos por comunidad, provincia y municipio, pero no un total nacional. Además, País Vasco y Navarra tienen un régimen fiscal propio y solo cuentan con años recientes."
+      },
+      {
+        "q": "¿Por qué mi municipio no tiene precio de compra?",
+        "a": "El Ministerio solo publica el valor tasado de los municipios de más de 25.000 habitantes. En los demás puedes consultar el dato de su provincia."
+      },
+      {
+        "q": "¿Es lo mismo valor tasado que precio de venta?",
+        "a": "No exactamente. El valor tasado lo calculan las sociedades de tasación para las hipotecas y suele seguir de cerca al precio real, pero no es el precio que se paga en cada operación."
+      },
+      {
+        "q": "¿Puedo usar los datos en un artículo o investigación?",
+        "a": "Sí. Las fuentes permiten reutilizarlos citando el origen. Te pedimos que cites la fuente original (por ejemplo, «Fuente: Ministerio de Vivienda y Agenda Urbana») y, si te ha sido útil, Vivienda en Crisis."
+      },
+      {
+        "q": "He visto un error, ¿cómo lo comunico?",
+        "a": "Abre una incidencia en el repositorio del proyecto indicando la zona, el indicador y el periodo. Revisaremos el dato contra la fuente original."
+      }
+    ]
+  },
+  "glossary": {
+    "lead": "Los términos que aparecen en gráficos, mapas y tablas, explicados en lenguaje claro.",
+    "metaDescription": "Glosario de Vivienda en Crisis: precio por m², valor tasado, SERPAVI, índice de precios de vivienda, esfuerzo de compra y alquiler, y más.",
+    "items": [
+      {
+        "term": "Precio por m² (€/m²)",
+        "def": "Precio de la vivienda dividido entre su superficie. Permite comparar zonas con viviendas de tamaños distintos."
+      },
+      {
+        "term": "Valor tasado",
+        "def": "Valor que asigna una sociedad de tasación a una vivienda, normalmente para conceder una hipoteca. Lo publica el Ministerio de Vivienda cada trimestre."
+      },
+      {
+        "term": "Vivienda libre",
+        "def": "Vivienda que se vende o alquila a precio de mercado, sin la protección pública que limita el precio de la vivienda protegida."
+      },
+      {
+        "term": "SERPAVI",
+        "def": "Sistema Estatal de Referencia del Precio del Alquiler de Vivienda. Calcula el alquiler a partir de las declaraciones de la renta y del Catastro."
+      },
+      {
+        "term": "Alquiler mediano",
+        "def": "Valor que deja a la mitad de los alquileres por encima y a la otra mitad por debajo. Es más representativo que la media porque los alquileres muy caros lo distorsionan menos."
+      },
+      {
+        "term": "Índice de Precios de Vivienda (IPV)",
+        "def": "Indicador del INE que mide cómo cambian los precios de compraventa respecto a un año base (2015 = 100). Un valor de 187 significa que los precios son un 87 % más altos que en 2015."
+      },
+      {
+        "term": "Variación interanual",
+        "def": "Cambio porcentual respecto al mismo periodo del año anterior. Evita confundir subidas reales con efectos de temporada."
+      },
+      {
+        "term": "Renta neta media por hogar",
+        "def": "Ingresos anuales medios de un hogar después de impuestos y cotizaciones, según el Atlas de Distribución de Renta del INE."
+      },
+      {
+        "term": "Esfuerzo de alquiler",
+        "def": "Porcentaje de los ingresos anuales de un hogar que se destina a pagar el alquiler. Por encima del 30 % se considera sobreesfuerzo."
+      },
+      {
+        "term": "Esfuerzo de compra",
+        "def": "Años de ingresos íntegros de un hogar que costaría comprar una vivienda de 80 m², sin gastar en nada más."
+      },
+      {
+        "term": "Mapa coroplético",
+        "def": "Mapa en el que cada territorio se colorea según el valor de un indicador: en esta web, de crema (más barato) a rojo (más caro)."
+      },
+      {
+        "term": "Trimestre (T1–T4)",
+        "def": "Periodo de tres meses. El T1 va de enero a marzo; el T4, de octubre a diciembre."
+      }
+    ]
+  },
+  "methodology": {
+    "lead": "De dónde salen los datos, qué licencia tienen, cómo los tratamos y cómo se calcula cada indicador.",
+    "metaDescription": "Fuentes oficiales, licencias, tratamiento de datos y fórmulas de los indicadores de Vivienda en Crisis.",
+    "tocLabel": "En esta página",
+    "principlesTitle": "Cómo trabajamos los datos",
+    "principles": [
+      "Descargamos los ficheros directamente de los organismos que los publican y guardamos la fecha y la huella (SHA-256) de cada descarga.",
+      "No interpolamos ni imputamos: si la fuente no publica un valor, aquí tampoco aparece.",
+      "Asignamos a cada territorio su código oficial del INE para poder cruzar fuentes.",
+      "Redondeamos solo para eliminar ruido de las hojas de cálculo (1 decimal en el valor tasado, 2 en el alquiler)."
+    ],
+    "sourcesTitle": "Fuentes",
+    "sourcesCaption": "Conjuntos de datos integrados",
+    "colSource": "Fuente",
+    "colIndicator": "Indicador",
+    "colLevels": "Territorios",
+    "colCoverage": "Periodo",
+    "colLicense": "Licencia",
+    "sources": [
+      {
+        "name": "Valor tasado medio de vivienda libre",
+        "publisher": "Ministerio de Vivienda y Agenda Urbana",
+        "url": "https://boletinestadistico.transportes.gob.es/2?nivel=2&orden=35000000",
+        "indicator": "Precio de compra (€/m²), trimestral",
+        "levels": "España, comunidades, provincias y 297 municipios de más de 25.000 habitantes",
+        "coverage": "1995 – 2026 (municipios desde 2005)",
+        "license": "Reutilización de información del sector público (Ley 37/2007)"
+      },
+      {
+        "name": "SERPAVI — Sistema Estatal de Referencia del Precio del Alquiler",
+        "publisher": "Ministerio de Vivienda y Agenda Urbana",
+        "url": "https://www.mivau.gob.es/vivienda/alquila-bien-es-tu-derecho/serpavi",
+        "indicator": "Alquiler mediano (€/m² y €/mes), anual. Pisos en edificios plurifamiliares",
+        "levels": "Comunidades, provincias y 2.616 municipios",
+        "coverage": "2011 – 2024",
+        "license": "Reutilización de información del sector público (Ley 37/2007)"
+      },
+      {
+        "name": "Índice de Precios de Vivienda (IPV)",
+        "publisher": "Instituto Nacional de Estadística",
+        "url": "https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736152838&menu=ultiDatos&idp=1254735976607",
+        "indicator": "Índice general (2015 = 100), trimestral",
+        "levels": "España y comunidades",
+        "coverage": "2007 – 2025",
+        "license": "Reutilización libre citando la fuente (aviso legal del INE)"
+      },
+      {
+        "name": "Atlas de Distribución de Renta de los Hogares",
+        "publisher": "Instituto Nacional de Estadística",
+        "url": "https://www.ine.es/experimental/atlas/experimental_atlas.htm",
+        "indicator": "Renta neta media por hogar (€/año)",
+        "levels": "España, comunidades y provincias",
+        "coverage": "2015 – 2024 (España desde 2021)",
+        "license": "Reutilización libre citando la fuente (aviso legal del INE)"
+      },
+      {
+        "name": "Cifras oficiales de población (Padrón municipal)",
+        "publisher": "Instituto Nacional de Estadística",
+        "url": "https://www.ine.es/dynt3/inebase/es/index.htm?padre=517",
+        "indicator": "Población y lista oficial de municipios",
+        "levels": "8.138 municipios",
+        "coverage": "1 de enero de 2026",
+        "license": "Reutilización libre citando la fuente (aviso legal del INE)"
+      },
+      {
+        "name": "Líneas límite municipales",
+        "publisher": "Instituto Geográfico Nacional",
+        "url": "https://centrodedescargas.cnig.es/",
+        "indicator": "Geometrías de comunidades, provincias y municipios",
+        "levels": "19 comunidades y ciudades autónomas, 52 provincias, 8.131 municipios",
+        "coverage": "Edición de octubre de 2020",
+        "license": "CC BY 4.0 · © Instituto Geográfico Nacional"
+      }
+    ],
+    "indicatorsTitle": "Indicadores y fórmulas",
+    "saleTitle": "Precio de compra (€/m²)",
+    "saleBody": "Valor tasado medio de la vivienda libre por metro cuadrado, de todas las antigüedades, publicado cada trimestre por el Ministerio de Vivienda.",
+    "rentTitle": "Alquiler (€/m² y €/mes)",
+    "rentBody": "Alquiler mensual mediano de los pisos en edificios plurifamiliares (la tipología más alquilada) según el SERPAVI, que cruza las declaraciones de la renta con el Catastro. Es un dato anual.",
+    "hpiTitle": "Índice de Precios de Vivienda",
+    "hpiBody": "Índice general del INE con base 2015 = 100. Para leerlo como porcentaje: un índice de 187 indica precios un 87 % más altos que en 2015.",
+    "yoyTitle": "Variación interanual",
+    "yoyFormula": "variación (%) = (valor del periodo ÷ valor del mismo periodo del año anterior − 1) × 100",
+    "rentEffortTitle": "Esfuerzo de alquiler (% de la renta)",
+    "rentEffortFormula": "esfuerzo de alquiler (%) = alquiler mensual (€) × 12 ÷ renta neta media del hogar (€/año) × 100",
+    "rentEffortBody": "Indica qué parte de los ingresos anuales de un hogar medio se iría en pagar el alquiler mediano de la zona. A partir del 30 % se habla de sobreesfuerzo.",
+    "saleEffortTitle": "Esfuerzo de compra (años de renta)",
+    "saleEffortFormula": "esfuerzo de compra (años) = precio (€/m²) × 80 m² ÷ renta neta media del hogar (€/año)",
+    "saleEffortBody": "Años de ingresos íntegros que costaría comprar una vivienda de referencia de 80 m², sin gastar en nada más ni contar con financiación.",
+    "effortNote": "Ambos esfuerzos se calculan con datos del mismo año y del mismo territorio. Como la renta de los hogares no está publicada por municipio, el esfuerzo solo se ofrece para España, comunidades y provincias.",
+    "limitsTitle": "Limitaciones conocidas",
+    "limits": [
+      "El SERPAVI no publica un total nacional, y País Vasco y Navarra (con régimen fiscal propio) solo tienen años recientes.",
+      "El valor tasado municipal solo existe para municipios de más de 25.000 habitantes.",
+      "La renta de los hogares por municipio no se ha incorporado: el INE la publica en 52 tablas de gran volumen que su API no permite descargar.",
+      "Los datos del Catastro no se usan directamente: el SERPAVI ya los incorpora para el alquiler.",
+      "Las geometrías municipales son de 2020; 7 municipios creados después no aparecen en el mapa."
+    ],
+    "apiTitle": "Acceso programático",
+    "apiBody": "Los datos están disponibles en una API REST pública que devuelve JSON. Los endpoints principales son:",
+    "apiEndpoints": [
+      "GET /api/prices/series — series temporales por zona e indicador",
+      "GET /api/prices/snapshot — último valor de todas las zonas de un nivel",
+      "GET /api/prices/affordability — esfuerzo de compra y alquiler",
+      "GET /api/prices/export.csv — descarga en CSV"
+    ],
+    "citeTitle": "Cómo citar",
+    "citeBody": "Cita siempre la fuente original, por ejemplo: «Fuente: Ministerio de Vivienda y Agenda Urbana (SERPAVI), vía Vivienda en Crisis»."
+  },
+  "download": {
+    "lead": "Elige las zonas y el indicador y descarga la serie completa en CSV. Los datos son reutilizables citando la fuente original.",
+    "metaDescription": "Descarga en CSV los precios de compra y alquiler, el índice de precios de vivienda y la renta de los hogares por zona.",
+    "formTitle": "Construye tu descarga",
+    "indicatorLabel": "Indicador",
+    "indicatorHint": "Cada indicador está disponible en unos niveles territoriales concretos.",
+    "levelLabel": "Nivel territorial",
+    "levels": {
+      "country": "España",
+      "region": "Comunidades autónomas",
+      "province": "Provincias",
+      "municipality": "Municipios"
+    },
+    "zonesLegend": "Zonas (hasta {max})",
+    "zonesHint": "Marca hasta {max} zonas.",
+    "selectAll": "Seleccionar las primeras {max}",
+    "clear": "Quitar todas",
+    "searchLabel": "Busca un municipio",
+    "searchHint": "Escribe al menos 2 letras y elige de la lista.",
+    "searchPlaceholder": "Por ejemplo, Getafe",
+    "add": "Añadir",
+    "remove": "Quitar {name}",
+    "selected": "Zonas elegidas",
+    "noneSelected": "Todavía no has elegido ninguna zona.",
+    "tooMany": "Puedes elegir como máximo {max} zonas.",
+    "notFound": "No encontramos ese municipio. Elige uno de la lista.",
+    "fromLabel": "Desde (año)",
+    "toLabel": "Hasta (año)",
+    "yearsHint": "Opcional. Déjalo vacío para descargar toda la serie.",
+    "submit": "Descargar CSV",
+    "urlLabel": "Enlace directo a esta descarga",
+    "urlHint": "Puedes usar este enlace en una hoja de cálculo o en tu código.",
+    "needZone": "Elige al menos una zona para generar la descarga.",
+    "loadError": "No hemos podido cargar la lista de zonas. Inténtalo de nuevo más tarde.",
+    "indicators": {
+      "sale:eur_m2": "Precio de compra (€/m²) · trimestral · MIVAU",
+      "rent:eur_m2": "Alquiler (€/m²) · anual · MIVAU (SERPAVI)",
+      "rent:eur_month": "Alquiler (€/mes) · anual · MIVAU (SERPAVI)",
+      "hpi:index": "Índice de Precios de Vivienda · trimestral · INE",
+      "household_income:eur_year": "Renta neta media por hogar (€/año) · anual · INE"
+    },
+    "formatTitle": "Formato del fichero",
+    "formatBody": "CSV en UTF-8 separado por comas, una fila por zona y periodo, con estas columnas:",
+    "columns": "geo_code, name, indicator, unit, periodicity, year, period, label, value, source, dataset",
+    "licenseNote": "Al reutilizar los datos, cita la fuente original que aparece en la columna «source» y consulta las condiciones en la metodología."
+  }
+}

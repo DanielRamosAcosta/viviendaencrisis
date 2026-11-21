@@ -1,0 +1,68 @@
+{
+  "lead": "What personal data we process, why, for how long and how you can exercise your rights. In short: browsing the site requires no data from you.",
+  "metaDescription": "Privacy and cookie policy of Vivienda en Crisis under the GDPR and Spain's LOPDGDD.",
+  "updated": "Last updated: December 2026.",
+  "summaryTitle": "In short",
+  "summary": [
+    "You can browse and download all the data without signing up or giving any personal data.",
+    "If you create an account, we store your email address and name only so you can sign in.",
+    "We only use one strictly necessary cookie to keep your session.",
+    "Visit statistics (Umami) are only enabled if you accept them.",
+    "Everything is hosted in the European Union and we never sell or share data with anyone."
+  ],
+  "controllerTitle": "Data controller",
+  "controllerBody": "The controller is the author of Vivienda en Crisis, a project developed as a Master's thesis at the Universitat Oberta de Catalunya (UOC). The UOC is not responsible for this processing.",
+  "contactBody": "For any privacy question or to exercise your rights, write to:",
+  "contactLink": "privacidad@viviendaencrisis.com",
+  "dataTitle": "What data we process and why",
+  "colData": "Data",
+  "colPurpose": "Purpose",
+  "colBasis": "Legal basis",
+  "colRetention": "Retention",
+  "dataCaption": "Personal data processing",
+  "rows": [
+    {
+      "data": "Email address and name",
+      "purpose": "Create and manage your account and send you the sign-in link",
+      "basis": "Performance of the service you request (art. 6.1.b GDPR)",
+      "retention": "While you keep the account. You can delete it yourself in \"My account\"."
+    },
+    {
+      "data": "Session cookie",
+      "purpose": "Keep you signed in",
+      "basis": "Legitimate interest; technical cookie exempt from consent",
+      "retention": "Until you sign out or it expires"
+    },
+    {
+      "data": "Anonymous visit statistics (Umami)",
+      "purpose": "Know which pages are used to improve the site",
+      "basis": "Your consent (art. 6.1.a GDPR)",
+      "retention": "Aggregated data that does not identify you"
+    },
+    {
+      "data": "Technical error data (Sentry)",
+      "purpose": "Detect and fix application errors",
+      "basis": "Legitimate interest in keeping the service secure and running",
+      "retention": "According to Sentry's retention policy (30 days on the free plan)",
+      "url": "https://docs.sentry.io/security-legal-pii/security/data-retention-periods/"
+    }
+  ],
+  "cookiesTitle": "Cookies",
+  "cookiesBody": "We use a single first-party, strictly necessary cookie to keep your session when you sign in; it does not require consent. If you accept visit measurement, we load Umami, a privacy-friendly analytics tool that uses no advertising cookies and does not track you across sites. If you reject it, it is not loaded. Your choice is stored in your browser for 6 months.",
+  "cookiesChange": "You can change your choice at any time:",
+  "providersTitle": "Providers and data location",
+  "providers": [
+    "Scaleway (France): hosting of the website and the API in the European Union.",
+    "MongoDB Atlas: database hosted in a European Union region.",
+    "Sentry: error monitoring in its European Union region.",
+    "Umami Cloud: visit statistics, only with your consent.",
+    "Transactional email service: only to send you the sign-in link."
+  ],
+  "providersNote": "These providers act as data processors and only use the data to provide their service. Your account data is not transferred outside the European Economic Area.",
+  "rightsTitle": "Your rights",
+  "rightsBody": "You can access, rectify and erase your data, object to or restrict its processing, and request its portability. You can also withdraw your consent at any time, without affecting prior processing. In \"My account\" you can change your name and delete your account directly.",
+  "complaintBody": "If you think we have not handled your rights properly, you can file a complaint with the Spanish Data Protection Agency.",
+  "complaintLink": "Spanish Data Protection Agency (aepd.es)",
+  "minorsTitle": "Minors",
+  "minorsBody": "Accounts are intended for people aged 14 or over, the minimum age to consent to data processing in Spain."
+}

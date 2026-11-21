@@ -54,7 +54,7 @@
   gap: var(--space-3);
   font-family: var(--font-display);
   font-size: var(--text-2xl);
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -66,7 +66,7 @@
 }
 
 .slogan {
-  font-family: var(--font-display);
+  font-family: var(--font-condensed);
   font-size: var(--text-xl);
   font-weight: 500;
   text-transform: uppercase;
@@ -90,7 +90,7 @@
   margin-top: var(--space-2);
 }
 .colTitle {
-  font-family: var(--font-display);
+  font-family: var(--font-condensed);
   font-size: var(--text-lg);
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
@@ -112,4 +112,20 @@
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-6);
   margin-top: var(--space-3);
+}
+
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-cream);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgb(245 230 200 / 0.4);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.linkButton:hover {
+  color: var(--color-offwhite);
+  text-decoration-color: var(--color-red);
 }

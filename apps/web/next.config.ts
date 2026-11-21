@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: new URL("../../", import.meta.url).pathname,
   transpilePackages: ["@viviendaencrisis/shared"],
+  images: { formats: ["image/avif", "image/webp"] },
 };
 
 // Source maps are uploaded to Sentry only when SENTRY_AUTH_TOKEN is present (deploy pipeline)

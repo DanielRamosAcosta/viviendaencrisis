@@ -29,9 +29,9 @@ export function SectionHeader({
   const Heading = level === 2 ? "h2" : "h3";
   return (
     <div className={[styles.header, styles[tone], className].filter(Boolean).join(" ")}>
-      <span className={styles.bar} aria-hidden="true" />
       <div className={styles.text}>
         <Heading id={id} className={level === 2 ? styles.h2 : styles.h3}>
+          <span className={styles.bar} aria-hidden="true" />
           {title}
         </Heading>
         {description ? <p className={styles.description}>{description}</p> : null}

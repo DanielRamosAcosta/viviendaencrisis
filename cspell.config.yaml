@@ -29,6 +29,8 @@ ignorePaths:
   - data/**
   # Test fixtures: a slice of the processed open data (Spanish place names)
   - apps/web/**/__fixtures__/*.json
+  # Image/font attribution: original (often Spanish) titles and author names
+  - assets/CREDITS.json
   - docs/**
   - backlog/**
   - .claude/**
@@ -99,6 +101,22 @@ words:
   - nologin
   # Official Spanish data-source names and column headers (proper nouns)
   - SERPAVI
+  - Cadastre
+  - Getafe
+  - LOPDGDD
+  - AEPD
+  - aepd
+  # Institutions, artworks and typefaces cited in the content pages
+  - Universitat
+  - Oberta
+  - Catalunya
+  - Instituto
+  - Geográfico
+  - Nacional
+  - Lissitzky
+  - PROUN
+  - proun
+  - KONSTRUKT
   - Serpavi
   - CCAA
   - Periodo

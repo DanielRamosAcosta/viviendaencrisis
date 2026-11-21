@@ -40,7 +40,7 @@
 .table thead th {
   background: var(--color-black);
   color: var(--color-cream);
-  font-family: var(--font-display);
+  font-family: var(--font-condensed);
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -73,4 +73,16 @@
   margin: var(--space-2) 0 0;
   font-size: var(--text-xs);
   color: var(--text-muted);
+}
+
+.wrap {
+  min-width: 44rem;
+}
+.wrap td,
+.wrap tbody th {
+  min-width: 9rem;
+  max-width: 24rem;
+}
+.wrap thead th {
+  white-space: normal;
 }

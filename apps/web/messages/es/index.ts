@@ -14,6 +14,10 @@ import priceCompare from "./priceCompare.json";
 import priceAffordability from "./priceAffordability.json";
 import priceRanking from "./priceRanking.json";
 import maps from "./maps.json";
+import landing from "./landing.json";
+import consent from "./consent.json";
+import content from "./content.json";
+import privacy from "./privacy.json";
 
 const messages = {
   common,
@@ -31,5 +35,9 @@ const messages = {
   priceAffordability,
   priceRanking,
   maps,
+  landing,
+  consent,
+  content,
+  privacy,
 };
 export default messages;
