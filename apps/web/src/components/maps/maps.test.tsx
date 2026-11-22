@@ -95,6 +95,7 @@ describe("Legend", () => {
         ]}
         metric={metric}
         missing={1}
+        why="Motivo"
       />,
     );
     const items = screen.getAllByRole("listitem").map((li) => li.textContent);
@@ -104,7 +105,7 @@ describe("Legend", () => {
   });
 
   it("explains when there is no data at all", () => {
-    wrap(<Legend ranges={[]} metric={metric} missing={52} />);
+    wrap(<Legend ranges={[]} metric={metric} missing={52} why="Motivo" />);
     expect(screen.getByText("Sin datos para este indicador y nivel.")).toBeInTheDocument();
   });
 });

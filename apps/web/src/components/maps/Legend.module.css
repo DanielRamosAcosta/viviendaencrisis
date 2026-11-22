@@ -63,3 +63,9 @@
   font-size: var(--text-xs);
   color: var(--color-gray);
 }
+
+.why {
+  margin: var(--space-1) 0 0 calc(1.75rem + var(--space-2));
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}

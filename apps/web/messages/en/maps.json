@@ -9,7 +9,8 @@
     "sale_eur_m2": "Sale price per m²",
     "rent_eur_m2": "Rent per m²",
     "rent_eur_month": "Monthly rent",
-    "hpi_index": "House price index"
+    "hpi_index": "House price index",
+    "tension": "Stressed areas (approx.)"
   },
   "units": {
     "eur_m2": "€/m²",
@@ -136,5 +137,52 @@
       "yoyContext": "year on year",
       "periodNote": "Latest data: {period}"
     }
-  }
+  },
+  "noDataWhy": {
+    "sale_eur_m2": "{level, select, municipality {The Ministry only publishes appraised values for municipalities over 25,000 inhabitants.} other {No appraised value published for the latest quarter.}}",
+    "rent_eur_m2": "{level, select, municipality {SERPAVI only covers municipalities with enough declared rental contracts (about 2,600).} other {No SERPAVI value for the latest year.}}",
+    "rent_eur_month": "{level, select, municipality {SERPAVI only covers municipalities with enough declared rental contracts (about 2,600).} other {No SERPAVI value for the latest year.}}",
+    "hpi_index": "INE only publishes the House Price Index by region.",
+    "tension": "No five-year rent series to compute the criteria."
+  },
+  "tension": {
+    "disclaimerTitle": "Approximation, not the official declaration",
+    "disclaimer": "Approximation with open data following the criteria of Ley 12/2023; it is not the official declaration of a stressed residential market area.",
+    "methodology": "How it is computed",
+    "legendTitle": "Stressed areas (approx.)",
+    "status": {
+      "both": "Meets both criteria",
+      "price": "Price criterion",
+      "effort": "Effort criterion",
+      "none": "Meets neither criterion",
+      "no_data": "No data"
+    },
+    "count": "{count, plural, one {# zone} other {# zones}}",
+    "criteria": {
+      "price": "Price: rents rose more than 3 points above CPI over the last five years.",
+      "effort": "Effort: average rent exceeds 30 % of average household income (regions and provinces only: no municipal income).",
+      "noise": "Small municipalities have few declared contracts: their changes are noisier and should be read with caution."
+    },
+    "period": "Period: {from}–{to}",
+    "tooltipGrowth": "rent {rent} vs CPI {cpi} ({from}–{to})",
+    "tooltipEffort": "Effort: {effort} of income",
+    "noDataWhy": "No five-year rent series to compute the criteria.",
+    "criterion": {
+      "met": "Yes",
+      "notMet": "No",
+      "unknown": "No data"
+    },
+    "panel": {
+      "rentGrowth": "Rent growth",
+      "cpiGrowth": "CPI growth",
+      "excess": "Excess over CPI",
+      "priceCriterion": "Price criterion",
+      "effort": "Effort (rent / income)",
+      "effortCriterion": "Effort criterion"
+    },
+    "table": {
+      "status": "Status"
+    }
+  },
+  "periodRange": "Period: {period}"
 }

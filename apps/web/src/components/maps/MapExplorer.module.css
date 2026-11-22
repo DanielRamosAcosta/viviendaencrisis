@@ -1,6 +1,13 @@
 .explorer {
+  /* Tension layer: "effort criterion" needs a hue distinct from the cream→red price ramp (proposed token) */
+  --tension-effort: #6b4a3a;
   display: grid;
   gap: var(--space-4);
+}
+
+/* Grid items default to min-width: auto; wide tables must scroll inside their region, not widen the page. */
+.explorer > * {
+  min-width: 0;
 }
 
 /* Controls */
@@ -145,6 +152,8 @@
 /* Fixed aspect ratio reserves the space before the Leaflet chunk loads: no layout shift. */
 .mapBox {
   position: relative;
+  /* Without an explicit width, aspect-ratio + min-height would widen the box on narrow screens */
+  width: 100%;
   /* Own stacking context + clip: Leaflet panes (z-index 400–1000), canvas and tooltips stay inside the
      frame and below page overlays such as the consent banner. */
   isolation: isolate;

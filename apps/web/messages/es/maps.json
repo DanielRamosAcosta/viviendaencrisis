@@ -9,7 +9,8 @@
     "sale_eur_m2": "Compraventa por m²",
     "rent_eur_m2": "Alquiler por m²",
     "rent_eur_month": "Alquiler mensual",
-    "hpi_index": "Índice de precios de vivienda"
+    "hpi_index": "Índice de precios de vivienda",
+    "tension": "Zonas tensionadas (aprox.)"
   },
   "units": {
     "eur_m2": "€/m²",
@@ -136,5 +137,52 @@
       "yoyContext": "interanual",
       "periodNote": "Último dato: {period}"
     }
-  }
+  },
+  "noDataWhy": {
+    "sale_eur_m2": "{level, select, municipality {El Ministerio solo publica el valor tasado en municipios de más de 25.000 habitantes.} other {Sin valor tasado publicado para el último trimestre.}}",
+    "rent_eur_m2": "{level, select, municipality {El SERPAVI solo cubre los municipios con suficientes contratos de alquiler declarados (unos 2.600).} other {Sin dato del SERPAVI para el último año.}}",
+    "rent_eur_month": "{level, select, municipality {El SERPAVI solo cubre los municipios con suficientes contratos de alquiler declarados (unos 2.600).} other {Sin dato del SERPAVI para el último año.}}",
+    "hpi_index": "El INE solo publica el Índice de Precios de Vivienda por comunidad autónoma.",
+    "tension": "Sin serie de alquiler de cinco años para calcular los criterios."
+  },
+  "tension": {
+    "disclaimerTitle": "Aproximación, no declaración oficial",
+    "disclaimer": "Aproximación con datos abiertos según los criterios de la Ley 12/2023; no es la declaración oficial de zona de mercado residencial tensionado.",
+    "methodology": "Cómo se calcula",
+    "legendTitle": "Zonas tensionadas (aprox.)",
+    "status": {
+      "both": "Cumple los dos criterios",
+      "price": "Criterio de precio",
+      "effort": "Criterio de esfuerzo",
+      "none": "No cumple ningún criterio",
+      "no_data": "Sin datos"
+    },
+    "count": "{count, plural, one {# zona} other {# zonas}}",
+    "criteria": {
+      "price": "Precio: el alquiler ha subido más de 3 puntos por encima del IPC en los últimos cinco años.",
+      "effort": "Esfuerzo: el alquiler medio supera el 30 % de la renta media del hogar (solo comunidades y provincias: no hay renta municipal).",
+      "noise": "En municipios pequeños hay pocos contratos declarados: sus variaciones son más inestables y deben leerse con cautela."
+    },
+    "period": "Periodo: {from}–{to}",
+    "tooltipGrowth": "alquiler {rent} vs IPC {cpi} ({from}–{to})",
+    "tooltipEffort": "Esfuerzo: {effort} de la renta",
+    "noDataWhy": "Sin serie de alquiler de cinco años para calcular los criterios.",
+    "criterion": {
+      "met": "Sí",
+      "notMet": "No",
+      "unknown": "Sin datos"
+    },
+    "panel": {
+      "rentGrowth": "Subida del alquiler",
+      "cpiGrowth": "Subida del IPC",
+      "excess": "Exceso sobre el IPC",
+      "priceCriterion": "Criterio de precio",
+      "effort": "Esfuerzo (alquiler / renta)",
+      "effortCriterion": "Criterio de esfuerzo"
+    },
+    "table": {
+      "status": "Situación"
+    }
+  },
+  "periodRange": "Periodo: {period}"
 }

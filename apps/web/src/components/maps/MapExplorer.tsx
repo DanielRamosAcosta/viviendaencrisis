@@ -1,29 +1,30 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { periodLabel } from "@viviendaencrisis/shared";
 import { formatPct } from "@/lib/format";
-import type { MapLevel } from "@/lib/maps/geometry";
-import {
-  formatValue,
-  isMapLevel,
-  MAP_LEVELS,
-  MAP_METRICS,
-  metricById,
-} from "@/lib/maps/indicators";
-import { drillTargetFor, resolveLevel, viewQuery } from "@/lib/maps/view";
+import type { ZoneDatum } from "@/lib/maps/geometry";
+import { formatValue, MAP_LEVELS, MAP_METRICS, type MapMetric } from "@/lib/maps/indicators";
+import { drillTargetFor } from "@/lib/maps/view";
 import { Button } from "@/components/ui/Button";
 import { Field, Fieldset, Select } from "@/components/ui/Field";
 import { Notice } from "@/components/ui/Notice";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import type { ZoneTooltip } from "./ChoroplethMap";
 import { Legend } from "./Legend";
+import {
+  TensionDisclaimer,
+  TensionLegend,
+  TensionPanel,
+  TensionTable,
+  useTensionTooltip,
+} from "./TensionLayer";
 import { ZonePanel } from "./ZonePanel";
 import { ZoneTable } from "./ZoneTable";
-import { useMapData, useProvinceName } from "./useMapData";
+import { useMapData, useProvinceName, type MapData } from "./useMapData";
+import { useMapView } from "./useMapView";
 import styles from "./MapExplorer.module.css";
 
 const ChoroplethMap = dynamic(() => import("./ChoroplethMap"), {
@@ -31,7 +32,7 @@ const ChoroplethMap = dynamic(() => import("./ChoroplethMap"), {
   loading: () => <div className={styles.mapPlaceholder} aria-hidden="true" />,
 });
 
-const PROVINCE_RE = /^\d{2}$/;
+type View = ReturnType<typeof useMapView>;
 
 function statusText(
   loading: boolean,
@@ -42,6 +43,12 @@ function statusText(
   if (loading) return t("status.loading");
   if (failed) return t("status.error");
   return summary;
+}
+
+/** Period shown next to the scope: snapshot period, or the 5-year window of the tension layer. */
+function periodOf(data: MapData): string | null {
+  if (data.tension) return `${data.tension.fromYear}–${data.tension.toYear}`;
+  return data.snapshot ? periodLabel(data.snapshot.year, data.snapshot.period) : null;
 }
 
 /** Loading badge or error notice (with retry) over the map. */
@@ -63,156 +70,151 @@ function MapOverlay({ failed, onRetry }: { failed: boolean; onRetry: () => void 
   );
 }
 
+/** Indicator select + territorial level segmented control. */
+function MapControls({ view }: { view: View }) {
+  const t = useTranslations("maps");
+  const optionLabel = (m: MapMetric) => {
+    const name = t(`metrics.${m.id}`);
+    if (m.kind === "tension") return name;
+    const unit = t(`units.${m.unit}`);
+    return `${name} (${unit})`;
+  };
+  return (
+    <form
+      className={styles.controls}
+      onSubmit={(e) => e.preventDefault()}
+      aria-label={t("controls.label")}
+    >
+      <Field id="map-metric" label={t("controls.metric")} className={styles.field}>
+        {(control) => (
+          <Select
+            {...control}
+            value={view.metric.id}
+            onChange={(e) => view.selectMetric(e.target.value)}
+          >
+            {MAP_METRICS.map((m) => (
+              <option key={m.id} value={m.id}>
+                {optionLabel(m)}
+              </option>
+            ))}
+          </Select>
+        )}
+      </Field>
+      <Fieldset legend={t("controls.level")} className={styles.levels}>
+        <div className={styles.segmented}>
+          {MAP_LEVELS.map((l) => {
+            const available = view.metric.levels.includes(l);
+            return (
+              <label key={l} className={styles.segment} data-disabled={!available || undefined}>
+                <input
+                  type="radio"
+                  name="map-level"
+                  value={l}
+                  checked={view.level === l}
+                  disabled={!available}
+                  onChange={() => view.changeLevel(l)}
+                />
+                <span>{t(`levels.${l}`)}</span>
+              </label>
+            );
+          })}
+        </div>
+      </Fieldset>
+    </form>
+  );
+}
+
+/** "España / Province" scope breadcrumb and the data period. */
+function ScopeNav({ view, scope, period }: { view: View; scope: string; period: string | null }) {
+  const t = useTranslations("maps");
+  return (
+    <nav className={styles.crumbs} aria-label={t("crumbs.label")}>
+      <ol>
+        <li>
+          {view.parent ? (
+            <button type="button" className={styles.crumbLink} onClick={view.leaveDrill}>
+              {t("spain")}
+            </button>
+          ) : (
+            <span aria-current="location">{t("spain")}</span>
+          )}
+        </li>
+        {view.parent && (
+          <li>
+            <span aria-current="location">{scope}</span>
+          </li>
+        )}
+      </ol>
+      {period && (
+        <p className={styles.period}>
+          {t(view.metric.kind === "tension" ? "periodRange" : "period", { period })}
+        </p>
+      )}
+    </nav>
+  );
+}
+
+/** Tooltip for quantile metrics; zones without data explain the source coverage. */
+function useQuantileTooltip(byCode: Map<string, ZoneDatum>, metric: MapMetric, why: string) {
+  const t = useTranslations("maps");
+  const unit = t(`units.${metric.unit}`);
+  return useCallback(
+    (code: string): ZoneTooltip => {
+      const r = byCode.get(code);
+      if (r?.value == null) return { name: r?.name ?? code, value: t("table.noData"), note: why };
+      return {
+        name: r.name,
+        value: `${formatValue(r.value, metric)} ${unit}`,
+        yoy: r.yoyPct == null ? undefined : t("tooltipYoy", { value: formatPct(r.yoyPct) }),
+      };
+    },
+    [byCode, metric, unit, why, t],
+  );
+}
+
 /** Interactive choropleth explorer: metric + level controls, map, legend, side panel and synced zone table. */
 export function MapExplorer() {
   const t = useTranslations("maps");
-  const params = useSearchParams();
-
-  const [metricId, setMetricId] = useState(() => metricById(params.get("metric")).id);
-  const [level, setLevel] = useState<MapLevel>(() => {
-    const l = params.get("level");
-    return isMapLevel(l) ? l : "province";
-  });
-  const [parent, setParent] = useState<string | null>(() => {
-    const p = params.get("parent");
-    return p && PROVINCE_RE.test(p) ? p : null;
-  });
-  const [selected, setSelected] = useState<string | null>(() => params.get("zone"));
+  const view = useMapView();
+  const { metric, level, parent, selected } = view;
   const [retry, setRetry] = useState(0);
-
-  const metric = metricById(metricId);
-  const effectiveLevel = resolveLevel(parent, metric, level);
-
-  // Keep the view shareable without triggering a server navigation.
-  useEffect(() => {
-    window.history.replaceState(
-      null,
-      "",
-      viewQuery({ metric: metric.id, level: effectiveLevel, parent, zone: selected }),
-    );
-  }, [metric.id, effectiveLevel, parent, selected]);
-
-  const { rows, ranges, steps, ranks, split, snapshot, loading, failed } = useMapData(
-    metric,
-    effectiveLevel,
-    parent,
-    retry,
-  );
+  const data = useMapData(metric, level, parent, retry);
   const parentName = useProvinceName(parent);
-  const byCode = useMemo(() => new Map(rows.map((r) => [r.code, r])), [rows]);
+  const byCode = useMemo(() => new Map(data.rows.map((r) => [r.code, r])), [data.rows]);
+  const isTension = metric.kind === "tension";
 
-  const unit = t(`units.${metric.unit}`);
-  const tooltip = useCallback(
-    (code: string): ZoneTooltip => {
-      const r = byCode.get(code);
-      return {
-        name: r?.name ?? code,
-        value: r?.value == null ? t("table.noData") : `${formatValue(r.value, metric)} ${unit}`,
-        yoy: r?.yoyPct == null ? undefined : t("tooltipYoy", { value: formatPct(r.yoyPct) }),
-      };
-    },
-    [byCode, metric, unit, t],
+  const why = t(`noDataWhy.${metric.id}`, { level });
+  const quantileTooltip = useQuantileTooltip(byCode, metric, why);
+  const tensionTooltip = useTensionTooltip(data.tensionRows, data.tension);
+
+  const drillTarget = drillTargetFor(
+    parent,
+    level,
+    selected && byCode.has(selected) ? selected : null,
   );
-
-  const select = useCallback((code: string) => setSelected((s) => (s === code ? null : code)), []);
-  const selectedRow = selected ? (byCode.get(selected) ?? null) : null;
-
-  const changeLevel = (l: MapLevel) => {
-    setLevel(l);
-    setParent(null);
-    setSelected(null);
-  };
-  const drill = (province: string) => {
-    setParent(province);
-    setSelected((s) => (s?.length === 5 ? s : null));
-  };
-  const leaveDrill = () => {
-    setSelected(parent);
-    setParent(null);
-    setLevel("province");
-  };
-
-  const drillTarget = drillTargetFor(parent, effectiveLevel, selectedRow?.code ?? null);
-  const levelName = t(`levels.${effectiveLevel}`);
-  const period = snapshot ? periodLabel(snapshot.year, snapshot.period) : null;
+  const onDrill = drillTarget ? () => view.drill(drillTarget) : undefined;
+  const levelName = t(`levels.${level}`);
+  const period = periodOf(data);
   const scope = parentName ?? t("spain");
+  const withData = isTension
+    ? data.tensionRows.filter((r) => r.item && r.item.status !== "no_data").length
+    : data.ranks.total;
   const summary = t("summary", {
     metric: t(`metrics.${metric.id}`),
     level: levelName,
     scope,
     period: period ?? "—",
-    count: ranks.total,
+    count: withData,
   });
 
   return (
     <div className={styles.explorer}>
-      <form
-        className={styles.controls}
-        onSubmit={(e) => e.preventDefault()}
-        aria-label={t("controls.label")}
-      >
-        <Field id="map-metric" label={t("controls.metric")} className={styles.field}>
-          {(control) => (
-            <Select
-              {...control}
-              value={metric.id}
-              onChange={(e) => {
-                setMetricId(metricById(e.target.value).id);
-                setSelected(null);
-              }}
-            >
-              {MAP_METRICS.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {t(`metrics.${m.id}`)} ({t(`units.${m.unit}`)})
-                </option>
-              ))}
-            </Select>
-          )}
-        </Field>
-        <Fieldset legend={t("controls.level")} className={styles.levels}>
-          <div className={styles.segmented}>
-            {MAP_LEVELS.map((l) => {
-              const available = metric.levels.includes(l);
-              return (
-                <label key={l} className={styles.segment} data-disabled={!available || undefined}>
-                  <input
-                    type="radio"
-                    name="map-level"
-                    value={l}
-                    checked={effectiveLevel === l}
-                    disabled={!available}
-                    onChange={() => changeLevel(l)}
-                  />
-                  <span>{t(`levels.${l}`)}</span>
-                </label>
-              );
-            })}
-          </div>
-        </Fieldset>
-      </form>
-
-      <nav className={styles.crumbs} aria-label={t("crumbs.label")}>
-        <ol>
-          <li>
-            {parent ? (
-              <button type="button" className={styles.crumbLink} onClick={leaveDrill}>
-                {t("spain")}
-              </button>
-            ) : (
-              <span aria-current="location">{t("spain")}</span>
-            )}
-          </li>
-          {parent && (
-            <li>
-              <span aria-current="location">{scope}</span>
-            </li>
-          )}
-        </ol>
-        {period && <p className={styles.period}>{t("period", { period })}</p>}
-      </nav>
+      <MapControls view={view} />
+      <ScopeNav view={view} scope={scope} period={period} />
+      {isTension && <TensionDisclaimer />}
 
       <p className="visually-hidden" role="status">
-        {statusText(loading, failed, t, summary)}
+        {statusText(data.loading, data.failed, t, summary)}
       </p>
 
       <div className={styles.layout}>
@@ -221,36 +223,56 @@ export function MapExplorer() {
             className={styles.mapBox}
             role="region"
             aria-label={t("mapLabel", { summary })}
-            aria-busy={loading}
+            aria-busy={data.loading}
           >
             <ChoroplethMap
-              main={split.main}
-              canary={split.canary}
-              steps={steps}
+              main={data.split.main}
+              canary={data.split.canary}
+              fills={data.fills}
               selected={selected}
-              onSelect={select}
-              tooltip={tooltip}
+              onSelect={view.toggleZone}
+              tooltip={isTension ? tensionTooltip : quantileTooltip}
               insetLabel={t("canaryInset")}
               attribution={t("attribution")}
             />
-            {(loading || failed) && (
-              <MapOverlay failed={failed} onRetry={() => setRetry((n) => n + 1)} />
+            {(data.loading || data.failed) && (
+              <MapOverlay failed={data.failed} onRetry={() => setRetry((n) => n + 1)} />
             )}
           </div>
           <p className={styles.mapHint}>{t("mapHint")}</p>
         </div>
         <aside className={styles.side} aria-label={t("sideLabel")}>
-          <ZonePanel
-            zone={selectedRow}
-            level={effectiveLevel}
-            metric={metric}
-            rank={selected ? (ranks.map.get(selected) ?? null) : null}
-            total={ranks.total}
-            period={period}
-            onDrill={drillTarget ? () => drill(drillTarget) : undefined}
-            onClear={() => setSelected(null)}
-          />
-          <Legend ranges={ranges} metric={metric} missing={rows.length - ranks.total} />
+          {isTension ? (
+            <>
+              <TensionPanel
+                row={data.tensionRows.find((r) => r.code === selected) ?? null}
+                level={level}
+                tension={data.tension}
+                onDrill={onDrill}
+                onClear={view.clearZone}
+              />
+              <TensionLegend rows={data.tensionRows} tension={data.tension} />
+            </>
+          ) : (
+            <>
+              <ZonePanel
+                zone={selected ? (byCode.get(selected) ?? null) : null}
+                level={level}
+                metric={metric}
+                rank={selected ? (data.ranks.map.get(selected) ?? null) : null}
+                total={data.ranks.total}
+                period={period}
+                onDrill={onDrill}
+                onClear={view.clearZone}
+              />
+              <Legend
+                ranges={data.ranges}
+                metric={metric}
+                missing={data.rows.length - data.ranks.total}
+                why={why}
+              />
+            </>
+          )}
         </aside>
       </div>
 
@@ -260,13 +282,22 @@ export function MapExplorer() {
           title={t("table.title", { level: levelName, scope })}
           description={t("table.intro")}
         />
-        <ZoneTable
-          rows={rows}
-          metric={metric}
-          selected={selected}
-          onSelect={select}
-          caption={summary}
-        />
+        {isTension ? (
+          <TensionTable
+            rows={data.tensionRows}
+            selected={selected}
+            onSelect={view.toggleZone}
+            caption={summary}
+          />
+        ) : (
+          <ZoneTable
+            rows={data.rows}
+            metric={metric}
+            selected={selected}
+            onSelect={view.toggleZone}
+            caption={summary}
+          />
+        )}
       </section>
     </div>
   );

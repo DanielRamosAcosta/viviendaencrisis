@@ -13,14 +13,16 @@ export interface ZoneTooltip {
   name: string;
   value: string;
   yoy?: string;
+  /** Extra line, e.g. why a zone has no data */
+  note?: string;
 }
 
 export interface ChoroplethMapProps {
   main: ZoneCollection;
   /** Canary Islands features, drawn in an inset (empty when drilled into a province). */
   canary: ZoneCollection;
-  /** Colour step 0-4 per code (-1 or absent: no data). */
-  steps: ReadonlyMap<string, number>;
+  /** Fill of each zone as a CSS custom property name (e.g. `--scale-3`); absent means no data. */
+  fills: ReadonlyMap<string, string>;
   selected: string | null;
   onSelect: (code: string) => void;
   tooltip: (code: string) => ZoneTooltip;
@@ -31,20 +33,20 @@ export interface ChoroplethMapProps {
 const SPAIN_BOUNDS = L.latLngBounds([35.1, -9.6], [43.9, 4.6]);
 const CANARY_BOUNDS = L.latLngBounds([27.6, -18.2], [29.45, -13.4]);
 
-/** Reads choropleth tokens from globals.css so the canvas uses the same palette as the legend. */
-function readPalette() {
-  const css = getComputedStyle(document.documentElement);
-  const v = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
-  return {
-    scale: [
-      v("--scale-0", "#f5e6c8"),
-      v("--scale-1", "#ecc3a0"),
-      v("--scale-2", "#e09a78"),
-      v("--scale-3", "#d66a50"),
-      v("--scale-4", "#cc0000"),
-    ],
-    noData: v("--no-data", "#d9d4ca"),
-    stroke: v("--color-black", "#1a1a1a"),
+/**
+ * Resolves design tokens (CSS custom properties) to colours for the canvas, so the map uses exactly the
+ * legend's palette. Read from the map container: tokens declared on an ancestor are inherited.
+ */
+function tokenResolver(el: HTMLElement) {
+  const css = getComputedStyle(el);
+  const cache = new Map<string, string>();
+  return (token: string) => {
+    let value = cache.get(token);
+    if (value === undefined) {
+      value = css.getPropertyValue(token).trim() || "#d9d4ca";
+      cache.set(token, value);
+    }
+    return value;
   };
 }
 
@@ -59,6 +61,11 @@ function tooltipNode(t: ZoneTooltip): HTMLElement {
     const yoy = document.createElement("span");
     yoy.textContent = ` · ${t.yoy}`;
     root.append(yoy);
+  }
+  if (t.note) {
+    const note = document.createElement("small");
+    note.textContent = t.note;
+    root.append(document.createElement("br"), note);
   }
   return root;
 }
@@ -76,7 +83,7 @@ interface LayerProps extends Omit<
 /** Imperative GeoJSON layer on a canvas renderer: re-created on geometry change, restyled on data/selection change. */
 function ZonesLayer({
   data,
-  steps,
+  fills,
   selected,
   onSelect,
   tooltip,
@@ -86,7 +93,7 @@ function ZonesLayer({
 }: LayerProps) {
   const map = useMap();
   const layerRef = useRef<L.GeoJSON | null>(null);
-  const palette = useMemo(() => readPalette(), []);
+  const color = useMemo(() => tokenResolver(map.getContainer()), [map]);
   // Latest callbacks without re-creating the layer.
   const cb = useRef({ onSelect, tooltip });
   useEffect(() => {
@@ -96,17 +103,16 @@ function ZonesLayer({
   const style = useMemo(
     () =>
       (code: string): L.PathOptions => {
-        const step = steps.get(code) ?? -1;
         const isSelected = code === selected;
         return {
-          fillColor: step < 0 ? palette.noData : palette.scale[step],
+          fillColor: color(fills.get(code) ?? "--no-data"),
           fillOpacity: 1,
-          color: palette.stroke,
+          color: color("--color-black"),
           weight: isSelected ? 3 : 0.5,
           opacity: isSelected ? 1 : 0.7,
         };
       },
-    [steps, selected, palette],
+    [fills, selected, color],
   );
   const styleRef = useRef(style);
   // Declared before the layer effect so a freshly created layer already uses the latest style.

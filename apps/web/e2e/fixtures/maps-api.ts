@@ -44,6 +44,23 @@ const item = ([geoCode, name, value]: [string, string, number], i: number) => ({
   yoyPct: i % 3 === 2 ? null : 5 + i,
 });
 
+/** Madrid: price criterion; Barcelona: both; Baleares: none; Valencia: no data. */
+const tensionItem = (geoCode: string, name: string, i: number) => {
+  const status = (["price", "both", "none", "no_data"] as const)[i];
+  const growth = status === "no_data" ? null : [26.4, 31.6, 18.1][i];
+  return {
+    geoCode,
+    name,
+    rentGrowthPct: growth,
+    cpiGrowthPct: 18.7,
+    excessPp: growth === null ? null : Math.round((growth - 18.7) * 10) / 10,
+    priceCriterion: growth === null ? null : growth - 18.7 > 3,
+    rentEffortPct: status === "both" ? 31.2 : 18.5,
+    effortCriterion: status === "both",
+    status,
+  };
+};
+
 const json = (route: Route, body: unknown, status = 200) =>
   route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
 
@@ -75,6 +92,13 @@ export async function mockApi(page: Page, opts: MockOptions = {}) {
           items: rows.map(item),
         });
       }
+      case "/api/prices/tension":
+        return json(route, {
+          level: q.get("level"),
+          fromYear: 2019,
+          toYear: 2024,
+          items: PROVINCES.slice(0, 4).map(([geoCode, name], i) => tensionItem(geoCode, name, i)),
+        });
       case "/api/prices/series": {
         const geo = q.get("geo") ?? "28";
         return json(route, [

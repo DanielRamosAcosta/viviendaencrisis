@@ -1,9 +1,14 @@
 import type { Indicator, Unit } from "@viviendaencrisis/shared";
 import type { MapLevel } from "./geometry";
 
-/** A map metric: an indicator in a unit, with the levels its source publishes. `id` is used in URLs and messages. */
+/**
+ * A map metric: an indicator in a unit, with the levels its source publishes. `id` is used in URLs and
+ * messages. `quantile` metrics are classified into 5 colour classes; `tension` is the categorical
+ * Ley 12/2023 approximation (its indicator/unit are the rent series shown in the side panel).
+ */
 export interface MapMetric {
-  id: "sale_eur_m2" | "rent_eur_m2" | "rent_eur_month" | "hpi_index";
+  id: "sale_eur_m2" | "rent_eur_m2" | "rent_eur_month" | "hpi_index" | "tension";
+  kind: "quantile" | "tension";
   indicator: Indicator;
   unit: Unit;
   levels: MapLevel[];
@@ -13,6 +18,7 @@ export interface MapMetric {
 export const MAP_METRICS: MapMetric[] = [
   {
     id: "sale_eur_m2",
+    kind: "quantile",
     indicator: "sale",
     unit: "eur_m2",
     levels: ["region", "province", "municipality"],
@@ -20,6 +26,7 @@ export const MAP_METRICS: MapMetric[] = [
   },
   {
     id: "rent_eur_m2",
+    kind: "quantile",
     indicator: "rent",
     unit: "eur_m2",
     levels: ["region", "province", "municipality"],
@@ -27,12 +34,28 @@ export const MAP_METRICS: MapMetric[] = [
   },
   {
     id: "rent_eur_month",
+    kind: "quantile",
     indicator: "rent",
     unit: "eur_month",
     levels: ["region", "province", "municipality"],
     decimals: 0,
   },
-  { id: "hpi_index", indicator: "hpi", unit: "index", levels: ["region"], decimals: 1 },
+  {
+    id: "hpi_index",
+    kind: "quantile",
+    indicator: "hpi",
+    unit: "index",
+    levels: ["region"],
+    decimals: 1,
+  },
+  {
+    id: "tension",
+    kind: "tension",
+    indicator: "rent",
+    unit: "eur_m2",
+    levels: ["region", "province", "municipality"],
+    decimals: 1,
+  },
 ];
 
 const DEFAULT_METRIC = MAP_METRICS[0];
@@ -40,6 +63,13 @@ export const MAP_LEVELS: MapLevel[] = ["region", "province", "municipality"];
 
 export const metricById = (id: string | null | undefined): MapMetric =>
   MAP_METRICS.find((m) => m.id === id) ?? DEFAULT_METRIC;
+
+/**
+ * Metric to show when the user reaches a level without choosing one explicitly: municipal sale prices
+ * only exist for municipalities over 25,000 inhabitants (MIVAU), while rent (SERPAVI) covers ~2,600.
+ */
+export const defaultMetricFor = (level: MapLevel): MapMetric["id"] =>
+  level === "municipality" ? "rent_eur_m2" : DEFAULT_METRIC.id;
 
 export const isMapLevel = (v: string | null | undefined): v is MapLevel =>
   MAP_LEVELS.includes(v as MapLevel);

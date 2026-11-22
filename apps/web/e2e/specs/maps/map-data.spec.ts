@@ -24,6 +24,19 @@ test.describe("maps with real data", () => {
     await expect(map.legend.getByRole("listitem")).toHaveCount(5);
   });
 
+  test("tension layer classifies every province from the seeded rent and CPI", async ({ page }) => {
+    const map = new MapPage(page);
+    await map.open("?metric=tension&level=province");
+    const legend = page.getByRole("figure", { name: /Zonas tensionadas/ });
+    await expect(legend).toContainText(/Criterio de precio \([1-9]\d* zonas?\)/);
+    await expect(page.getByText(/^Periodo: \d{4}–\d{4}$/)).toBeVisible();
+    await expect(page.getByText("Mostrando 50 de 52 zonas")).toBeVisible();
+    // Most severe first: the top row meets at least the price criterion and shows its excess over CPI
+    const top = page.getByRole("row").nth(1);
+    await expect(top).toContainText(/Criterio de precio|Cumple los dos criterios/);
+    await expect(top).toContainText(/\+\d+,\d p\.p\./);
+  });
+
   test("explorer finds Getafe and shows its population", async ({ page }) => {
     const explorer = new ExplorerPage(page);
     await explorer.open();

@@ -1,4 +1,4 @@
-import { API_ROUTES, GeoZone, Series, Snapshot } from "@viviendaencrisis/shared";
+import { API_ROUTES, GeoZone, Series, Snapshot, Tension } from "@viviendaencrisis/shared";
 import { api } from "@/lib/api";
 import {
   filterByProvince,
@@ -50,6 +50,10 @@ export const fetchSnapshot = (
     query: { level, indicator: metric.indicator, unit: metric.unit, parent },
     signal,
   });
+
+/** Ley 12/2023 approximation per zone (rent growth vs CPI over 5 years, rent effort). */
+export const fetchTension = (level: MapLevel, parent?: string | null, signal?: AbortSignal) =>
+  api(API_ROUTES.pricesTension, Tension, { query: { level, parent }, signal });
 
 export const fetchSeries = (
   code: string,

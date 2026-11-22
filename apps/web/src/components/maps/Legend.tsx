@@ -8,10 +8,12 @@ interface LegendProps {
   metric: MapMetric;
   /** Zones without data in the current view. */
   missing: number;
+  /** Why zones may lack data for this metric and level (source coverage). */
+  why: string;
 }
 
 /** Typographic legend: one swatch per quantile class with its range, plus the "no data" pattern. */
-export function Legend({ ranges, metric, missing }: LegendProps) {
+export function Legend({ ranges, metric, missing, why }: LegendProps) {
   const t = useTranslations("maps");
   return (
     <figure className={styles.legend} aria-labelledby="map-legend-title">
@@ -38,6 +40,7 @@ export function Legend({ ranges, metric, missing }: LegendProps) {
         <span className={`${styles.swatch} ${styles.hatch}`} />
         <span>{t("legend.noData", { count: missing })}</span>
       </p>
+      {missing > 0 && <p className={styles.why}>{why}</p>}
       <p className={styles.note}>{t("legend.method")}</p>
     </figure>
   );
