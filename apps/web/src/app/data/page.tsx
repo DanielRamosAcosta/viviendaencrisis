@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { LinkList } from "@/components/content/LinkList";
 import styles from "@/components/content/Content.module.css";
-import { Notice } from "@/components/ui/Notice";
+import { HubCards } from "@/components/content/HubCards";
+import { loadHub } from "@/components/content/loadHub";
+import { MoreInfo } from "@/components/content/MoreInfo";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,37 +19,22 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const [p, t, nav] = await Promise.all([
-    getTranslations("pages"),
-    getTranslations("content.data"),
-    getTranslations("nav"),
+  const methodology = await getTranslations("content.methodology");
+  const sources = (methodology.raw("sources") as unknown[]).length;
+  const [p, { t, cards, more, moreTitle }] = await Promise.all([
+    getTranslations("pages.data"),
+    loadHub("data", [
+      { key: "explorer", href: "/data/explorer", glyph: "explorer" },
+      { key: "download", href: "/data/download", glyph: "download" },
+      { key: "methodology", href: "/data/methodology", glyph: "methodology", count: sources },
+    ]),
   ]);
   return (
     <>
-      <PageHeader
-        title={p("data.title")}
-        lead={t("lead")}
-        breadcrumbs={[{ label: p("data.title") }]}
-      />
-      <div className={`container ${styles.body}`}>
-        <LinkList
-          items={[
-            { href: "/data/explorer", title: nav("dataExplorer"), description: t("explorer") },
-            { href: "/data/download", title: nav("dataDownload"), description: t("download") },
-            {
-              href: "/data/methodology",
-              title: nav("dataMethodology"),
-              description: t("methodology"),
-            },
-          ]}
-        />
-        <div className={styles.aside}>
-          <Notice tone="info" title={t("apiTitle")}>
-            <p>
-              {t("apiBody")} <Link href="/data/methodology#api">{nav("dataMethodology")}</Link>
-            </p>
-          </Notice>
-        </div>
+      <PageHeader title={p("title")} lead={t("lead")} breadcrumbs={[{ label: p("title") }]} />
+      <div className={`container ${styles.body} ${styles.hub}`}>
+        <HubCards cards={cards} />
+        <MoreInfo id="data-more" title={moreTitle} items={more} />
       </div>
     </>
   );

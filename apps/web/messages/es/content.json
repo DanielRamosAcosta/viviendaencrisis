@@ -1,24 +1,123 @@
 {
   "prices": {
-    "lead": "Cinco formas de mirar los precios de la vivienda en España: en el tiempo, en el mapa, comparando zonas, frente a los ingresos de los hogares y en un ranking.",
-    "metaDescription": "Herramientas para consultar la evolución, el mapa, las comparativas, la asequibilidad y el ranking de precios de la vivienda en España."
+    "lead": "Cinco herramientas. Una pregunta: ¿cuánto cuesta vivir aquí?",
+    "metaDescription": "Herramientas para consultar la evolución, el mapa, las comparativas, la asequibilidad y el ranking de precios de la vivienda en España.",
+    "cards": {
+      "map": {
+        "title": "Mapa",
+        "line": "El precio por m², territorio a territorio.",
+        "figure": "8.131",
+        "figureLabel": "municipios"
+      },
+      "evolution": {
+        "title": "Evolución",
+        "line": "Cómo han subido los precios.",
+        "figure": "1995",
+        "figureLabel": "datos desde"
+      },
+      "compare": {
+        "title": "Comparar",
+        "line": "Varias zonas, frente a frente.",
+        "figure": "5",
+        "figureLabel": "zonas a la vez"
+      },
+      "affordability": {
+        "title": "Asequibilidad",
+        "line": "Cuánto del sueldo se va en la casa.",
+        "figure": "30 %",
+        "figureLabel": "umbral de sobreesfuerzo"
+      },
+      "ranking": {
+        "title": "Ranking",
+        "line": "Las más caras y las que más suben.",
+        "figure": "52",
+        "figureLabel": "provincias"
+      }
+    },
+    "moreTitle": "Antes de empezar",
+    "more": [
+      {
+        "q": "¿Compraventa o alquiler?",
+        "a": "La compraventa es el valor tasado de la vivienda libre (€/m², cada trimestre, Ministerio de Vivienda). El alquiler es el alquiler mediano de pisos (€/m² y €/mes, cada año, SERPAVI)."
+      },
+      {
+        "q": "¿Qué periodo cubren los datos?",
+        "a": "Compraventa desde 1995 y alquiler desde 2011. Cada gráfico indica el último periodo publicado por la fuente."
+      },
+      {
+        "q": "¿Por qué falta mi municipio?",
+        "a": "El valor tasado solo se publica para municipios de más de 25.000 habitantes y el alquiler necesita un mínimo de contratos. Si falta, consulta su provincia."
+      }
+    ]
   },
   "data": {
-    "lead": "Todos los datos que usamos son públicos y reutilizables. Aquí puedes explorarlos municipio a municipio, descargarlos en CSV y entender de dónde salen.",
+    "lead": "Todo es público. Explóralo, descárgalo, compruébalo.",
     "metaDescription": "Datos abiertos sobre vivienda en España: explorador por municipio, descarga en CSV y metodología de las fuentes oficiales.",
-    "explorer": "Busca un municipio y consulta sus precios de compra y alquiler y su evolución.",
-    "download": "Construye tu propia descarga: elige zonas e indicador y obtén un CSV.",
-    "methodology": "Qué fuentes usamos, qué licencias tienen y cómo se calcula cada indicador.",
-    "apiTitle": "¿Programas?",
-    "apiBody": "Los mismos datos están disponibles en una API REST pública en JSON. La descripción de los endpoints está en la metodología."
+    "cards": {
+      "explorer": {
+        "title": "Explorador",
+        "line": "Busca tu municipio y míralo todo.",
+        "figure": "8.131",
+        "figureLabel": "municipios"
+      },
+      "download": {
+        "title": "Descargar",
+        "line": "Tus series, en un CSV.",
+        "figure": "CSV",
+        "figureLabel": "formato abierto"
+      },
+      "methodology": {
+        "title": "Metodología",
+        "line": "Fuentes, licencias y fórmulas.",
+        "figure": "{count}",
+        "figureLabel": "fuentes oficiales"
+      }
+    },
+    "moreTitle": "Para reutilizar los datos",
+    "more": [
+      {
+        "q": "¿Puedo usarlos en mi trabajo?",
+        "a": "Sí, citando la fuente original (por ejemplo, «Fuente: Ministerio de Vivienda y Agenda Urbana»). Las condiciones de cada fuente están en la metodología."
+      },
+      {
+        "q": "¿Hay una API?",
+        "a": "Sí: una API REST pública que devuelve JSON, con series, último valor por zona, asequibilidad y descarga en CSV. Los endpoints están en la metodología."
+      },
+      {
+        "q": "¿Cada cuánto se actualizan?",
+        "a": "Cuando la fuente publica: cada trimestre la compraventa y una vez al año el alquiler y la renta de los hogares."
+      }
+    ]
   },
   "about": {
-    "lead": "Vivienda en Crisis es un observatorio ciudadano de datos abiertos sobre el mercado de la vivienda en España.",
+    "lead": "Un observatorio ciudadano. Datos oficiales, sin registro.",
     "metaDescription": "Qué es Vivienda en Crisis, preguntas frecuentes, glosario de términos y privacidad.",
-    "project": "Por qué existe, quién lo hace y cómo está construido.",
-    "faq": "Respuestas cortas a las dudas más habituales.",
-    "glossary": "Qué significa cada término: €/m², SERPAVI, valor tasado, esfuerzo…",
-    "privacy": "Qué datos tratamos, para qué y cuáles son tus derechos."
+    "cards": {
+      "project": {
+        "title": "Qué es",
+        "line": "Por qué existe y quién lo hace.",
+        "figure": "TFM",
+        "figureLabel": "UOC"
+      },
+      "faq": {
+        "title": "Preguntas",
+        "line": "Respuestas cortas a las dudas de siempre.",
+        "figure": "{count}",
+        "figureLabel": "preguntas"
+      },
+      "glossary": {
+        "title": "Glosario",
+        "line": "Cada término, en lenguaje claro.",
+        "figure": "{count}",
+        "figureLabel": "términos"
+      },
+      "privacy": {
+        "title": "Privacidad",
+        "line": "Qué datos tratamos: casi ninguno.",
+        "figure": "0",
+        "figureLabel": "datos para consultar"
+      }
+    }
   },
   "project": {
     "lead": "Un observatorio público para que cualquier persona pueda comprobar, con datos oficiales, cómo ha cambiado el precio de la vivienda donde vive.",

@@ -1,16 +1,10 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { LinkList } from "@/components/content/LinkList";
 import styles from "@/components/content/Content.module.css";
+import { HubCards } from "@/components/content/HubCards";
+import { loadHub } from "@/components/content/loadHub";
+import { MoreInfo } from "@/components/content/MoreInfo";
 import { PageHeader } from "@/components/ui/PageHeader";
-
-const TOOLS = [
-  { key: "evolution", href: "/prices/evolution" },
-  { key: "compare", href: "/prices/compare" },
-  { key: "map", href: "/prices/map" },
-  { key: "affordability", href: "/prices/affordability" },
-  { key: "ranking", href: "/prices/ranking" },
-] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const [p, t] = await Promise.all([
@@ -25,22 +19,22 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const [p, t, tools] = await Promise.all([
+  const [p, { t, cards, more, moreTitle }] = await Promise.all([
     getTranslations("pages.prices"),
-    getTranslations("content.prices"),
-    getTranslations("landing.tools"),
+    loadHub("prices", [
+      { key: "map", href: "/prices/map", glyph: "map" },
+      { key: "evolution", href: "/prices/evolution", glyph: "evolution" },
+      { key: "compare", href: "/prices/compare", glyph: "compare" },
+      { key: "affordability", href: "/prices/affordability", glyph: "affordability" },
+      { key: "ranking", href: "/prices/ranking", glyph: "ranking" },
+    ]),
   ]);
   return (
     <>
       <PageHeader title={p("title")} lead={t("lead")} breadcrumbs={[{ label: p("title") }]} />
-      <div className={`container ${styles.body}`}>
-        <LinkList
-          items={TOOLS.map((tool) => ({
-            href: tool.href,
-            title: tools(`${tool.key}.title`),
-            description: tools(`${tool.key}.description`),
-          }))}
-        />
+      <div className={`container ${styles.body} ${styles.hub}`}>
+        <HubCards cards={cards} />
+        <MoreInfo id="prices-more" title={moreTitle} items={more} />
       </div>
     </>
   );

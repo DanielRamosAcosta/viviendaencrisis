@@ -32,6 +32,34 @@ test.describe("content pages", () => {
     });
   }
 
+  for (const { path, cards, first } of [
+    { path: "/prices", cards: 5, first: "Mapa" },
+    { path: "/data", cards: 3, first: "Explorador" },
+    { path: "/about", cards: 4, first: "Qué es" },
+  ]) {
+    test(`${path} hub shows one card per tool with a key number`, async ({ page }) => {
+      const hub = new ContentPage(page, path);
+      await hub.goto();
+      // Card links: every list link in <main> except the breadcrumb trail.
+      const links = hub.main
+        .getByRole("listitem")
+        .getByRole("link")
+        .filter({ hasNot: hub.breadcrumbs.getByRole("link") })
+        .filter({ hasNotText: /^Inicio$/ });
+      await expect(links).toHaveCount(cards);
+      await expect(links.first()).toContainText(first);
+      await expect(links.first()).toContainText(/\d|CSV|TFM/);
+    });
+  }
+
+  test("prices hub keeps the long explanations behind disclosures", async ({ page }) => {
+    await new ContentPage(page, "/prices").goto();
+    const answer = page.getByText(/valor tasado de la vivienda libre/);
+    await expect(answer).toBeHidden();
+    await page.getByText("¿Compraventa o alquiler?").click();
+    await expect(answer).toBeVisible();
+  });
+
   test("methodology documents the affordability formulas", async ({ page }) => {
     await new ContentPage(page, "/data/methodology").goto();
     await expect(page.getByText(/alquiler mensual \(€\) × 12 ÷ renta neta media/)).toBeVisible();

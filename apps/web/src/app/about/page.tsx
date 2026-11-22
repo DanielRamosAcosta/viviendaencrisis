@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { LinkList } from "@/components/content/LinkList";
 import styles from "@/components/content/Content.module.css";
+import { HubCards } from "@/components/content/HubCards";
+import { loadHub } from "@/components/content/loadHub";
 import { PageHeader } from "@/components/ui/PageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -17,27 +18,23 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const [p, t, nav] = await Promise.all([
-    getTranslations("pages"),
-    getTranslations("content.about"),
-    getTranslations("nav"),
+  const content = await getTranslations("content");
+  const faq = (content.raw("faq.items") as unknown[]).length;
+  const glossary = (content.raw("glossary.items") as unknown[]).length;
+  const [p, { t, cards }] = await Promise.all([
+    getTranslations("pages.about"),
+    loadHub("about", [
+      { key: "project", href: "/about/project", glyph: "project" },
+      { key: "faq", href: "/about/faq", glyph: "faq", count: faq },
+      { key: "glossary", href: "/about/glossary", glyph: "glossary", count: glossary },
+      { key: "privacy", href: "/privacy", glyph: "privacy" },
+    ]),
   ]);
   return (
     <>
-      <PageHeader
-        title={p("about.title")}
-        lead={t("lead")}
-        breadcrumbs={[{ label: p("about.title") }]}
-      />
-      <div className={`container ${styles.body}`}>
-        <LinkList
-          items={[
-            { href: "/about/project", title: nav("aboutProject"), description: t("project") },
-            { href: "/about/faq", title: nav("aboutFaq"), description: t("faq") },
-            { href: "/about/glossary", title: nav("aboutGlossary"), description: t("glossary") },
-            { href: "/privacy", title: p("privacy.title"), description: t("privacy") },
-          ]}
-        />
+      <PageHeader title={p("title")} lead={t("lead")} breadcrumbs={[{ label: p("title") }]} />
+      <div className={`container ${styles.body} ${styles.hub}`}>
+        <HubCards cards={cards} />
       </div>
     </>
   );

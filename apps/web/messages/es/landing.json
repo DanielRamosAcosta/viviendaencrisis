@@ -7,7 +7,15 @@
     "lead": "Reunimos los datos oficiales de alquiler y compraventa en España, por comunidad, provincia y municipio, para que cualquiera pueda comprobar lo que está pasando. Sin registro, con fuentes y descargables.",
     "ctaMap": "Ver el mapa de precios",
     "ctaEvolution": "Evolución desde 1995",
-    "imageAlt": "Ilustración de estilo constructivista: bloques de viviendas atravesados por una gran cuña roja ascendente; abajo, una multitud mira hacia arriba."
+    "imageAlt": "Ilustración de estilo constructivista: bloques de viviendas atravesados por una gran cuña roja ascendente; abajo, una multitud mira hacia arriba.",
+    "ticker": [
+      "Vivienda digna",
+      "Datos abiertos",
+      "Precios al descubierto",
+      "Alquiler",
+      "Compraventa",
+      "Asequibilidad"
+    ]
   },
   "stats": {
     "title": "La crisis, en cifras",

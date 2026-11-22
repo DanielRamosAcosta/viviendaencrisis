@@ -5,7 +5,7 @@ import { Notice } from "@/components/ui/Notice";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { StatCard } from "@/components/ui/StatCard";
-import { formatNumber } from "@/lib/format";
+import { CountUp } from "@/components/ui/CountUp";
 import { getLandingStats } from "./landingStats";
 import { getPeriodFormatter } from "./period";
 import styles from "./Landing.module.css";
@@ -47,6 +47,11 @@ async function StatsGrid() {
     getPeriodFormatter(),
   ]);
   const { sale, hpi, rentTop, affordabilityEs } = stats;
+  // Messages hold the unit around `{value}`; split them so only the number counts up.
+  const counted = (key: string, to: number, decimals = 0) => {
+    const [prefix = "", suffix = ""] = t(key, { value: "\u0000" }).split("\u0000");
+    return <CountUp to={to} decimals={decimals} prefix={prefix} suffix={suffix} />;
+  };
 
   if (!sale && !hpi && !rentTop && !affordabilityEs) {
     return (
@@ -59,13 +64,13 @@ async function StatsGrid() {
   }
 
   return (
-    <div className={styles.statsGrid}>
+    <div className={`${styles.statsGrid} ${styles.reveal}`}>
       {sale ? (
         <StatCard
           tone="ink"
           className={styles.statLead}
           label={t("saleLabel")}
-          value={t("saleValue", { value: formatNumber(sale.value) })}
+          value={counted("saleValue", sale.value)}
           trendPct={sale.yoyPct}
           trendContext={t("saleContext")}
           footnote={t("saleFootnote", { period: period(sale.year, sale.period) })}
@@ -74,7 +79,7 @@ async function StatsGrid() {
       {hpi ? (
         <StatCard
           label={t("hpiLabel")}
-          value={t("hpiValue", { value: formatNumber(hpi.value - 100) })}
+          value={counted("hpiValue", Math.round(hpi.value - 100))}
           trendPct={hpi.yoyPct}
           trendContext={t("hpiContext")}
           footnote={t("hpiFootnote", { period: period(hpi.year, hpi.period) })}
@@ -83,7 +88,7 @@ async function StatsGrid() {
       {rentTop ? (
         <StatCard
           label={t("rentLabel", { zone: rentTop.name })}
-          value={t("rentValue", { value: formatNumber(rentTop.value) })}
+          value={counted("rentValue", Math.round(rentTop.value))}
           trendPct={rentTop.yoyPct}
           trendContext={t("rentContext")}
           footnote={t("rentFootnote", { year: rentTop.year })}
@@ -92,7 +97,7 @@ async function StatsGrid() {
       {affordabilityEs?.saleEffortYears != null ? (
         <StatCard
           label={t("effortLabel")}
-          value={t("effortValue", { value: formatNumber(affordabilityEs.saleEffortYears, 1) })}
+          value={counted("effortValue", affordabilityEs.saleEffortYears, 1)}
           footnote={t("effortFootnote", { year: affordabilityEs.year })}
         />
       ) : null}

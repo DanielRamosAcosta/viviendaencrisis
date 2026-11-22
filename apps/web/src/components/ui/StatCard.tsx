@@ -6,8 +6,8 @@ import styles from "./StatCard.module.css";
 export type TrendDirection = "up" | "down" | "flat";
 
 export interface StatCardProps {
-  /** Pre-formatted figure, e.g. "2.091 €/m²". Rendered huge. */
-  value: string;
+  /** Pre-formatted figure, e.g. "2.091 €/m²", or a `<CountUp>`. Rendered huge. */
+  value: ReactNode;
   /** What the figure measures. Keep it short; it is the accessible name of the figure. */
   label: string;
   /** Change in % (positive = up). `null` hides the trend. */

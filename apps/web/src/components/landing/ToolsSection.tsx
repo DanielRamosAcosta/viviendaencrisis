@@ -41,7 +41,7 @@ export async function ToolsSection() {
   return (
     <section className={`container ${styles.section}`} aria-labelledby="tools-title">
       <SectionHeader id="tools-title" title={t("title")} description={t("description")} />
-      <div className={styles.tools}>
+      <div className={`${styles.tools} ${styles.reveal}`}>
         <Link href={FEATURED.href} className={styles.featured}>
           <span className={styles.featuredMap} aria-hidden="true" />
           <span className={styles.featuredText}>

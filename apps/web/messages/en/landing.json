@@ -7,7 +7,8 @@
     "lead": "We gather official rent and sale data for Spain, by region, province and municipality, so anyone can check what is going on. No sign-up, with sources, downloadable.",
     "ctaMap": "See the price map",
     "ctaEvolution": "Trends since 1995",
-    "imageAlt": "Constructivist-style illustration: apartment blocks cut by a huge rising red wedge; below, a crowd looks up."
+    "imageAlt": "Constructivist-style illustration: apartment blocks cut by a huge rising red wedge; below, a crowd looks up.",
+    "ticker": ["Decent housing", "Open data", "Prices exposed", "Rent", "Sale", "Affordability"]
   },
   "stats": {
     "title": "The crisis in numbers",

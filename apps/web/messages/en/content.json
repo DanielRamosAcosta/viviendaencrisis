@@ -1,24 +1,123 @@
 {
   "prices": {
-    "lead": "Five ways to look at housing prices in Spain: over time, on the map, comparing areas, against household income and in a ranking.",
-    "metaDescription": "Tools to explore trends, maps, comparisons, affordability and rankings of housing prices in Spain."
+    "lead": "Five tools. One question: how much does it cost to live here?",
+    "metaDescription": "Tools to explore trends, maps, comparisons, affordability and rankings of housing prices in Spain.",
+    "cards": {
+      "map": {
+        "title": "Map",
+        "line": "Price per m², area by area.",
+        "figure": "8,131",
+        "figureLabel": "municipalities"
+      },
+      "evolution": {
+        "title": "Trends",
+        "line": "How prices have risen.",
+        "figure": "1995",
+        "figureLabel": "data since"
+      },
+      "compare": {
+        "title": "Compare",
+        "line": "Several areas, side by side.",
+        "figure": "5",
+        "figureLabel": "areas at once"
+      },
+      "affordability": {
+        "title": "Affordability",
+        "line": "How much of a salary goes on housing.",
+        "figure": "30 %",
+        "figureLabel": "overburden threshold"
+      },
+      "ranking": {
+        "title": "Ranking",
+        "line": "The most expensive and the fastest rising.",
+        "figure": "52",
+        "figureLabel": "provinces"
+      }
+    },
+    "moreTitle": "Before you start",
+    "more": [
+      {
+        "q": "Sale or rent?",
+        "a": "Sale is the appraised value of free-market housing (€/m², quarterly, Ministry of Housing). Rent is the median rent of flats (€/m² and €/month, annual, SERPAVI)."
+      },
+      {
+        "q": "What period does the data cover?",
+        "a": "Sale since 1995 and rent since 2011. Each chart states the latest period published by the source."
+      },
+      {
+        "q": "Why is my municipality missing?",
+        "a": "Appraised value is only published for municipalities with more than 25,000 inhabitants and rent needs a minimum number of contracts. If it is missing, check its province."
+      }
+    ]
   },
   "data": {
-    "lead": "All the data we use is public and reusable. Here you can explore it municipality by municipality, download it as CSV and understand where it comes from.",
+    "lead": "Everything is public. Explore it, download it, check it.",
     "metaDescription": "Open housing data for Spain: municipality explorer, CSV download and methodology of the official sources.",
-    "explorer": "Find a municipality and see its sale and rent prices and how they have changed.",
-    "download": "Build your own download: choose areas and an indicator and get a CSV.",
-    "methodology": "Which sources we use, their licenses and how each indicator is calculated.",
-    "apiTitle": "Do you code?",
-    "apiBody": "The same data is available through a public JSON REST API. The endpoints are described in the methodology."
+    "cards": {
+      "explorer": {
+        "title": "Explorer",
+        "line": "Find your municipality and see it all.",
+        "figure": "8,131",
+        "figureLabel": "municipalities"
+      },
+      "download": {
+        "title": "Download",
+        "line": "Your series, in a CSV.",
+        "figure": "CSV",
+        "figureLabel": "open format"
+      },
+      "methodology": {
+        "title": "Methodology",
+        "line": "Sources, licenses and formulas.",
+        "figure": "{count}",
+        "figureLabel": "official sources"
+      }
+    },
+    "moreTitle": "Reusing the data",
+    "more": [
+      {
+        "q": "Can I use it in my work?",
+        "a": "Yes, citing the original source (e.g. \"Source: Ministry of Housing and Urban Agenda\"). Each source's conditions are in the methodology."
+      },
+      {
+        "q": "Is there an API?",
+        "a": "Yes: a public REST API returning JSON, with series, latest value by area, affordability and CSV download. The endpoints are in the methodology."
+      },
+      {
+        "q": "How often is it updated?",
+        "a": "Whenever the source publishes: quarterly for sale prices, yearly for rent and household income."
+      }
+    ]
   },
   "about": {
-    "lead": "Vivienda en Crisis is a citizen open-data observatory of the Spanish housing market.",
+    "lead": "A citizen observatory. Official data, no sign-up.",
     "metaDescription": "What Vivienda en Crisis is, frequently asked questions, glossary and privacy.",
-    "project": "Why it exists, who makes it and how it is built.",
-    "faq": "Short answers to the most common questions.",
-    "glossary": "What each term means: €/m², SERPAVI, appraised value, effort…",
-    "privacy": "What data we process, why, and what your rights are."
+    "cards": {
+      "project": {
+        "title": "What it is",
+        "line": "Why it exists and who makes it.",
+        "figure": "TFM",
+        "figureLabel": "UOC"
+      },
+      "faq": {
+        "title": "Questions",
+        "line": "Short answers to the usual doubts.",
+        "figure": "{count}",
+        "figureLabel": "questions"
+      },
+      "glossary": {
+        "title": "Glossary",
+        "line": "Every term, in plain language.",
+        "figure": "{count}",
+        "figureLabel": "terms"
+      },
+      "privacy": {
+        "title": "Privacy",
+        "line": "What data we process: almost none.",
+        "figure": "0",
+        "figureLabel": "data to browse"
+      }
+    }
   },
   "project": {
     "lead": "A public observatory so anyone can check, with official data, how housing prices have changed where they live.",

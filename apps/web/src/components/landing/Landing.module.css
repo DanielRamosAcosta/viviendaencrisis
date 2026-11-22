@@ -51,9 +51,9 @@
   position: absolute;
   z-index: -1;
   top: 0;
-  right: 0;
+  right: -8%;
   bottom: 0;
-  width: 38%;
+  width: 44%;
   background: var(--color-red);
   clip-path: polygon(45% 0, 100% 0, 100% 100%, 0 100%);
 }
@@ -250,4 +250,86 @@
   flex-wrap: wrap;
   gap: var(--space-4);
   margin-top: var(--space-8);
+}
+
+/* ---------- staggered reveal on scroll (children of .reveal) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal > * {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    .reveal > :nth-child(2) {
+      animation-range: entry 8% entry 68%;
+    }
+    .reveal > :nth-child(3) {
+      animation-range: entry 16% entry 76%;
+    }
+    .reveal > :nth-child(4) {
+      animation-range: entry 24% entry 84%;
+    }
+  }
+}
+/* Wipe-up reveal: no opacity change, so text keeps full contrast at every frame. */
+@keyframes rise {
+  from {
+    clip-path: inset(-1.5rem -1.5rem 100% -1.5rem);
+    translate: 0 2rem;
+  }
+  to {
+    clip-path: inset(-1.5rem);
+  }
+}
+
+/* Band geometry: a cream ring cut by the red wedge, both drifting with the scroll. */
+.band::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 18%;
+  bottom: -9rem;
+  width: clamp(14rem, 26vw, 24rem);
+  aspect-ratio: 1;
+  border: clamp(1rem, 2vw, 1.75rem) solid var(--color-cream);
+  border-radius: 50%;
+  opacity: 0.9;
+}
+@media (max-width: 767px) {
+  .band::before {
+    right: -6rem;
+    bottom: -7rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .bandWedge {
+      animation: band-wedge linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    .band::before {
+      animation: band-ring linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes band-wedge {
+  from {
+    translate: 12% 0;
+  }
+  to {
+    translate: -6% 0;
+  }
+}
+@keyframes band-ring {
+  from {
+    translate: 0 4rem;
+    rotate: -20deg;
+  }
+  to {
+    translate: 0 -4rem;
+    rotate: 20deg;
+  }
 }

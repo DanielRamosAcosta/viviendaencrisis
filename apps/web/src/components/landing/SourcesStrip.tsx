@@ -18,7 +18,7 @@ export async function SourcesStrip() {
   return (
     <section className={`container ${styles.section}`} aria-labelledby="sources-title">
       <SectionHeader id="sources-title" title={t("title")} description={t("description")} />
-      <ul className={styles.sources}>
+      <ul className={`${styles.sources} ${styles.reveal}`}>
         {SOURCES.map((s) => (
           <li key={s.key} className={styles.source}>
             <a href={s.url} className={styles.sourceAbbr}>

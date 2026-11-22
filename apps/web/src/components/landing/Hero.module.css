@@ -2,39 +2,115 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  padding-block: var(--space-12) var(--space-16);
+  padding-block: var(--space-12) 0;
   border-bottom: var(--space-3) solid var(--color-black);
 }
 
-/* Big red wedge rising from the bottom-left corner behind the copy. */
-.wedge {
+/* ---------- constructivist planes (decorative) ---------- */
+.stage {
   position: absolute;
+  inset: 0;
   z-index: -1;
-  left: -8%;
+  pointer-events: none;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+}
+.shape {
+  position: absolute;
+  display: block;
+}
+
+/* Red wedge cutting the page diagonally, from the bottom-left corner up behind the image. */
+.wedge {
+  left: 0;
   bottom: 0;
-  width: 75%;
-  height: 46%;
+  width: 100%;
+  height: 100%;
   background: var(--color-red);
-  clip-path: polygon(0 100%, 100% 100%, 0 18%);
-  opacity: 0.1;
+  clip-path: polygon(0 100%, 0 82%, 100% 4%, 100% 26%, 22% 100%);
 }
 .wedge::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--halftone-red);
+  background: var(--halftone-ink);
+  opacity: 0.18;
 }
 
+/* Black ring, half hidden behind the image (Lissitzky). */
+.ring {
+  top: 6%;
+  right: -6rem;
+  width: clamp(14rem, 30vw, 28rem);
+  aspect-ratio: 1;
+  border: clamp(1.25rem, 2.4vw, 2.25rem) solid var(--color-black);
+  border-radius: 50%;
+}
+
+/* Three parallel bars at -35deg, as in constructivist space-force paintings. */
+.bars {
+  top: 58%;
+  right: 34%;
+  width: clamp(8rem, 16vw, 15rem);
+  height: 4.5rem;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--color-black) 0 0.65rem,
+    transparent 0.65rem 1.6rem
+  );
+  transform: rotate(-35deg);
+}
+
+.disc {
+  top: 10%;
+  right: 31%;
+  width: clamp(3rem, 6vw, 5.5rem);
+  aspect-ratio: 1;
+  background: var(--color-red);
+  border-radius: 50%;
+}
+
+.square {
+  bottom: 18%;
+  right: 6%;
+  width: clamp(2.5rem, 5vw, 4.5rem);
+  aspect-ratio: 1;
+  background: var(--color-black);
+  transform: rotate(12deg);
+}
+
+/* ---------- content ---------- */
 .grid {
   display: grid;
   gap: var(--space-10);
   align-items: center;
+  padding-bottom: var(--space-16);
 }
 @media (min-width: 900px) {
   .grid {
     grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
     gap: var(--space-12);
+    min-height: min(78svh, 46rem);
   }
+}
+
+/* The copy sits on an off-white sheet so the wedge never runs under the text (contrast). */
+.copy {
+  position: relative;
+  padding: var(--space-8) var(--space-8) var(--space-10);
+  background: var(--color-offwhite);
+  border: var(--border-thick) solid var(--color-black);
+}
+.copy::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--space-3) * -1) var(--space-3) var(--space-3) calc(var(--space-3) * -1);
+  background: var(--color-cream);
+  border: var(--border-medium) solid var(--color-black);
+  transform: rotate(-1.5deg);
 }
 
 .title {
@@ -47,13 +123,26 @@
   display: block;
 }
 .line2 {
+  position: relative;
   display: block;
+  width: fit-content;
   margin-top: var(--space-3);
   color: var(--color-red);
 }
+/* Red strike bar wiping in under the second line: the hero's one authored moment. */
+.line2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.32em;
+  height: 0.16em;
+  background: var(--color-black);
+  transform-origin: left center;
+}
 
 .lead {
-  max-width: 54ch;
+  max-width: 50ch;
   margin: var(--space-8) 0 0;
   font-size: var(--text-xl);
   line-height: 1.5;
@@ -70,13 +159,12 @@
   position: relative;
   margin: 0;
   justify-self: center;
-  width: min(100%, 440px);
+  width: min(100%, 420px);
 }
-.figure::before {
-  content: "";
+.plane {
   position: absolute;
-  inset: var(--space-4) calc(var(--space-4) * -1) calc(var(--space-4) * -1) var(--space-4);
   z-index: -1;
+  inset: var(--space-6) calc(var(--space-6) * -1) calc(var(--space-6) * -1) var(--space-6);
   background: var(--color-black);
 }
 .image {
@@ -86,11 +174,139 @@
   border: var(--border-thick) solid var(--color-black);
 }
 
+/* ---------- kinetic ticker band ---------- */
+.ticker {
+  position: relative;
+  overflow: hidden;
+  margin-inline: -2rem;
+  background: var(--color-black);
+  color: var(--color-cream);
+  transform: rotate(-2deg);
+  transform-origin: center;
+  margin-bottom: calc(var(--space-6) * -1);
+  border-block: var(--border-thick) solid var(--color-red);
+}
+.tickerTrack {
+  display: flex;
+  gap: var(--space-8);
+  width: max-content;
+  margin: 0;
+  padding: var(--space-3) 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tickerTrack span::after {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-left: var(--space-8);
+  background: var(--color-red);
+  transform: rotate(45deg) translateY(-0.1em);
+}
+
 @media (max-width: 899px) {
   .hero {
-    padding-block: var(--space-8) var(--space-12);
+    padding-block: var(--space-8) 0;
+  }
+  .copy {
+    padding: var(--space-6) var(--space-5) var(--space-8);
   }
   .figure {
-    width: min(78%, 360px);
+    width: min(74%, 340px);
+  }
+  .ring {
+    top: auto;
+    bottom: 18%;
+    right: -5rem;
+  }
+  .bars,
+  .disc {
+    display: none;
+  }
+  .wedge {
+    clip-path: polygon(0 100%, 0 90%, 100% 40%, 100% 56%, 30% 100%);
+  }
+}
+
+/* ---------- motion (decorative only; content is never hidden) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .wedge {
+    animation: cut-in 800ms var(--ease-out) both;
+  }
+  .ring,
+  .disc,
+  .square {
+    animation: pop-in 700ms var(--ease-out) both;
+  }
+  .disc {
+    animation-delay: 120ms;
+  }
+  .square {
+    animation-delay: 220ms;
+  }
+  .bars {
+    animation: slide-in 700ms 160ms var(--ease-out) both;
+  }
+  .line2::after {
+    animation: wipe 650ms 350ms var(--ease-out) both;
+  }
+
+  /* Scroll-driven parallax: deeper planes drift less. Ignored where unsupported. */
+  @supports (animation-timeline: scroll()) {
+    .layer {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    .deep {
+      --drift: -6vh;
+    }
+    .mid {
+      --drift: -14vh;
+    }
+    .near {
+      --drift: -24vh;
+    }
+    .tickerTrack {
+      animation: ticker linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 140vh;
+    }
+  }
+}
+
+@keyframes cut-in {
+  from {
+    clip-path: polygon(0 100%, 0 100%, 0 100%, 0 100%, 0 100%);
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    translate: -3rem 2rem;
+  }
+}
+@keyframes wipe {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateY(var(--drift, 0));
+  }
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-33.333%);
   }
 }

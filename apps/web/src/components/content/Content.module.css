@@ -239,3 +239,11 @@
   letter-spacing: normal;
   text-transform: none;
 }
+
+/* Hub pages: generous air between the cards and the disclosure block. */
+.hub {
+  padding-block: var(--space-16) 0;
+}
+.hub > * + * {
+  margin-top: var(--space-20);
+}
