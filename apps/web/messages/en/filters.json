@@ -1,6 +1,8 @@
 {
   "placeholder": "Search a region, province or municipality",
   "hint": "Up to {max} zones. Type at least two letters to search municipalities.",
+  "placeholderLocal": "Search a region or province",
+  "hintLocal": "Up to {max} zones: Spain, regions and provinces.",
   "full": "Maximum of {max} zones reached",
   "selected": "Selected zones",
   "remove": "Remove {name}",

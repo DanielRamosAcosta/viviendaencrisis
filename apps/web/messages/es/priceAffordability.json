@@ -45,5 +45,59 @@
   "howSale": "Los años de renta comparan el precio de una vivienda de referencia de 80 m² (media anual del valor tasado por m²) con la renta media anual del hogar.",
   "formulaSale": "años = precio €/m² × 80 ÷ renta anual del hogar",
   "noMunicipality": "No se muestra el nivel municipal: la renta de los hogares no se publica de forma homogénea para todos los municipios.",
-  "methodologyLink": "Fuentes y metodología"
+  "methodologyLink": "Fuentes y metodología",
+  "trend": {
+    "filtersLabel": "Filtros de la evolución del alquiler y la renta",
+    "zones": "Zonas",
+    "indices": "Índices",
+    "indicesOptions": {
+      "rent_income": "Alquiler y renta",
+      "all": "Con compraventa"
+    },
+    "title": "Alquiler vs. renta (base 100 = {baseYear})",
+    "titleMixed": "Alquiler vs. renta (base 100 = primer año con datos de cada zona)",
+    "description": "Cuánto han crecido el alquiler medio y la renta media de los hogares desde el mismo año de partida. Si la línea roja continua queda por encima de la negra discontinua, el alquiler ha subido más deprisa que los ingresos.",
+    "defaultTitle": "Por qué no aparece España",
+    "defaultNote": "El SERPAVI no publica un alquiler medio para el conjunto de España, así que por defecto mostramos tres comunidades donde el alquiler ha crecido algo más que la renta: Comunitat Valenciana, Madrid y Cataluña. En la mayoría de las demás, la renta ha crecido un poco más que el alquiler. Puedes elegir otras comunidades o provincias.",
+    "lines": {
+      "rent": "Alquiler",
+      "income": "Renta del hogar",
+      "sale": "Compraventa (€/m²)"
+    },
+    "baseLabel": "Base 100",
+    "gap": {
+      "rent": "Desde {baseYear}, el alquiler ha subido {gap} puntos más que la renta en {zone}: {rentChange} frente a {incomeChange} hasta {year}.",
+      "income": "Desde {baseYear}, la renta ha subido {gap} puntos más que el alquiler en {zone}: {incomeChange} frente a {rentChange} hasta {year}.",
+      "even": "Desde {baseYear}, alquiler y renta han crecido casi al mismo ritmo en {zone}: {rentChange} frente a {incomeChange} hasta {year}.",
+      "none": "Todavía no hay años suficientes con alquiler y renta para comparar su evolución en {zone}."
+    },
+    "summary": "Gráfico de líneas, índices base 100 en {baseYear} para {zone}. {gap}",
+    "missingTitle": "Zonas sin alquiler publicado",
+    "missing": "{zones}: el SERPAVI no publica un alquiler medio para esta selección (no existe dato nacional), así que no se puede comparar con la renta.",
+    "allMissing": "Ninguna de las zonas elegidas tiene alquiler publicado en el SERPAVI. Prueba con una comunidad autónoma o una provincia.",
+    "table": {
+      "caption": "Índices de alquiler y renta (base 100) y valores de partida, por zona y año",
+      "zoneYear": "Zona y año",
+      "rentIndex": "Índice alquiler",
+      "incomeIndex": "Índice renta",
+      "saleIndex": "Índice compraventa",
+      "rent": "Alquiler (€/mes)",
+      "income": "Renta del hogar (€/año)"
+    },
+    "effortTitle": "Evolución del esfuerzo",
+    "effortDescription": "Porcentaje de la renta media del hogar que se iría en el alquiler medio cada año. La línea discontinua marca el {threshold} %, el umbral habitual de sobreesfuerzo.",
+    "effortSummary": "Gráfico de líneas, esfuerzo del alquiler sobre la renta por año. {details}",
+    "effortZone": "{zone}: del {from} % en {fromYear} al {to} % en {toYear}",
+    "effortCaption": "Esfuerzo del alquiler sobre la renta del hogar (%), por año",
+    "year": "Año",
+    "source": "MIVAU (SERPAVI) e INE (Atlas de Distribución de Renta de los Hogares)",
+    "methodology": {
+      "summary": "Cómo leer estos datos y sus límites",
+      "base": "Los índices ponen en 100 el primer año en que una zona tiene alquiler y renta a la vez. Un índice de 130 significa que el valor ha subido un 30 % desde ese año; la diferencia entre dos índices se expresa en puntos.",
+      "serpavi": "El alquiler procede del SERPAVI, que recoge contratos declarados ante Hacienda. Incluye contratos antiguos y llega con retraso, así que suele quedar por debajo de los precios que se anuncian hoy.",
+      "income": "La renta es la media de todos los hogares, también de quienes tienen la casa pagada o con hipoteca. Los hogares que alquilan suelen ganar menos, así que su esfuerzo real es mayor que el que se muestra.",
+      "utilities": "El esfuerzo solo cuenta el alquiler: no incluye suministros, comunidad ni otros gastos de la vivienda.",
+      "link": "Ver la metodología completa"
+    }
+  }
 }

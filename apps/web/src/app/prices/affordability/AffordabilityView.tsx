@@ -8,7 +8,12 @@ import { Note, StatGrid } from "@/components/charts/PricePage";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { StatCard } from "@/components/ui/StatCard";
 import { Segmented } from "@/components/filters/Fields";
-import { FilterForm, FilterScope, PendingArea } from "@/components/filters/FilterForm";
+import {
+  FilterForm,
+  FilterScope,
+  HiddenParams,
+  PendingArea,
+} from "@/components/filters/FilterForm";
 import { getAffordability } from "@/lib/charts/data";
 import { formatUnitValue } from "@/lib/charts/format";
 import { AFFORDABILITY_LEVELS, parseEnum, type SearchParams } from "@/lib/charts/params";
@@ -74,6 +79,7 @@ export async function AffordabilityView({ searchParams }: { searchParams: Promis
         value={level}
         options={AFFORDABILITY_LEVELS.map((l) => ({ value: l, label: tf(`levelsPlural.${l}`) }))}
       />
+      <HiddenParams params={{ zone: sp.zone, indices: sp.indices }} />
     </FilterForm>
   );
 

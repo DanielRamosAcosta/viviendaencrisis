@@ -1,6 +1,8 @@
 {
   "placeholder": "Busca una comunidad, provincia o municipio",
   "hint": "Hasta {max} zonas. Escribe al menos dos letras para buscar municipios.",
+  "placeholderLocal": "Busca una comunidad autónoma o provincia",
+  "hintLocal": "Hasta {max} zonas: España, comunidades autónomas y provincias.",
   "full": "Máximo de {max} zonas alcanzado",
   "selected": "Zonas seleccionadas",
   "remove": "Quitar {name}",

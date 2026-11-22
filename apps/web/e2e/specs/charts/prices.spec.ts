@@ -13,7 +13,7 @@ test.describe("price chart pages are accessible", () => {
       const screen = new Page(page);
       await screen.goto();
       await expect(screen.heading()).toBeVisible();
-      await expect(screen.main.getByRole("form")).toBeVisible();
+      await expect(screen.main.getByRole("form").first()).toBeVisible();
       await expectNoA11yViolations();
     });
   }
@@ -75,6 +75,52 @@ test.describe("affordability", () => {
     await affordability.option("Provincias").check();
     await expect(page).toHaveURL(/level=province/);
     await expect(affordability.methodologyLink).toHaveAttribute("href", "/data/methodology");
+  });
+
+  test("compares rent and income growth for the default regions", async ({ page }) => {
+    const affordability = new AffordabilityPage(page);
+    await affordability.goto();
+    await expect(affordability.main.getByText("Por qué no aparece España")).toBeVisible();
+    await expect(affordability.selectedZones).toHaveCount(3);
+    await expect(affordability.trendCharts).toHaveCount(3);
+    await expect(affordability.trendChart("Comunidad de Madrid")).toHaveAttribute(
+      "aria-label",
+      /Desde \d{4}, (el alquiler|la renta|alquiler y renta) ha/,
+    );
+    await expect(affordability.panel("Cataluña")).toContainText(/puntos más que|mismo ritmo/);
+    await expect(affordability.effortChart).toHaveAttribute(
+      "aria-label",
+      /Comunitat Valenciana: del .* %/,
+    );
+    await affordability.trendDataDetails.click();
+    await expect(
+      affordability.main.getByRole("table", { name: /Índices de alquiler y renta/ }),
+    ).toBeVisible();
+  });
+
+  test("keeps the trend selection in the URL across both forms", async ({ page }) => {
+    const affordability = new AffordabilityPage(page);
+    await affordability.open("?zone=CA13");
+    await expect(affordability.trendCharts).toHaveCount(1);
+    await affordability.addZone("galic", /^Galicia/);
+    await expect(page).toHaveURL(/zone=CA13&zone=CA\d\d/);
+    await expect(affordability.trendCharts).toHaveCount(2);
+    await affordability.option("Con compraventa").check();
+    await expect(page).toHaveURL(/indices=all/);
+    // the ranking form carries the trend params along
+    await affordability.option("Provincias").check();
+    await expect(page).toHaveURL(/level=province/);
+    await expect(page).toHaveURL(/zone=CA13&zone=CA\d\d/);
+    await expect(page).toHaveURL(/indices=all/);
+  });
+
+  test("explains that Spain has no national rent and links the methodology", async ({ page }) => {
+    const affordability = new AffordabilityPage(page);
+    await affordability.open("?zone=ES&zone=CA13");
+    await expect(affordability.main.getByText("Zonas sin alquiler publicado")).toBeVisible();
+    await expect(affordability.trendCharts).toHaveCount(1);
+    await affordability.methodologyNote.click();
+    await expect(affordability.trendMethodologyLink).toHaveAttribute("href", "/data/methodology");
   });
 });
 

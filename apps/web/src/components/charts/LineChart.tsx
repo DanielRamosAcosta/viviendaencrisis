@@ -12,7 +12,7 @@ import {
 } from "recharts";
 import type { Unit } from "@viviendaencrisis/shared";
 import { formatAxisTick, formatUnitValue } from "@/lib/charts/format";
-import { CHART_COLORS, seriesStyle } from "@/lib/charts/styles";
+import { CHART_COLORS, seriesStyle, type SeriesStyle } from "@/lib/charts/styles";
 import type { ChartRow } from "@/lib/charts/transforms";
 import { ChartLegend } from "./ChartLegend";
 import { MarkerShape } from "./MarkerShape";
@@ -21,12 +21,14 @@ import styles from "./Chart.module.css";
 interface LineSeries {
   key: string;
   name: string;
+  /** Fixed style; defaults to the palette entry for its position. */
+  style?: SeriesStyle;
 }
 
 interface Props {
   rows: ChartRow[];
   series: LineSeries[];
-  unit: Unit;
+  unit: Unit | "pct";
   /** Summary of the key trend, read by screen readers instead of the SVG. */
   ariaLabel: string;
   /** Optional horizontal reference (e.g. 100 for base-100 charts). */
@@ -44,6 +46,7 @@ export function LineChart({ rows, series, unit, ariaLabel, reference }: Props) {
   const suffix = t(`units.${unit}`);
   const markerStep = Math.max(1, Math.ceil(rows.length / 12));
   const names = new Map(series.map((s) => [s.key, s.name]));
+  const styled = series.map((s, i) => ({ ...s, style: s.style ?? seriesStyle(i) }));
 
   return (
     <div className={styles.chartArea}>
@@ -106,8 +109,8 @@ export function LineChart({ rows, series, unit, ariaLabel, reference }: Props) {
               ) : null
             }
           />
-          {series.map((s, i) => {
-            const st = seriesStyle(i);
+          {styled.map((s) => {
+            const st = s.style;
             return (
               <Line
                 key={s.key}
@@ -144,7 +147,7 @@ export function LineChart({ rows, series, unit, ariaLabel, reference }: Props) {
           })}
         </RLineChart>
       </div>
-      <ChartLegend items={series.map((s) => s.name)} />
+      <ChartLegend items={styled} />
     </div>
   );
 }

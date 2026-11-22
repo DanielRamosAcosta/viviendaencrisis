@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import {
   AffordabilityItem,
+  AffordabilitySeries,
   API_ROUTES,
   GeoZone,
   PricesMeta,
@@ -87,6 +88,17 @@ export async function getAffordability(
   cacheLife("hours");
   cacheTag("prices");
   return api(API_ROUTES.pricesAffordability, AffordabilityItem.array(), { query: { level, year } });
+}
+
+/** Yearly rent, income and base-100 indices for up to five zones (country, regions, provinces). */
+export async function getAffordabilitySeries(geo: string[]): Promise<AffordabilitySeries[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("prices");
+  if (geo.length === 0) return [];
+  return api(API_ROUTES.pricesAffordabilitySeries, AffordabilitySeries.array(), {
+    query: { geo: geo.join(",") },
+  });
 }
 
 /** Range of years with data for an indicator/unit, from /api/prices/meta. */

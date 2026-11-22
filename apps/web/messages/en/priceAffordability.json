@@ -45,5 +45,59 @@
   "howSale": "Years of income compare the price of an 80 m² reference home (yearly average of the appraised value per m²) with the average yearly household income.",
   "formulaSale": "years = price €/m² × 80 ÷ yearly household income",
   "noMunicipality": "The municipal level is not shown: household income is not published consistently for every municipality.",
-  "methodologyLink": "Sources and methodology"
+  "methodologyLink": "Sources and methodology",
+  "trend": {
+    "filtersLabel": "Rent and income trend filters",
+    "zones": "Zones",
+    "indices": "Indices",
+    "indicesOptions": {
+      "rent_income": "Rent and income",
+      "all": "With sale prices"
+    },
+    "title": "Rent vs. income (base 100 = {baseYear})",
+    "titleMixed": "Rent vs. income (base 100 = first year with data in each zone)",
+    "description": "How much average rent and average household income have grown since the same starting year. When the solid red line sits above the dashed black one, rent has risen faster than income.",
+    "defaultTitle": "Why Spain is not shown",
+    "defaultNote": "SERPAVI publishes no average rent for Spain as a whole, so by default we show three regions where rent has grown somewhat faster than income: the Valencia region, Madrid and Catalonia. In most other regions income has grown slightly faster than rent. You can pick other regions or provinces.",
+    "lines": {
+      "rent": "Rent",
+      "income": "Household income",
+      "sale": "Sale (€/m²)"
+    },
+    "baseLabel": "Base 100",
+    "gap": {
+      "rent": "Since {baseYear}, rent has risen {gap} points more than income in {zone}: {rentChange} versus {incomeChange} up to {year}.",
+      "income": "Since {baseYear}, income has risen {gap} points more than rent in {zone}: {incomeChange} versus {rentChange} up to {year}.",
+      "even": "Since {baseYear}, rent and income have grown at almost the same pace in {zone}: {rentChange} versus {incomeChange} up to {year}.",
+      "none": "There are not enough years with both rent and income to compare their trend in {zone} yet."
+    },
+    "summary": "Line chart, base-100 indices at {baseYear} for {zone}. {gap}",
+    "missingTitle": "Zones without published rent",
+    "missing": "{zones}: SERPAVI publishes no average rent for this selection (there is no national figure), so it cannot be compared with income.",
+    "allMissing": "None of the selected zones has rent published by SERPAVI. Try a region or a province.",
+    "table": {
+      "caption": "Rent and income indices (base 100) and underlying values, by zone and year",
+      "zoneYear": "Zone and year",
+      "rentIndex": "Rent index",
+      "incomeIndex": "Income index",
+      "saleIndex": "Sale index",
+      "rent": "Rent (€/month)",
+      "income": "Household income (€/year)"
+    },
+    "effortTitle": "Rent burden over time",
+    "effortDescription": "Share of average household income that average rent would take each year. The dashed line marks {threshold} %, the usual overburden threshold.",
+    "effortSummary": "Line chart, rent burden on income per year. {details}",
+    "effortZone": "{zone}: from {from} % in {fromYear} to {to} % in {toYear}",
+    "effortCaption": "Rent burden on household income (%), by year",
+    "year": "Year",
+    "source": "MIVAU (SERPAVI) and INE (Household Income Distribution Atlas)",
+    "methodology": {
+      "summary": "How to read these data and their limits",
+      "base": "The indices set to 100 the first year in which a zone has both rent and income. An index of 130 means the value has risen 30 % since that year; the difference between two indices is expressed in points.",
+      "serpavi": "Rent comes from SERPAVI, which collects contracts declared to the tax agency. It includes older contracts and arrives with a delay, so it tends to sit below the prices advertised today.",
+      "income": "Income is the average of all households, including those who own their home outright or have a mortgage. Renting households tend to earn less, so their real burden is higher than shown.",
+      "utilities": "The burden only counts rent: it excludes utilities, community fees and other housing costs.",
+      "link": "See the full methodology"
+    }
+  }
 }

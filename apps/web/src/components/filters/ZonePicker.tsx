@@ -83,6 +83,8 @@ export function ZonePicker({
   const hintId = `${id}-hint`;
   const showList = open && !full && results.length > 0;
   const activeIndex = Math.min(active, results.length - 1);
+  // without remote search only the local zones (no municipalities) can be picked
+  const searchHint = search ? t("placeholder") : t("placeholderLocal");
 
   const commit = (next: ZoneOption[], message: string) => {
     flushSync(() => {
@@ -159,7 +161,7 @@ export function ZonePicker({
           autoComplete="off"
           spellCheck={false}
           className={styles.input}
-          placeholder={full ? t("full", { max }) : t("placeholder")}
+          placeholder={full ? t("full", { max }) : searchHint}
           readOnly={full}
           value={query}
           aria-expanded={showList}
@@ -208,7 +210,7 @@ export function ZonePicker({
         </ul>
       </div>
       <p id={hintId} className={styles.hint}>
-        {t("hint", { max })}
+        {search ? t("hint", { max }) : t("hintLocal", { max })}
       </p>
       <p className="visually-hidden" role="status" aria-live="polite">
         {announcement}

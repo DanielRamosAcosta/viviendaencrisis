@@ -30,3 +30,10 @@ const SERIES_STYLES: readonly SeriesStyle[] = [
 
 export const seriesStyle = (index: number): SeriesStyle =>
   SERIES_STYLES[index % SERIES_STYLES.length];
+
+/** Fixed styles of the affordability indices, identical in every zone panel (rent, income, sale). */
+export const INDEX_STYLES = {
+  rent: { color: CHART_COLORS.red, dash: undefined, marker: "circle" },
+  income: { color: CHART_COLORS.black, dash: "7 4", marker: "square" },
+  sale: { color: CHART_COLORS.gray, dash: "2 3", marker: "cross" },
+} as const satisfies Record<string, SeriesStyle>;

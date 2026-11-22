@@ -89,6 +89,19 @@ export function FilterForm({
   );
 }
 
+/** Carries params owned by another form on the same page, so submitting this one keeps them in the URL. */
+export function HiddenParams({
+  params,
+}: {
+  params: Record<string, string | string[] | undefined>;
+}) {
+  return Object.entries(params).flatMap(([name, v]) =>
+    (typeof v === "string" ? [v] : (v ?? [])).map((value, i) => (
+      <input key={`${name}-${i}`} type="hidden" name={name} value={value} />
+    )),
+  );
+}
+
 /** Wraps results: dims them and sets aria-busy while the new URL renders on the server. */
 export function PendingArea({ children }: { children: ReactNode }) {
   const { pending } = useFilters();
