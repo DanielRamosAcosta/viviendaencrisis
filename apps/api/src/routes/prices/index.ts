@@ -1,13 +1,21 @@
 import { Hono } from "hono";
-import { AffordabilityQuery, SeriesQuery, SnapshotQuery } from "@viviendaencrisis/shared";
+import {
+  AffordabilityQuery,
+  AffordabilitySeriesQuery,
+  SeriesQuery,
+  SnapshotQuery,
+  TensionQuery,
+} from "@viviendaencrisis/shared";
 import type { AppEnv } from "../../types";
 import { validate } from "../../lib/validate";
 import { publicCache } from "../../lib/cache";
 import {
   getAffordability,
+  getAffordabilitySeries,
   getMeta,
   getSeries,
   getSnapshot,
+  getTension,
   seriesCsv,
 } from "../../services/prices";
 
@@ -23,6 +31,12 @@ export const pricesRoutes = new Hono<AppEnv>()
   )
   .get("/affordability", validate("query", AffordabilityQuery), async (c) =>
     c.json(await getAffordability(c.req.valid("query"))),
+  )
+  .get("/affordability/series", validate("query", AffordabilitySeriesQuery), async (c) =>
+    c.json(await getAffordabilitySeries(c.req.valid("query"))),
+  )
+  .get("/tension", validate("query", TensionQuery), async (c) =>
+    c.json(await getTension(c.req.valid("query"))),
   )
   .get("/export.csv", validate("query", SeriesQuery), async (c) => {
     const query = c.req.valid("query");

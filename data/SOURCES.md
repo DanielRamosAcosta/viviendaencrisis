@@ -18,10 +18,11 @@ source is missing in `data/processed/`.
 | `serpavi`                        | MIVAU     | `rent` · `eur_m2` and `eur_month` · A | 19 regions, 52 provinces, 2,616 municipalities | 2011 → 2024                      | 59,280 |
 | `ine-ipv-25171`                  | INE       | `hpi` · `index` (base 2015) · Q       | Spain, 19 regions                              | 2007-Q1 → 2025-Q4                | 1,520  |
 | `ine-adrh`                       | INE       | `household_income` · `eur_year` · A   | Spain, 19 regions, 52 provinces                | 2015 → 2024 (Spain: 2021 → 2024) | 691    |
+| `ine-ipc-50913`                  | INE       | `cpi` · `index` (base 2021) · A       | Spain, 19 regions                              | 2009 → 2025                      | 340    |
 | Municipal register (table 29005) | INE       | `geodata.properties.population`       | 8,138 municipalities (+ aggregates)            | 1 Jan 2026                       | —      |
 | Municipal boundaries (EGRN)      | IGN       | geometries                            | 19 regions, 52 provinces, 8,131 municipalities | 2020-10-21 edition               | —      |
 
-Total `price_series`: **95,262** observations. Total `geodata`: **8,210** territories.
+Total `price_series`: **95,602** observations. Total `geodata`: **8,210** territories.
 
 Terminology: "region" = comunidad or ciudad autónoma (contract code `CA` + INE code).
 
@@ -113,6 +114,20 @@ Terminology: "region" = comunidad or ciudad autónoma (contract code `CA` + INE 
   tables (30824…31295) mixing municipalities, districts and census sections; the API refuses the
   download because of its volume ("No puede mostrarse por restricciones de volumen") even when
   filtering the indicator, and the full CSV is ~400 MB per province. Left as future work.
+
+## 5b. INE – Consumer Price Index (IPC), table 50913
+
+- **Publisher / licence**: INE (as above). Original title: "Índice de Precios de Consumo. Índices por
+  comunidades autónomas: general y de grupos ECOICOP" (base 2021).
+- **URL**: <https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/50913?tip=AM&nult=204&tv=762:304092&tv=3:83>
+  (filtered to "Índice general" · "Índice"; the table also includes the national total).
+- **Use**: price criterion of the tension indicator (`GET /api/prices/tension`): rent growth vs CPI
+  growth over the same five years. Regions use their own CPI; provinces and municipalities use the
+  CPI of their region (INE does not publish CPI below region level); Spain's CPI is the fallback.
+- **Transformations**: annual average of the 12 monthly values of the general index, rounded to 3
+  decimals. Incomplete years (fewer than 12 published months) are left out, so the current year is
+  never partial.
+- **Gaps**: none in the period covered (2009 → 2025).
 
 ## 6. INE – Municipal register, official population figures (table 29005)
 

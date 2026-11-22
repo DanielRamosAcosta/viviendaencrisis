@@ -19,6 +19,7 @@ import { RAW_SOURCES, rawSource } from "./sources.js";
 import { buildGeometries } from "./transformers/geometries.js";
 import {
   transformCensusMunicipalities,
+  transformCpi,
   transformHouseholdIncome,
   transformHpi,
   type IneSeries,
@@ -203,8 +204,9 @@ async function main() {
   {
     const hpi = transformHpi(await readJson<IneSeries[]>(rawPath("ine-ipv-25171")));
     const income = transformHouseholdIncome(await readJson<IneSeries[]>(rawPath("ine-adrh-53689")));
-    all.push(...hpi, ...income);
-    log(`ine hpi: ${hpi.length}, ine household income: ${income.length}`);
+    const cpi = transformCpi(await readJson<IneSeries[]>(rawPath("ine-ipc-50913")));
+    all.push(...hpi, ...income, ...cpi);
+    log(`ine hpi: ${hpi.length}, ine household income: ${income.length}, ine cpi: ${cpi.length}`);
   }
 
   // Validate (shared Zod contract), drop orphans, dedupe by unique key (last wins = latest sheet).

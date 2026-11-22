@@ -4,16 +4,28 @@ import {
   periodLabel,
   type AffordabilityItem,
   type AffordabilityQuery,
+  type AffordabilitySeries,
+  type AffordabilitySeriesQuery,
   type PricesMeta,
   type Series,
   type SeriesQuery,
   type Snapshot,
   type SnapshotQuery,
+  type Tension,
+  type TensionQuery,
 } from "@viviendaencrisis/shared";
-import { priceSeries, type GeoDoc, type PriceDoc } from "../../db/collections";
+import { geodata, priceSeries, type GeoDoc, type PriceDoc } from "../../db/collections";
 import { ApiException, notFound } from "../../lib/errors";
 import { zoneNames } from "../geo";
-import { affordabilityFor, toCsv, yoyPct, type YearInputs } from "./calc";
+import {
+  affordabilityFor,
+  affordabilityPoints,
+  latestRentEffort,
+  tensionFor,
+  toCsv,
+  yoyPct,
+  type YearInputs,
+} from "./calc";
 
 const zoneFilter = (level: GeoLevel, parent?: string): Filter<GeoDoc> =>
   parent ? { level, parentCode: parent } : { level };
@@ -212,25 +224,20 @@ const inputOf = Object.fromEntries(
   Object.entries(AFFORDABILITY_INPUTS).map(([k, v]) => [v.indicator, k]),
 ) as Record<string, keyof YearInputs>;
 
-export const getAffordability = async ({
-  level,
-  parent,
-  year,
-}: AffordabilityQuery): Promise<AffordabilityItem[]> => {
-  if (level === "municipality") {
-    throw new ApiException(
-      400,
-      "level_not_supported",
-      "Household income is not published at municipality level",
-    );
-  }
-  const names = await zoneNames(zoneFilter(level, parent));
-  // quarterly sale prices are averaged per year to match the annual rent and income
+const levelNotSupported = () =>
+  new ApiException(
+    400,
+    "level_not_supported",
+    "Household income is not published at municipality level",
+  );
+
+/** Rent €/month, sale €/m² (yearly average of the quarters) and household income per zone and year. */
+const yearlyInputs = async (geoCodes: string[], year?: number) => {
   const rows = await priceSeries()
     .aggregate<{ _id: { geoCode: string; indicator: string; year: number }; value: number }>([
       {
         $match: {
-          geoCode: { $in: [...names.keys()] },
+          geoCode: { $in: geoCodes },
           $or: Object.values(AFFORDABILITY_INPUTS),
           ...(year !== undefined && { year }),
         },
@@ -251,8 +258,105 @@ export const getAffordability = async ({
     years.set(_id.year, inputs);
     inputs[inputOf[_id.indicator]] = Math.round(value * 100) / 100;
   }
+  return byZone;
+};
+
+export const getAffordability = async ({
+  level,
+  parent,
+  year,
+}: AffordabilityQuery): Promise<AffordabilityItem[]> => {
+  if (level === "municipality") throw levelNotSupported();
+  const names = await zoneNames(zoneFilter(level, parent));
+  const byZone = await yearlyInputs([...names.keys()], year);
   return [...byZone.keys()].sort().flatMap((geoCode) => {
     const item = affordabilityFor(byZone.get(geoCode)!, year);
     return item ? [{ geoCode, name: names.get(geoCode)!, ...item }] : [];
   });
+};
+
+/** Yearly affordability and base-100 indices for up to 5 zones, in request order. */
+export const getAffordabilitySeries = async ({
+  geo,
+}: AffordabilitySeriesQuery): Promise<AffordabilitySeries[]> => {
+  if (geo.some((code) => /^\d{5}$/.test(code))) throw levelNotSupported();
+  const [names, byZone] = await Promise.all([zoneNames({ code: { $in: geo } }), yearlyInputs(geo)]);
+  return geo
+    .filter((code) => names.has(code))
+    .map((geoCode) => ({
+      geoCode,
+      name: names.get(geoCode)!,
+      ...affordabilityPoints(byZone.get(geoCode) ?? new Map<number, YearInputs>()),
+    }));
+};
+
+const TENSION_YEARS = 5;
+const RENT_M2 = { indicator: "rent", unit: "eur_m2", dataset: "serpavi" } as const;
+
+/** Region whose CPI applies to each zone: itself (region), its parent (province), its province's parent. */
+const cpiRegionOf = async (level: GeoLevel, codes: string[]) => {
+  if (level === "country" || level === "region") return new Map(codes.map((c) => [c, c]));
+  const provinces = await geodata()
+    .find({ level: "province" }, { projection: { _id: 0, code: 1, parentCode: 1 } })
+    .toArray();
+  const regionOf = new Map(provinces.map((p) => [p.code, p.parentCode ?? "ES"]));
+  return new Map(
+    codes.map((c) => [c, regionOf.get(level === "province" ? c : c.slice(0, 2)) ?? "ES"]),
+  );
+};
+
+/** Value per geoCode and year. */
+const valuesByZoneYear = async (filter: Filter<PriceDoc>) => {
+  const out = new Map<string, Map<number, number>>();
+  const rows = await priceSeries()
+    .find(filter, { projection: { _id: 0, geoCode: 1, year: 1, value: 1 } })
+    .toArray();
+  for (const r of rows) {
+    const years = out.get(r.geoCode) ?? new Map<number, number>();
+    out.set(r.geoCode, years);
+    years.set(r.year, r.value);
+  }
+  return out;
+};
+
+/** Ley 12/2023 approximation per zone of a level (criteria and caveats: see TensionItem). */
+export const getTension = async ({ level, parent, toYear }: TensionQuery): Promise<Tension> => {
+  const names = await zoneNames(zoneFilter(level, parent));
+  const codes = [...names.keys()];
+  const latest = await priceSeries().findOne(
+    { ...RENT_M2, geoCode: { $in: codes }, ...(toYear !== undefined && { year: toYear }) },
+    { projection: { _id: 0, year: 1 }, sort: { year: -1 } },
+  );
+  if (!latest) throw notFound("Rent data for this level");
+  const to = latest.year;
+  const from = to - TENSION_YEARS;
+  const regionOf = await cpiRegionOf(level, codes);
+  const [rent, cpi, effortInputs] = await Promise.all([
+    valuesByZoneYear({ ...RENT_M2, geoCode: { $in: codes }, year: { $in: [from, to] } }),
+    valuesByZoneYear({
+      indicator: "cpi",
+      geoCode: { $in: ["ES", ...new Set(regionOf.values())] },
+      year: { $in: [from, to] },
+    }),
+    level === "municipality" ? new Map<string, Map<number, YearInputs>>() : yearlyInputs(codes),
+  ]);
+  const items = codes
+    .filter((code) => rent.has(code) || effortInputs.has(code))
+    .sort((a, b) => a.localeCompare(b))
+    .map((geoCode) => {
+      const zoneCpi = cpi.get(regionOf.get(geoCode)!) ?? cpi.get("ES");
+      const effort = effortInputs.get(geoCode);
+      return {
+        geoCode,
+        name: names.get(geoCode)!,
+        ...tensionFor({
+          rentFrom: rent.get(geoCode)?.get(from),
+          rentTo: rent.get(geoCode)?.get(to),
+          cpiFrom: zoneCpi?.get(from),
+          cpiTo: zoneCpi?.get(to),
+          rentEffortPct: effort ? latestRentEffort(effort, to) : null,
+        }),
+      };
+    });
+  return { level, fromYear: from, toYear: to, items };
 };

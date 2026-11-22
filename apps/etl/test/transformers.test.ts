@@ -2,7 +2,12 @@ import { describe, expect, it } from "vitest";
 import { PriceObservation } from "@viviendaencrisis/shared";
 import { cleanGeometry, repairGeometry, ringArea } from "../src/lib/geo.js";
 import { finalizeTopology } from "../src/transformers/geometries.js";
-import { transformHouseholdIncome, transformHpi, type IneSeries } from "../src/transformers/ine.js";
+import {
+  transformCpi,
+  transformHouseholdIncome,
+  transformHpi,
+  type IneSeries,
+} from "../src/transformers/ine.js";
 import {
   buildMunicipalityIndex,
   matchMunicipality,
@@ -214,6 +219,72 @@ describe("INE", () => {
         dataset: "ine-adrh",
       },
     ]);
+  });
+});
+
+describe("INE CPI", () => {
+  const months = (year: number, values: number[]) =>
+    values.map((v, i) => ({
+      Anyo: year,
+      T3_Periodo: `M${String(i + 1).padStart(2, "0")}`,
+      Valor: v,
+    }));
+  const cpiSeries = (variable: string, name: string, code: string, data: IneSeries["Data"]) => ({
+    COD: code,
+    Nombre: "",
+    MetaData: [
+      { Id: 1, T3_Variable: variable, Nombre: name, Codigo: code },
+      { Id: 2, T3_Variable: "Grupos ECOICOP", Nombre: "Índice general", Codigo: "00" },
+      { Id: 3, T3_Variable: "Índices y Tasas", Nombre: "Índice", Codigo: "0" },
+    ],
+    Data: data,
+  });
+
+  it("averages complete years of the monthly general index and skips incomplete ones", () => {
+    const series: IneSeries[] = [
+      cpiSeries("Totales Territoriales", "Nacional", "00", [
+        ...months(2024, [100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111]),
+        ...months(2025, [120, 121]),
+      ]),
+      cpiSeries(
+        "Comunidades y Ciudades Autónomas",
+        "Madrid",
+        "13",
+        months(2024, Array<number>(12).fill(99.5)),
+      ),
+    ];
+    const out = transformCpi(series);
+    expect(out).toEqual([
+      {
+        geoCode: "ES",
+        indicator: "cpi",
+        unit: "index",
+        periodicity: "A",
+        year: 2024,
+        period: 0,
+        value: 105.5,
+        source: "INE",
+        dataset: "ine-ipc-50913",
+      },
+      expect.objectContaining({ geoCode: "CA13", year: 2024, value: 99.5 }),
+    ]);
+    out.forEach((row) => expect(() => PriceObservation.parse(row)).not.toThrow());
+  });
+
+  it("ignores rate series", () => {
+    const rate = cpiSeries(
+      "Totales Territoriales",
+      "Nacional",
+      "00",
+      months(2024, Array<number>(12).fill(3)),
+    );
+    rate.MetaData[2] = {
+      Id: 3,
+      T3_Variable: "Índices y Tasas",
+      Nombre: "Variación anual",
+      Codigo: "1",
+    };
+    expect(transformCpi([rate])).toEqual([]);
   });
 });
 

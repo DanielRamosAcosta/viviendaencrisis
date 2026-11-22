@@ -44,6 +44,12 @@ export const RAW_SOURCES: RawSource[] = [
     description: "INE – ADRH household income atlas (Spain, regions, provinces)",
   },
   {
+    id: "ine-ipc-50913",
+    file: "ine/ipc_50913.json",
+    url: `${INE}/DATOS_TABLA/50913?tip=AM&nult=204&tv=762:304092&tv=3:83`,
+    description: "INE – CPI general index by region and Spain, monthly (base 2021)",
+  },
+  {
     id: "ine-census-regions-2853",
     file: "ine/census_regions_2853.json",
     url: `${INE}/DATOS_TABLA/2853?tip=AM&nult=1&tv=18:451`,

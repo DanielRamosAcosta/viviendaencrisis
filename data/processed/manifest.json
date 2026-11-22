@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-05T14:45:41.059Z",
+  "generatedAt": "2026-12-05T16:47:25.076Z",
   "contract": "price_series unique key: (geoCode, indicator, unit, periodicity, year, period, source)",
   "totals": {
-    "price_series": 95262,
+    "price_series": 95602,
     "geodata": 8210,
     "geodataByLevel": {
       "country": 1,
@@ -53,6 +53,32 @@
       "minYear": 2015,
       "maxYear": 2024,
       "lastPeriod": "2024",
+      "territories": 19
+    },
+    {
+      "indicator": "cpi",
+      "unit": "index",
+      "periodicity": "A",
+      "source": "INE",
+      "dataset": "ine-ipc-50913",
+      "level": "country",
+      "count": 17,
+      "minYear": 2009,
+      "maxYear": 2025,
+      "lastPeriod": "2025",
+      "territories": 1
+    },
+    {
+      "indicator": "cpi",
+      "unit": "index",
+      "periodicity": "A",
+      "source": "INE",
+      "dataset": "ine-ipc-50913",
+      "level": "region",
+      "count": 323,
+      "minYear": 2009,
+      "maxYear": 2025,
+      "lastPeriod": "2025",
       "territories": 19
     },
     {
@@ -517,84 +543,70 @@
     "mivau-valor-tasado": {
       "url": "https://cdn.transportes.gob.es/estadistica/BoletinOnline2/35101000.xls",
       "file": "mivau/35101000.xls",
-      "downloadedAt": "2026-12-05T12:53:16.582Z",
+      "downloadedAt": "2026-12-05T16:46:42.045Z",
       "bytes": 236032,
       "sha256": "a5999820279a86fdb4aae386ec914939db12d9fef7ba6e5715e0a062a0b72501"
     },
     "mivau-valor-tasado-municipios": {
       "url": "https://cdn.transportes.gob.es/estadistica/BoletinOnline2/35103500.xls",
       "file": "mivau/35103500.xls",
-      "downloadedAt": "2026-12-05T12:53:17.498Z",
+      "downloadedAt": "2026-12-05T16:46:42.970Z",
       "bytes": 4024320,
       "sha256": "e85101b09adf46a382b5a92a7f62f0ef636432c45fc8e4cee700313c5269ad26"
     },
     "serpavi": {
       "url": "https://cdn.mivau.gob.es/portal-web-mivau/vivienda/serpavi/2026-03_09_bd_SERPAVI_2011-2024%20-%20DEFINITIVO%20WEB_v2.xlsx",
       "file": "mivau/serpavi_2011-2024.xlsx",
-      "downloadedAt": "2026-12-05T12:53:30.070Z",
+      "downloadedAt": "2026-12-05T16:46:56.676Z",
       "bytes": 71155784,
       "sha256": "f00ca4d7f27d23f811b229d97e65e3854c4563f8a5f3f16afdb023e326226ce9"
     },
     "ine-ipv-25171": {
       "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/25171?tip=AM&nult=200",
       "file": "ine/ipv_25171.json",
-      "downloadedAt": "2026-12-05T12:53:31.206Z",
+      "downloadedAt": "2026-12-05T16:46:57.874Z",
       "bytes": 2106021,
       "sha256": "33f817f1ddecd61d7435f31381efdc58afdd8a935a4296bbda5fb18741d84ad7"
     },
     "ine-adrh-53689": {
       "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/53689?tip=AM&nult=30",
       "file": "ine/adrh_53689.json",
-      "downloadedAt": "2026-12-05T12:53:31.721Z",
+      "downloadedAt": "2026-12-05T16:46:58.413Z",
       "bytes": 774229,
       "sha256": "80b6a5e2651cad10a2382ccc951dd2d1446c106489a5a5f904d9f1c4744f4dbc"
     },
-    "ine-padron-ccaa-2853": {
-      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/2853?tip=AM&nult=1&tv=18:451",
-      "file": "ine/padron_ccaa_2853.json",
-      "downloadedAt": "2026-12-05T12:53:31.961Z",
-      "bytes": 12395,
-      "sha256": "4edf9894892fa057f96dbac516e7751fdac3761f173e8221ec172ee9d61a4f2f"
-    },
-    "ine-padron-provincias-2852": {
-      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/2852?tip=AM&nult=1&tv=18:451",
-      "file": "ine/padron_provincias_2852.json",
-      "downloadedAt": "2026-12-05T12:53:32.380Z",
-      "bytes": 31003,
-      "sha256": "dea60b33d9f7e5c0eb9db9784305bf84e87cb7b207245e1e8a8ca94299e92c90"
-    },
-    "ine-padron-municipios-29005": {
-      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29005?tip=AM&nult=1&tv=18:451",
-      "file": "ine/padron_municipios_29005.json",
-      "downloadedAt": "2026-12-05T12:53:36.000Z",
-      "bytes": 4841547,
-      "sha256": "32a857729f82981435e950161ca78723ad1979537c67c8a7d203ac87bcafcc5e"
+    "ine-ipc-50913": {
+      "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/50913?tip=AM&nult=204&tv=762:304092&tv=3:83",
+      "file": "ine/ipc_50913.json",
+      "downloadedAt": "2026-12-05T16:46:59.872Z",
+      "bytes": 498817,
+      "sha256": "80afdc3771d2d4392183c96f5c8cffb8be0a9afe91898ec770b27b0d36a57a70"
     },
     "ine-census-regions-2853": {
       "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/2853?tip=AM&nult=1&tv=18:451",
       "file": "ine/census_regions_2853.json",
-      "downloadedAt": "2026-12-05T14:45:06.207Z",
+      "downloadedAt": "2026-12-05T16:47:00.063Z",
       "bytes": 12395,
       "sha256": "4edf9894892fa057f96dbac516e7751fdac3761f173e8221ec172ee9d61a4f2f"
     },
     "ine-census-provinces-2852": {
       "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/2852?tip=AM&nult=1&tv=18:451",
       "file": "ine/census_provinces_2852.json",
-      "downloadedAt": "2026-12-05T14:45:06.648Z",
+      "downloadedAt": "2026-12-05T16:47:00.410Z",
       "bytes": 31003,
       "sha256": "dea60b33d9f7e5c0eb9db9784305bf84e87cb7b207245e1e8a8ca94299e92c90"
     },
     "ine-census-municipalities-29005": {
       "url": "https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/29005?tip=AM&nult=1&tv=18:451",
       "file": "ine/census_municipalities_29005.json",
-      "downloadedAt": "2026-12-05T14:45:10.340Z",
+      "downloadedAt": "2026-12-05T16:47:04.024Z",
       "bytes": 4841547,
       "sha256": "32a857729f82981435e950161ca78723ad1979537c67c8a7d203ac87bcafcc5e"
     },
     "ign-municipalities": {
       "url": "https://cdn.mivau.gob.es/portal-web-mivau/vivienda/serpavi/EGRN_Municipios_WM_20201021.zip",
       "file": "ign/EGRN_Municipios_WM_20201021.zip",
-      "downloadedAt": "2026-12-05T14:45:17.870Z",
+      "downloadedAt": "2026-12-05T16:47:10.522Z",
       "bytes": 42737626,
       "sha256": "b2dcf190378c8cbda24cdd77d1052cf8dada8532c97b596d94a729e7bcbb0ff1"
     }

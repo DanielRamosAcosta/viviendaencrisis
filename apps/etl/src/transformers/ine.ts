@@ -75,6 +75,40 @@ export function transformHpi(series: IneSeries[], dataset = "ine-ipv-25171"): Pr
   return out;
 }
 
+/**
+ * INE CPI (table 50913, base 2021): annual average of the monthly general index for Spain and each
+ * region. Only complete years (12 published months) are kept, so the current year is never partial.
+ */
+export function transformCpi(series: IneSeries[], dataset = "ine-ipc-50913"): PriceSeries[] {
+  const out: PriceSeries[] = [];
+  for (const s of series) {
+    if (metaName(s.MetaData, "grupos ecoicop") !== "Índice general") continue;
+    if (metaName(s.MetaData, "índices y tasas") !== "Índice") continue;
+    const geoCode = ineTerritoryCode(s.MetaData);
+    if (!geoCode) continue;
+    const byYear = new Map<number, number[]>();
+    for (const d of s.Data) {
+      if (d.Valor === null || d.Secreto || !/^M\d{2}$/.test(d.T3_Periodo ?? "")) continue;
+      byYear.set(d.Anyo, [...(byYear.get(d.Anyo) ?? []), d.Valor]);
+    }
+    for (const [year, values] of [...byYear].sort(([a], [b]) => a - b)) {
+      if (values.length !== 12) continue;
+      out.push({
+        geoCode,
+        indicator: "cpi",
+        unit: "index",
+        periodicity: "A",
+        year,
+        period: 0,
+        value: round(values.reduce((a, b) => a + b, 0) / 12, 3),
+        source: "INE",
+        dataset,
+      });
+    }
+  }
+  return out;
+}
+
 /** INE ADRH (table 53689): net mean income per household, Spain / region / province. */
 export function transformHouseholdIncome(series: IneSeries[], dataset = "ine-adrh"): PriceSeries[] {
   const out: PriceSeries[] = [];
