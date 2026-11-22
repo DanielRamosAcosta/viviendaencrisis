@@ -22,6 +22,7 @@ const SOURCES: Record<Indicator, Pick<Series, "source" | "dataset" | "periodicit
   rent: { source: "MIVAU", dataset: "serpavi", periodicity: "A" },
   hpi: { source: "INE", dataset: "ine-ipv-25171", periodicity: "Q" },
   household_income: { source: "INE", dataset: "ine-adrh", periodicity: "A" },
+  cpi: { source: "INE", dataset: "ine-ipc", periodicity: "A" },
 };
 
 /** Same shape as GET /api/prices/series for the given zones. */
