@@ -123,6 +123,12 @@
 }
 
 .locator {
+  position: relative;
+  /* Own stacking context + clip: Leaflet panes (z-index 400–1000), canvas and tooltips stay inside the
+     frame and below page overlays such as the consent banner. */
+  isolation: isolate;
+  z-index: 0;
+  overflow: hidden;
   aspect-ratio: 1;
   border: var(--border-medium) solid var(--color-black);
   max-width: 22rem;

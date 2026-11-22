@@ -145,6 +145,11 @@
 /* Fixed aspect ratio reserves the space before the Leaflet chunk loads: no layout shift. */
 .mapBox {
   position: relative;
+  /* Own stacking context + clip: Leaflet panes (z-index 400–1000), canvas and tooltips stay inside the
+     frame and below page overlays such as the consent banner. */
+  isolation: isolate;
+  z-index: 0;
+  overflow: hidden;
   aspect-ratio: 4 / 3;
   max-height: 75vh;
   min-height: 20rem;
