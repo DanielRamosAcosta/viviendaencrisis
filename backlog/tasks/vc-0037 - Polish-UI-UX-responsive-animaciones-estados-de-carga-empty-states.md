@@ -1,10 +1,10 @@
 ---
 id: VC-0037
-title: 'Polish UI/UX (responsive, animaciones, estados de carga, empty states)'
-status: To Do
+title: Polish UI/UX (responsive, animaciones, estados de carga, empty states)
+status: In Progress
 assignee: []
-created_date: '2026-03-01 17:56'
-updated_date: '2026-03-15 15:13'
+created_date: '2026-03-01T17:56:00Z'
+updated_date: '2026-11-23T19:29:57Z'
 labels:
   - qa
 milestone: m-3
