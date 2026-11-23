@@ -1,10 +1,10 @@
 ---
 id: VC-0029
 title: Video demo (5 min)
-status: To Do
+status: In Progress
 assignee: []
-created_date: '2026-03-01 17:55'
-updated_date: '2026-03-15 15:13'
+created_date: '2026-03-01T17:55:00Z'
+updated_date: '2026-11-23T19:29:56Z'
 labels:
   - docs
 milestone: m-2
