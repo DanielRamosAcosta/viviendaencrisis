@@ -1,0 +1,26 @@
+flowchart TB
+  PR["Pull request"] --> CH["changes: filtro de rutas"]
+  CH --> Q["quality: ESLint, Prettier, cspell, knip, jscpd, tipos"]
+  CH --> U["test-unit: Vitest"]
+  CH --> A["test-api-integration: Vitest con mongo 8.0"]
+  CH --> E["e2e-web: Playwright en paralelo y axe-core"]
+  CH --> L["lighthouse: presupuestos de calidad"]
+  CH --> D["design: detector de impeccable"]
+  PR --> S["security: gitleaks y pnpm audit"]
+  PR --> C["commits: commitlint"]
+
+  Q --> OK{"Todas las comprobaciones en verde"}
+  U --> OK
+  A --> OK
+  E --> OK
+  L --> OK
+  D --> OK
+  S --> OK
+  C --> OK
+
+  OK --> MG["Fusión en main"]
+  MG --> B["deploy: construcción con buildx y caché"]
+  B --> R["Scaleway Container Registry: etiquetas sha y latest"]
+  R --> P["Actualización de los contenedores api y web"]
+  P --> H["Espera a ready y comprobación de salud"]
+  H --> SN["Sentry: versión y mapas de código"]

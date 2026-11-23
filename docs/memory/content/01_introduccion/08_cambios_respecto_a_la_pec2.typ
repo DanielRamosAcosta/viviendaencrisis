@@ -1,6 +1,6 @@
 == Cambios y mejoras respecto a la PEC2 <sec:cambios-pec2>
 
-Esta sección recoge, conforme al enunciado de la PEC3, los cambios y mejoras introducidos en esta versión de la memoria respecto a la entrega anterior. Se agrupan en cuatro bloques: decisiones de infraestructura, alcance y planificación, capítulos y anexos nuevos, y revisión de contenidos existentes. Cada cambio remite a la sección donde se desarrolla.
+Esta sección recoge, conforme al enunciado de la PEC3, los cambios y mejoras introducidos en esta versión de la memoria respecto a la entrega anterior. Se agrupan en cinco bloques: decisiones de infraestructura, alcance y planificación, funcionalidades incorporadas en la implementación, capítulos y anexos nuevos, y revisión de contenidos existentes. Cada cambio remite a la sección donde se desarrolla.
 
 === Decisiones de infraestructura
 
@@ -31,6 +31,21 @@ Durante el desarrollo se revisaron varias decisiones de diseño por razones de c
 
 El panel de administración y la gestión de usuarios, previstos para P4, se adelantan a P3 por formar parte del MVP. La fase de desarrollo se reorganizó en frentes paralelos con integración continua. Los sistemas de reportes ciudadanos y de reseñas inmobiliarias se mantienen como desarrollos futuros opcionales, sin cambios de alcance. La sección @sec:ejecucion-p3 documenta la ejecución real de P3 y la replanificación de P4. El diagrama de Gantt detallado (@anexo:gantt-detallado) se conserva como referencia de la planificación original.
 
+=== Funcionalidades incorporadas en la implementación
+
+Durante el desarrollo se incorporaron funcionalidades que no figuraban en el diseño de la PEC2, con el propósito de relacionar los precios con la capacidad económica de los hogares y de reforzar la calidad del producto. Se describen en el capítulo de desarrollo (@cap:desarrollo).
+
+- *Capa de zonas tensionadas*: aproximación a los criterios de la Ley 12/2023 con datos abiertos (crecimiento del alquiler frente al IPC y esfuerzo sobre la renta), con aviso expreso de que no es una declaración oficial (@sec:impl-indicadores).
+- *Asequibilidad y tendencia alquiler frente a renta*: esfuerzo del alquiler, años de renta para comprar 80 m² e índices de base 100 desde 2015.
+- *IPC del INE* como nueva fuente e indicador (`cpi`) del modelo de datos, necesario para el criterio de precio (@sec:impl-etl).
+- *Autenticación sin contraseña* mediante enlace mágico, con sesiones en MongoDB y salvaguardas de rol (@sec:impl-auth).
+- *Barreras de calidad automáticas* en cada _pull request_: pruebas en paralelo con comprobaciones de accesibilidad, presupuestos de Lighthouse, detector de antipatrones de diseño, detección de secretos y verificación de los mensajes de _commit_ (@sec:impl-guardrails).
+- *Explorador de municipios, exportación CSV, internacionalización (español e inglés) y aviso de consentimiento* con analítica sin _cookies_.
+
+=== Desviaciones respecto al diseño
+
+La @tbl:impl-desviaciones recoge las desviaciones del _frontend_. Además, el Catastro y el sondeo de portales no se integraron en la beta, y los sistemas de reportes y reseñas permanecen como desarrollos futuros opcionales. La renta municipal de los hogares no pudo integrarse por las restricciones de descarga del INE (@sec:impl-etl).
+
 === Capítulos y anexos nuevos
 
 Se incorpora el capítulo «Desarrollo e implementación» (@cap:desarrollo), que describe la construcción de la versión beta: monorepo, proceso ETL, API, autenticación, _frontend_, panel de administración, pruebas, despliegue y estado de la beta. También se añade el anexo de recursos de terceros (@anexo:recursos-terceros), exigido por el enunciado, con el inventario de bibliotecas, datos, servicios y recursos de diseño utilizados y su licencia.
@@ -39,4 +54,4 @@ Se incorpora el capítulo «Desarrollo e implementación» (@cap:desarrollo), qu
 
 Se añadieron las barreras de calidad automáticas en cada _pull request_ (sección @sec:calidad-ci), la protección de datos y la observabilidad (@sec:privacidad) y se cambió la licencia de la memoria a CC BY-NC-ND 4.0, con el código fuente bajo licencia MIT. Se actualizaron las secciones afectadas por los cambios anteriores: el enfoque y método seguido, el impacto en sostenibilidad (que reconoce ahora que la base de datos queda fuera del proveedor con credenciales ambientales verificadas), el diseño de la arquitectura, la seguridad y autenticación, el despliegue e infraestructura y la viabilidad económica. Asimismo, se completaron el sumario de productos y la descripción de los capítulos, y se incorporaron tres nuevas referencias bibliográficas sobre precios, límites del servicio gratuito y adaptadores de Hono.
 
-// TODO-ORQ: añadir aquí los resultados de la implementación (funcionalidades finalmente operativas, métricas de pruebas, desviaciones respecto al diseño) una vez disponibles.
+El resultado de la implementación es que todas las funcionalidades núcleo del MVP están operativas en producción, con unas 300 pruebas automáticas entre unitarias, de integración y extremo a extremo (@tbl:impl-piramide), y con el estado detallado en la @sec:impl-beta.

@@ -1,0 +1,36 @@
+flowchart LR
+  subgraph Fuentes["Fuentes oficiales"]
+    M1["MIVAU: valor tasado (XLS)"]
+    M2["MIVAU: SERPAVI 2011-2024 (XLSX)"]
+    I1["INE: IPV, ADRH, IPC y Padrón (API Tempus)"]
+    G1["IGN: líneas límite municipales (Shapefile)"]
+  end
+
+  EX["extract: descarga y registro de fecha, tamaño y SHA-256"]
+  TR["transform: normalización a códigos INE y validación con Zod"]
+  GEO["mapshaper: reproyección y simplificación en dos niveles de detalle"]
+
+  subgraph Salida["data/processed"]
+    J1["geodata.json"]
+    J2["price_series.ndjson"]
+    J3["geometries/*.topojson"]
+    J4["manifest.json"]
+  end
+
+  LD["load: upsert idempotente e índices"]
+  DB[("MongoDB Atlas M0: geodata y price_series")]
+
+  M1 --> EX
+  M2 --> EX
+  I1 --> EX
+  G1 --> EX
+  EX --> TR
+  EX --> GEO
+  TR --> J1
+  TR --> J2
+  TR --> J4
+  GEO --> J3
+  J1 --> LD
+  J2 --> LD
+  LD --> DB
+  J3 -.->|"copia a public/geo en la compilación web"| WEB["Aplicación web"]
