@@ -61,6 +61,13 @@ describe("ConsentBanner", () => {
     expect(readConsent()).toBe("granted");
   });
 
+  it("reserves its height as scroll padding while open so focus is never hidden behind it", () => {
+    renderWithIntl(<ConsentBanner />);
+    expect(document.documentElement.style.scrollPaddingBottom).toMatch(/px$/);
+    fireEvent.click(screen.getByRole("button", { name: "Rechazar" }));
+    expect(document.documentElement.style.scrollPaddingBottom).toBe("");
+  });
+
   it("does not load analytics when rejected", () => {
     renderWithIntl(<ConsentBanner websiteId="site-123" />);
     fireEvent.click(screen.getByRole("button", { name: "Rechazar" }));

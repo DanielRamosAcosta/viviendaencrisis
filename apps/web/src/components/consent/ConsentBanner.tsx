@@ -40,6 +40,23 @@ export function ConsentBanner({ websiteId }: { websiteId?: string }) {
     wasOpen.current = open;
   }, [open, state]);
 
+  // The fixed banner must not hide the focused element (WCAG 2.4.11): reserve its height as scroll padding.
+  useEffect(() => {
+    const el = regionRef.current;
+    if (!open || !el) return;
+    const root = document.documentElement;
+    const sync = () => {
+      root.style.scrollPaddingBottom = `${el.offsetHeight}px`;
+    };
+    sync();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(sync);
+    observer?.observe(el);
+    return () => {
+      observer?.disconnect();
+      root.style.scrollPaddingBottom = "";
+    };
+  }, [open]);
+
   if (!open) return null;
 
   return (
