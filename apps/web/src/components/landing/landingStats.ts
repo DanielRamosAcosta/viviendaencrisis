@@ -9,10 +9,7 @@ import { z } from "zod";
 import { api } from "@/lib/api";
 
 export interface LandingStats {
-  sale: SnapshotItem | null;
   hpi: SnapshotItem | null;
-  /** Region with the highest median rent (€/month). */
-  rentTop: SnapshotItem | null;
   /** National purchase effort (years of income for 80 m²). */
   affordabilityEs: AffordabilityItem | null;
   /** Region with the highest rent effort (% of income). */
@@ -31,22 +28,10 @@ const maxBy = <T>(items: T[], pick: (i: T) => number | null) =>
   }, null);
 
 async function fetchLandingStats(): Promise<LandingStats> {
-  const [sale, hpi, rent, affEs, affRegions] = await Promise.all([
-    settle(
-      api(API_ROUTES.pricesSnapshot, Snapshot, {
-        query: { level: "country", indicator: "sale", unit: "eur_m2" },
-        signal: signal(),
-      }),
-    ),
+  const [hpi, affEs, affRegions] = await Promise.all([
     settle(
       api(API_ROUTES.pricesSnapshot, Snapshot, {
         query: { level: "country", indicator: "hpi", unit: "index" },
-        signal: signal(),
-      }),
-    ),
-    settle(
-      api(API_ROUTES.pricesSnapshot, Snapshot, {
-        query: { level: "region", indicator: "rent", unit: "eur_month" },
         signal: signal(),
       }),
     ),
@@ -64,9 +49,7 @@ async function fetchLandingStats(): Promise<LandingStats> {
     ),
   ]);
   return {
-    sale: sale?.items[0] ?? null,
     hpi: hpi?.items[0] ?? null,
-    rentTop: rent ? maxBy(rent.items, (i) => i.value) : null,
     affordabilityEs: affEs?.[0] ?? null,
     rentEffortTop: affRegions ? maxBy(affRegions, (i) => i.rentEffortPct) : null,
     saleEffortTop: affRegions ? maxBy(affRegions, (i) => i.saleEffortYears) : null,

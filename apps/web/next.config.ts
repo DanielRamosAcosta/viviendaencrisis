@@ -11,7 +11,11 @@ const nextConfig: NextConfig = {
   output: "standalone",
   outputFileTracingRoot: new URL("../../", import.meta.url).pathname,
   transpilePackages: ["@viviendaencrisis/shared"],
-  images: { formats: ["image/avif", "image/webp"] },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    // Defaults plus 480/560 so ~300 px mobile images at DPR 1.75–2 are not served at 640 w.
+    imageSizes: [32, 48, 64, 96, 128, 256, 384, 480, 560],
+  },
 };
 
 // Source maps are uploaded to Sentry only when SENTRY_AUTH_TOKEN is present (deploy pipeline)

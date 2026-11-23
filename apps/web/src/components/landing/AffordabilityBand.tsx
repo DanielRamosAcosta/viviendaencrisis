@@ -1,6 +1,8 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/Button";
 import { formatNumber } from "@/lib/format";
+import crowdImage from "../../../public/images/poster-crowd.webp";
 import { getLandingStats } from "./landingStats";
 import styles from "./Landing.module.css";
 
@@ -30,6 +32,15 @@ export async function AffordabilityBand() {
             })}
           </p>
         </div>
+        <figure className={styles.bandFigure}>
+          <Image
+            src={crowdImage}
+            alt={t("imageAlt")}
+            sizes="(min-width: 1024px) 460px, 92vw"
+            placeholder="blur"
+            className={styles.bandImage}
+          />
+        </figure>
         <div className={styles.bandFoot}>
           <p className={styles.bandNote}>{t("note", { year: rentEffortTop.year })}</p>
           <Button href="/prices/affordability" arrow>

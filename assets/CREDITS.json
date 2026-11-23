@@ -42,5 +42,32 @@
     "license": "Public domain (public domain in Spain: author died more than 80 years ago)",
     "aiGenerated": false,
     "notes": "Downloaded with apps/web/scripts/images/stock.mts (raw copy in assets/stock/, git-ignored). El Lissitzky, 1890-1941."
+  },
+  {
+    "file": "apps/web/public/images/poster-stairs.webp",
+    "title": "Familia ante una escalera roja que sube como un gráfico de precios (ilustración original al estilo constructivista)",
+    "author": "Generada con IA (Google Gemini, vía mcp-image) para Vivienda en Crisis",
+    "sourceUrl": "assets/generated/poster-stairs.jpg",
+    "license": "Original AI-generated work, no third-party rights; released under the project licence",
+    "aiGenerated": true,
+    "notes": "Prompt: original 1920s constructivist agitprop poster style, no text, family silhouette looking up at a steep red staircase shaped like a rising price chart, black circles and bars; red/black/cream palette; no copying of existing artworks. Landing page (VC-0019). Resized with scripts/images/optimize.mts."
+  },
+  {
+    "file": "apps/web/public/images/poster-key-fist.webp",
+    "title": "Puño que rompe una llave sobre una cuña roja, ante bloques de viviendas (ilustración original al estilo constructivista)",
+    "author": "Generada con IA (Google Gemini, vía mcp-image) para Vivienda en Crisis",
+    "sourceUrl": "assets/generated/poster-key-fist.jpg",
+    "license": "Original AI-generated work, no third-party rights; released under the project licence",
+    "aiGenerated": true,
+    "notes": "Prompt: original 1920s constructivist agitprop poster style, no text, raised fist breaking a giant black key through a red diagonal wedge over apartment blocks; red/black/cream palette; no copying of existing artworks. Landing page (VC-0019). Resized with scripts/images/optimize.mts."
+  },
+  {
+    "file": "apps/web/public/images/poster-crowd.webp",
+    "title": "Multitud con banderas ante un bloque de viviendas cruzado por una franja negra (ilustración original al estilo constructivista)",
+    "author": "Generada con IA (Google Gemini, vía mcp-image) para Vivienda en Crisis",
+    "sourceUrl": "assets/generated/poster-crowd.jpg",
+    "license": "Original AI-generated work, no third-party rights; released under the project licence",
+    "aiGenerated": true,
+    "notes": "Prompt: original 1920s constructivist agitprop poster style, no text, crowd of tenants with raised arms before an apartment block split by a black diagonal band, red sun behind; red/black/cream palette; no copying of existing artworks. Landing page (VC-0019). Resized with scripts/images/optimize.mts."
   }
 ]

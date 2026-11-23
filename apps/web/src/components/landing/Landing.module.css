@@ -2,40 +2,6 @@
   padding-block: var(--space-16) 0;
 }
 
-/* ---------- stats ---------- */
-.statsGrid {
-  display: grid;
-  gap: var(--space-4);
-  grid-template-columns: 1fr;
-}
-@media (min-width: 640px) {
-  .statsGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (min-width: 1024px) {
-  .statsGrid {
-    grid-template-columns: 1.35fr 1fr 1fr;
-    grid-template-rows: auto auto;
-  }
-  .statLead {
-    grid-row: span 2;
-    justify-content: center;
-  }
-  .statsGrid .statLead p:nth-child(2) {
-    font-size: clamp(2.75rem, 1.8rem + 3vw, 4.5rem);
-  }
-}
-.statSkeleton {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  min-height: 11rem;
-  padding: var(--space-6);
-  border-top: var(--border-thick) solid var(--color-red);
-  background: var(--color-offwhite);
-}
-
 /* ---------- affordability band ---------- */
 .band {
   position: relative;
@@ -66,6 +32,27 @@
 }
 .bandInner {
   position: relative;
+  display: grid;
+  gap: var(--space-10);
+}
+@media (min-width: 1024px) {
+  .bandInner {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .bandFoot {
+    grid-column: 1 / -1;
+  }
+}
+.bandFigure {
+  margin: 0;
+  transform: rotate(2deg);
+}
+.bandImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--border-thick) solid var(--color-cream);
 }
 .bandQuote {
   max-width: min(100%, 50rem);
@@ -95,7 +82,6 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4) var(--space-8);
-  margin-top: var(--space-10);
 }
 .bandNote {
   margin: 0;
@@ -114,172 +100,68 @@
   }
 }
 
-/* ---------- tools ---------- */
-.tools {
+/* ---------- for journalists and researchers ---------- */
+.pros {
   display: grid;
   gap: var(--space-6);
+  padding: var(--space-8);
+  border: var(--border-thick) solid var(--color-black);
+  background: var(--color-offwhite);
 }
 @media (min-width: 900px) {
-  .tools {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-    gap: var(--space-10);
-    align-items: start;
+  .pros {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
   }
 }
-
-.featured {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: var(--space-4);
-  min-height: 30rem;
-  padding: var(--space-8);
-  overflow: hidden;
-  background: var(--color-red);
-  color: var(--color-offwhite);
-  text-decoration: none;
-  isolation: isolate;
-}
-.featured:hover {
-  color: var(--color-offwhite);
-  background: var(--color-red-dark);
-}
-.featured:focus-visible {
-  outline: 4px solid var(--color-black);
-  outline-offset: 3px;
-}
-/* Abstract choropleth tiles: an original geometric grid, not a real map. */
-.featuredMap {
-  position: absolute;
-  z-index: -1;
-  top: var(--space-6);
-  right: var(--space-6);
-  width: min(48%, 15rem);
-  aspect-ratio: 1;
-  background:
-    linear-gradient(var(--color-black) 0 0) 0 0 / 33% 33% no-repeat,
-    linear-gradient(var(--scale-1) 0 0) 50% 0 / 33% 33% no-repeat,
-    linear-gradient(var(--color-cream) 0 0) 100% 0 / 33% 33% no-repeat,
-    linear-gradient(var(--scale-2) 0 0) 0 50% / 33% 33% no-repeat,
-    linear-gradient(var(--color-black) 0 0) 50% 50% / 33% 33% no-repeat,
-    linear-gradient(var(--scale-1) 0 0) 100% 50% / 33% 33% no-repeat,
-    linear-gradient(var(--color-cream) 0 0) 0 100% / 33% 33% no-repeat,
-    linear-gradient(var(--scale-2) 0 0) 50% 100% / 33% 33% no-repeat,
-    linear-gradient(var(--color-black) 0 0) 100% 100% / 33% 33% no-repeat;
-  clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%, 0 40%);
-  opacity: 0.9;
-  transition: transform var(--duration-base) var(--ease-out);
-}
-.featured:hover .featuredMap {
-  transform: rotate(-3deg) scale(1.03);
-}
-.featuredText {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-.featuredTitle {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: var(--text-3xl);
+.prosTitle {
+  margin: 0;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: var(--text-2xl);
   text-transform: uppercase;
-  line-height: 1;
+  letter-spacing: 0.02em;
 }
-.featuredDesc {
-  max-width: 34ch;
-  font-size: var(--text-lg);
+.prosText {
+  max-width: 60ch;
+  margin: var(--space-2) 0 0;
 }
-
-.featuredArrow {
-  flex: none;
-  color: var(--color-offwhite);
-  transition: transform var(--duration-base) var(--ease-out);
-}
-.featured:hover .featuredArrow {
-  transform: translateX(6px);
+.prosLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
 }
 
-/* ---------- sources ---------- */
+/* ---------- sources: small credibility strip ---------- */
 .sources {
-  display: grid;
-  gap: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-6);
+  margin-top: var(--space-10);
+  padding-top: var(--space-4);
+  border-top: var(--border-medium) solid var(--color-black);
+  font-size: var(--text-sm);
+}
+.sources p {
+  margin: 0;
+}
+.sourcesLabel {
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.sourceList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-@media (min-width: 768px) {
-  .sources {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-.source {
-  padding-top: var(--space-4);
-  border-top: var(--border-thick) solid var(--color-black);
-}
-.source p {
-  margin: 0;
-}
-.sourceAbbr {
-  display: inline-block;
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: var(--text-4xl);
-  line-height: 1;
-  letter-spacing: 0.02em;
-  color: var(--color-black);
+.sourceList abbr {
   text-decoration: none;
-}
-.sourceAbbr abbr {
-  text-decoration: none;
-}
-.sourceAbbr:hover {
-  color: var(--color-red-dark);
-}
-.sourceName {
-  margin-top: var(--space-2) !important;
-  margin-bottom: var(--space-2) !important;
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: var(--text-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-.sourceActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  margin-top: var(--space-8);
-}
-
-/* ---------- staggered reveal on scroll (children of .reveal) ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal > * {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-    .reveal > :nth-child(2) {
-      animation-range: entry 8% entry 68%;
-    }
-    .reveal > :nth-child(3) {
-      animation-range: entry 16% entry 76%;
-    }
-    .reveal > :nth-child(4) {
-      animation-range: entry 24% entry 84%;
-    }
-  }
-}
-/* Wipe-up reveal: no opacity change, so text keeps full contrast at every frame. */
-@keyframes rise {
-  from {
-    clip-path: inset(-1.5rem -1.5rem 100% -1.5rem);
-    translate: 0 2rem;
-  }
-  to {
-    clip-path: inset(-1.5rem);
-  }
 }
 
 /* Band geometry: a cream ring cut by the red wedge, both drifting with the scroll. */

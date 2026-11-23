@@ -36,11 +36,11 @@ export async function Hero() {
           </h1>
           <p className={styles.lead}>{t("lead")}</p>
           <div className={styles.actions}>
-            <Button href="/prices/map" size="lg" arrow>
-              {t("ctaMap")}
+            <Button href="#donde-vives" size="lg" arrow>
+              {t("ctaRegion")}
             </Button>
-            <Button href="/prices/evolution" size="lg" variant="secondary">
-              {t("ctaEvolution")}
+            <Button href="/prices/map" size="lg" variant="secondary">
+              {t("ctaMap")}
             </Button>
           </div>
         </div>
@@ -51,7 +51,7 @@ export async function Hero() {
             alt={t("imageAlt")}
             preload
             placeholder="blur"
-            sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 80vw"
+            sizes="(min-width: 900px) 384px, (min-width: 460px) 340px, 74vw"
             className={styles.image}
           />
         </figure>

@@ -4,84 +4,166 @@
   "hero": {
     "titleLine1": "Housing is a right.",
     "titleLine2": "Prices say otherwise.",
-    "lead": "We gather official rent and sale data for Spain, by region, province and municipality, so anyone can check what is going on. No sign-up, with sources, downloadable.",
-    "ctaMap": "See the price map",
-    "ctaEvolution": "Trends since 1995",
+    "lead": "It isn't a feeling: it's numbers. Tell us where you live and we'll show you what the housing crisis is costing you.",
+    "ctaMap": "See the map",
     "imageAlt": "Constructivist-style illustration: apartment blocks cut by a huge rising red wedge; below, a crowd looks up.",
-    "ticker": ["Decent housing", "Open data", "Prices exposed", "Rent", "Sale", "Affordability"]
+    "ticker": [
+      "Decent housing",
+      "Rent",
+      "Sale",
+      "Your region",
+      "Your numbers",
+      "A roof is a right"
+    ],
+    "ctaRegion": "Where do you live?"
   },
-  "stats": {
-    "title": "The crisis in numbers",
-    "description": "Latest figures published by the Ministry of Housing and Urban Agenda and INE.",
-    "saleLabel": "Average purchase price in Spain",
-    "saleValue": "{value} €/m²",
-    "saleContext": "in one year",
-    "saleFootnote": "Appraised value of free-market housing, {period}. Source: MIVAU.",
-    "hpiLabel": "House price increase since 2015",
-    "hpiValue": "+{value} %",
-    "hpiContext": "in the last year",
-    "hpiFootnote": "House Price Index (2015 = 100), {period}. Source: INE.",
-    "rentLabel": "Median rent in {zone}",
-    "rentValue": "{value} €/month",
-    "rentContext": "in one year",
-    "rentFootnote": "Region with the highest rent, {year}. Flats in multi-family buildings. Source: MIVAU (SERPAVI).",
-    "effortLabel": "Years of household income to buy 80 m²",
-    "effortValue": "{value} years",
-    "effortFootnote": "Spain average, {year}, spending nothing else. Source: MIVAU and INE.",
-    "unavailable": "We can't load the latest figures right now.",
-    "unavailableHint": "You can check them directly in the price tools.",
-    "howCalculated": "How each figure is calculated"
+  "region": {
+    "title": "Where do you live?",
+    "lead": "We show you the crisis that hits you.",
+    "selectLabel": "Your region",
+    "selectPlaceholder": "Choose your region",
+    "locate": "Use my location",
+    "locateHint": "Only if you click: we use your location to find your region and never store it.",
+    "geo": {
+      "locating": "Finding your region…",
+      "denied": "No permission to use your location. Pick your region from the list.",
+      "unsupported": "Your browser can't locate you. Pick your region from the list.",
+      "notFound": "We found no region at your location. Pick yours from the list.",
+      "error": "We couldn't locate you. Pick your region from the list."
+    },
+    "kickerDefault": "Haven't chosen yet? This is the region where buying got dearer the most in a year:",
+    "kickerChosen": "Your region:",
+    "kickerEmpty": "Choose your region to see its numbers.",
+    "noData": "This region has no published figure for this.",
+    "yes": "YES",
+    "no": "NO",
+    "tensionLink": "See the stressed areas map",
+    "statements": {
+      "rentAhead": "{zone}, rent has risen {rent} % since {base}. Household income, only {income} %.",
+      "incomeAhead": "{zone}, rent has risen {rent} % since {base}. Income, a bit more: {income} %. Wages are holding up, for now.",
+      "even": "{zone}, rent has risen {rent} % since {base}, at the same pace as household income ({income} %).",
+      "rentFell": "{zone}, rent has fallen {rent} % since {base}. Income has changed {income} %.",
+      "effort": "Renting eats {pct} % of an average household's income ({year}).",
+      "effortBurden": "Renting eats {pct} % of an average household's income ({year}): above the 30 % considered overburden.",
+      "saleUp": "That's what a m² costs to buy. {yoy} % more than a year ago.",
+      "saleDown": "That's what a m² costs to buy. {yoy} % less than a year ago.",
+      "saleFlat": "That's what a m² costs to buy. The same as a year ago.",
+      "tensionYes": "Stressed area? By our approximation, yes: {reason, select, price {rent grows more than 3 points above CPI over five years.} effort {renting takes over 30 % of income.} other {rent grows above CPI and takes over 30 % of income.}}",
+      "tensionNo": "Stressed area? By our approximation of Ley 12/2023, not for now."
+    },
+    "nationalUp": "Across Spain, a m² to buy already costs {value} €: {yoy} % more than a year ago ({period}).",
+    "nationalDown": "Across Spain, a m² to buy costs {value} €: {yoy} % less than a year ago ({period}).",
+    "sources": "Median rent: MIVAU (SERPAVI). Mean household income: INE. Sale: appraised value (MIVAU). \"Stressed area\" is our own approximation of Ley 12/2023, not the official declaration.",
+    "names": {
+      "CA01": {
+        "name": "Andalusia",
+        "in": "In Andalusia"
+      },
+      "CA02": {
+        "name": "Aragon",
+        "in": "In Aragon"
+      },
+      "CA03": {
+        "name": "Asturias",
+        "in": "In Asturias"
+      },
+      "CA04": {
+        "name": "Balearic Islands",
+        "in": "In the Balearic Islands"
+      },
+      "CA05": {
+        "name": "Canary Islands",
+        "in": "In the Canary Islands"
+      },
+      "CA06": {
+        "name": "Cantabria",
+        "in": "In Cantabria"
+      },
+      "CA07": {
+        "name": "Castile and León",
+        "in": "In Castile and León"
+      },
+      "CA08": {
+        "name": "Castile-La Mancha",
+        "in": "In Castile-La Mancha"
+      },
+      "CA09": {
+        "name": "Catalonia",
+        "in": "In Catalonia"
+      },
+      "CA10": {
+        "name": "Valencian Community",
+        "in": "In the Valencian Community"
+      },
+      "CA11": {
+        "name": "Extremadura",
+        "in": "In Extremadura"
+      },
+      "CA12": {
+        "name": "Galicia",
+        "in": "In Galicia"
+      },
+      "CA13": {
+        "name": "Community of Madrid",
+        "in": "In the Community of Madrid"
+      },
+      "CA14": {
+        "name": "Region of Murcia",
+        "in": "In the Region of Murcia"
+      },
+      "CA15": {
+        "name": "Navarre",
+        "in": "In Navarre"
+      },
+      "CA16": {
+        "name": "Basque Country",
+        "in": "In the Basque Country"
+      },
+      "CA17": {
+        "name": "La Rioja",
+        "in": "In La Rioja"
+      },
+      "CA18": {
+        "name": "Ceuta",
+        "in": "In Ceuta"
+      },
+      "CA19": {
+        "name": "Melilla",
+        "in": "In Melilla"
+      }
+    }
+  },
+  "posters": {
+    "title": "It isn't a feeling. It's numbers.",
+    "stairsAlt": "Original constructivist illustration: a family looks up at a steep red staircase rising like a price chart.",
+    "keyAlt": "Original constructivist illustration: a raised fist breaks a big black key over a red wedge, in front of apartment blocks.",
+    "hpiUp": "That's how much more housing costs today than in 2015. Has your salary risen as much?",
+    "hpiDown": "That's how much less housing costs today than in 2015.",
+    "hpiNote": "INE House Price Index (2015 = 100), {period}.",
+    "years": "years",
+    "effort": "of an average household's gross income to buy 80 m² in Spain. No food, no electricity, not a euro spent on anything else.",
+    "effortNote": "Spain average, {year}. Source: MIVAU and INE.",
+    "fallback": "Housing is a right, not a luxury."
   },
   "band": {
     "rent": "In {zone}, renting a flat takes {pct} % of an average household's income.",
     "sale": "Buying 80 m² in {zone} costs {years} years of gross income.",
     "cta": "See affordability by area",
-    "note": "{year} data. Annual median rent versus mean net household income."
+    "note": "{year} data. Annual median rent versus mean net household income.",
+    "imageAlt": "Original constructivist illustration: a crowd with raised fists and flags before a large apartment block crossed by a black band, with a red sun behind."
   },
-  "tools": {
-    "title": "Tools to understand the market",
-    "description": "All public, no sign-up, with their data in accessible tables.",
-    "map": {
-      "title": "Price map",
-      "description": "Sale and rent price per m² in every region, province and municipality at a glance."
-    },
-    "evolution": {
-      "title": "Trends over time",
-      "description": "How prices have changed since 1995, quarter by quarter."
-    },
-    "compare": {
-      "title": "Compare areas",
-      "description": "Put several areas side by side and compare their price per m²."
-    },
-    "affordability": {
-      "title": "Affordability",
-      "description": "How much of a household's income goes on housing, area by area."
-    },
-    "ranking": {
-      "title": "Area ranking",
-      "description": "The most expensive areas, the cheapest and the fastest rising."
-    },
-    "explorer": {
-      "title": "Municipality explorer",
-      "description": "Find your municipality and see all its indicators."
-    },
-    "download": {
-      "title": "Download data",
-      "description": "Export the series as CSV to reuse them freely."
-    },
-    "open": "Open"
+  "pros": {
+    "title": "For journalists and researchers →",
+    "text": "Full series since 1995, comparisons, municipal maps and CSV downloads, with their methodology.",
+    "prices": "Price tools",
+    "data": "Data and downloads"
   },
   "sources": {
-    "title": "Official, open and verifiable data",
-    "description": "We don't interpolate or invent values: if the source doesn't publish a figure, it doesn't appear here either.",
-    "mivau": "Appraised housing value and the State Rent Price Reference System (SERPAVI).",
-    "ine": "House Price Index, household income and municipal register.",
-    "ign": "Official boundaries of regions, provinces and municipalities.",
+    "title": "Sources",
     "mivauName": "Ministry of Housing and Urban Agenda",
     "ineName": "National Statistics Institute",
     "ignName": "National Geographic Institute",
-    "methodology": "Sources and methodology",
-    "download": "Download the data"
+    "methodology": "How we calculate each figure"
   },
   "period": {
     "quarter": "Q{quarter} {year}",

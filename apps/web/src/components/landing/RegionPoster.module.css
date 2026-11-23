@@ -1,0 +1,206 @@
+.poster {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block: var(--space-20) var(--space-16);
+  scroll-margin-top: var(--space-8);
+}
+
+/* Black wedge entering from the right edge behind the heading. */
+.wedge {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: min(46%, 34rem);
+  height: 16rem;
+  background: var(--color-black);
+  clip-path: polygon(35% 0, 100% 0, 100% 100%);
+}
+.wedge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--halftone-red);
+  opacity: 0.35;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.lead {
+  max-width: 40ch;
+  margin: var(--space-4) 0 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--text-xl);
+  line-height: 1.35;
+}
+
+/* ---------- controls ---------- */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3) var(--space-4);
+  min-height: 4.75rem;
+  margin-top: var(--space-8);
+}
+.field {
+  flex: 1 1 16rem;
+  max-width: 22rem;
+  margin: 0;
+}
+.geoNote {
+  flex: 1 1 100%;
+  min-height: 1.5em;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* Reserved for two lines so swapping region names never moves the grid below. */
+.kicker {
+  min-height: 3.2em;
+  margin: var(--space-6) 0 var(--space-4);
+  font-family: var(--font-condensed);
+  font-size: var(--text-lg);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.kicker strong {
+  color: var(--color-red-dark);
+  font-weight: 700;
+}
+
+/* ---------- statements ---------- */
+.statements {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 720px) {
+  .statements {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .statements {
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  }
+}
+
+.statement {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 15rem;
+  padding: var(--space-6);
+  background: var(--color-offwhite);
+  border: var(--border-medium) solid var(--color-black);
+  border-top: var(--space-2) solid var(--color-red);
+}
+.statement p {
+  margin: 0;
+}
+.figure {
+  font-family: var(--font-display);
+  font-size: var(--text-number);
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+.sentence {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--text-lg);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+/* The lead statement shouts in red; the tension verdict is a black stamp. */
+.growth {
+  background: var(--color-red);
+  color: var(--color-offwhite);
+  border-color: var(--color-black);
+  border-top-color: var(--color-black);
+}
+.growth .figure {
+  font-size: var(--text-display);
+}
+.tension {
+  background: var(--color-black);
+  color: var(--color-cream);
+  border-top-color: var(--color-red-on-ink);
+}
+.tension .figure {
+  color: var(--color-red-on-ink);
+}
+.more {
+  margin-top: auto;
+  font-family: var(--font-condensed);
+  font-size: var(--text-base);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-cream);
+}
+.more:hover {
+  color: var(--color-red-on-ink);
+}
+.tension :focus-visible,
+.growth :focus-visible {
+  outline-color: var(--color-offwhite);
+}
+
+.national {
+  min-height: 1.6em;
+  max-width: 70ch;
+  margin: var(--space-6) 0 0;
+  font-size: var(--text-lg);
+}
+.sources {
+  max-width: 80ch;
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* A short stamp when the figures change (region swap). Content stays readable at every frame. */
+@media (prefers-reduced-motion: no-preference) {
+  .statement {
+    animation: stamp 420ms var(--ease-out) both;
+  }
+  .statement:nth-child(2) {
+    animation-delay: 60ms;
+  }
+  .statement:nth-child(3) {
+    animation-delay: 120ms;
+  }
+  .statement:nth-child(4) {
+    animation-delay: 180ms;
+  }
+}
+@keyframes stamp {
+  from {
+    transform: translateY(0.5rem) rotate(-0.6deg);
+  }
+}
+
+@media (max-width: 719px) {
+  .poster {
+    padding-block: var(--space-16) var(--space-12);
+  }
+  .wedge {
+    display: none;
+  }
+  .statement {
+    min-height: 12rem;
+  }
+}

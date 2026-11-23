@@ -3,9 +3,10 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { AffordabilityBand } from "@/components/landing/AffordabilityBand";
 import { Hero } from "@/components/landing/Hero";
+import { ForPros } from "@/components/landing/ForPros";
+import { PosterWall } from "@/components/landing/PosterWall";
+import { RegionPoster } from "@/components/landing/RegionPoster";
 import { SourcesStrip } from "@/components/landing/SourcesStrip";
-import { StatsSection } from "@/components/landing/StatsSection";
-import { ToolsSection } from "@/components/landing/ToolsSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("landing");
@@ -20,11 +21,12 @@ export default function Page() {
   return (
     <>
       <Hero />
-      <StatsSection />
+      <RegionPoster />
+      <PosterWall />
       <Suspense fallback={null}>
         <AffordabilityBand />
       </Suspense>
-      <ToolsSection />
+      <ForPros />
       <SourcesStrip />
     </>
   );

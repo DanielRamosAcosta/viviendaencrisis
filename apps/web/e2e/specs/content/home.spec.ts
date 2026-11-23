@@ -10,23 +10,31 @@ test.describe("landing page", () => {
     await home.goto();
     await expect(home.heading()).toHaveCount(1);
     await expect(home.heading()).toContainText("La vivienda es un derecho.");
+    await expect(home.regionCta).toHaveAttribute("href", "#donde-vives");
     await expect(home.mapCta).toHaveAttribute("href", "/prices/map");
-    await expect(home.evolutionCta).toHaveAttribute("href", "/prices/evolution");
   });
 
-  test("shows statistics (or a fallback notice), tools and sources", async ({ page }) => {
+  test("speaks to the public and points professionals to the tools", async ({ page }) => {
     const home = new HomePage(page);
     await home.goto();
-    await expect(home.stats).toBeVisible();
-    await expect(home.stats.getByText(/€\/m²|no podemos cargar/).first()).toBeVisible();
-    await expect(home.tools.getByRole("link")).toHaveCount(7);
+    await expect(home.regionPoster).toBeVisible();
+    await expect(home.posters).toBeVisible();
+    await expect(home.pros.getByRole("link")).toHaveCount(2);
+    await expect(home.pros.getByRole("link", { name: /Herramientas de precios/ })).toHaveAttribute(
+      "href",
+      "/prices",
+    );
+    await expect(home.pros.getByRole("link", { name: /Datos y descargas/ })).toHaveAttribute(
+      "href",
+      "/data",
+    );
     await expect(home.sources.getByText("MIVAU")).toBeVisible();
   });
 
   test("has no WCAG 2.2 AA violations", async ({ page, expectNoA11yViolations }) => {
     const home = new HomePage(page);
     await home.goto();
-    await expect(home.stats).toBeVisible();
+    await expect(home.regionPoster).toBeVisible();
     await expectNoA11yViolations();
   });
 

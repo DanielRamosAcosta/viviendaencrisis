@@ -34,6 +34,12 @@
       "retention": "Hasta que cierres sesión o caduque"
     },
     {
+      "data": "Tu comunidad autónoma (y, solo si pulsas «Usar mi ubicación», tu posición aproximada)",
+      "purpose": "Mostrarte en la portada las cifras de tu comunidad",
+      "basis": "Lo solicitas tú; preferencia guardada solo en tu navegador (almacenamiento local), exenta de consentimiento",
+      "retention": "La comunidad, en tu navegador hasta que borres sus datos; la posición no se guarda: se usa una vez para saber tu comunidad"
+    },
+    {
       "data": "Estadísticas de visitas anónimas (Umami)",
       "purpose": "Saber qué páginas se usan para mejorar la web",
       "basis": "Tu consentimiento (art. 6.1.a RGPD)",

@@ -4,91 +4,166 @@
   "hero": {
     "titleLine1": "La vivienda es un derecho.",
     "titleLine2": "Los precios dicen otra cosa.",
-    "lead": "Reunimos los datos oficiales de alquiler y compraventa en España, por comunidad, provincia y municipio, para que cualquiera pueda comprobar lo que está pasando. Sin registro, con fuentes y descargables.",
-    "ctaMap": "Ver el mapa de precios",
-    "ctaEvolution": "Evolución desde 1995",
+    "lead": "No es una sensación: son cifras. Dinos dónde vives y te enseñamos cuánto te está costando la crisis de la vivienda.",
+    "ctaMap": "Ver el mapa",
     "imageAlt": "Ilustración de estilo constructivista: bloques de viviendas atravesados por una gran cuña roja ascendente; abajo, una multitud mira hacia arriba.",
     "ticker": [
       "Vivienda digna",
-      "Datos abiertos",
-      "Precios al descubierto",
       "Alquiler",
       "Compraventa",
-      "Asequibilidad"
-    ]
+      "Tu comunidad",
+      "Tus cifras",
+      "Un techo es un derecho"
+    ],
+    "ctaRegion": "¿Dónde vives?"
   },
-  "stats": {
-    "title": "La crisis, en cifras",
-    "description": "Últimos datos publicados por el Ministerio de Vivienda y Agenda Urbana y el INE.",
-    "saleLabel": "Precio medio de compra en España",
-    "saleValue": "{value} €/m²",
-    "saleContext": "en un año",
-    "saleFootnote": "Valor tasado de vivienda libre, {period}. Fuente: MIVAU.",
-    "hpiLabel": "Subida del precio de la vivienda desde 2015",
-    "hpiValue": "+{value} %",
-    "hpiContext": "en el último año",
-    "hpiFootnote": "Índice de Precios de Vivienda (2015 = 100), {period}. Fuente: INE.",
-    "rentLabel": "Alquiler mediano en {zone}",
-    "rentValue": "{value} €/mes",
-    "rentContext": "en un año",
-    "rentFootnote": "Comunidad con el alquiler más alto, {year}. Pisos en edificios plurifamiliares. Fuente: MIVAU (SERPAVI).",
-    "effortLabel": "Años de ingresos de un hogar para comprar 80 m²",
-    "effortValue": "{value} años",
-    "effortFootnote": "Media de España, {year}, sin gastar en nada más. Fuente: MIVAU e INE.",
-    "unavailable": "Ahora mismo no podemos cargar las cifras actualizadas.",
-    "unavailableHint": "Puedes consultarlas directamente en las herramientas de precios.",
-    "howCalculated": "Cómo se calcula cada cifra"
+  "region": {
+    "title": "¿Dónde vives?",
+    "lead": "Te enseñamos la crisis que te toca a ti.",
+    "selectLabel": "Tu comunidad autónoma",
+    "selectPlaceholder": "Elige tu comunidad",
+    "locate": "Usar mi ubicación",
+    "locateHint": "Solo si pulsas: usamos tu ubicación para saber tu comunidad y no la guardamos.",
+    "geo": {
+      "locating": "Buscando tu comunidad…",
+      "denied": "No hay permiso para usar tu ubicación. Elige tu comunidad en la lista.",
+      "unsupported": "Tu navegador no permite localizarte. Elige tu comunidad en la lista.",
+      "notFound": "No encontramos ninguna comunidad en tu ubicación. Elige la tuya en la lista.",
+      "error": "No hemos podido localizarte. Elige tu comunidad en la lista."
+    },
+    "kickerDefault": "¿Aún no has elegido? Esta es la comunidad donde más se ha encarecido comprar en un año:",
+    "kickerChosen": "Tu comunidad:",
+    "kickerEmpty": "Elige tu comunidad para ver sus cifras.",
+    "noData": "Esta comunidad no tiene este dato publicado.",
+    "yes": "SÍ",
+    "no": "NO",
+    "tensionLink": "Ver el mapa de zonas tensionadas",
+    "statements": {
+      "rentAhead": "{zone}, el alquiler ha subido un {rent} % desde {base}. La renta de los hogares, solo un {income} %.",
+      "incomeAhead": "{zone}, el alquiler ha subido un {rent} % desde {base}. La renta, algo más: un {income} %. El sueldo aguanta, de momento.",
+      "even": "{zone}, el alquiler ha subido un {rent} % desde {base}, al mismo ritmo que la renta de los hogares ({income} %).",
+      "rentFell": "{zone}, el alquiler ha bajado un {rent} % desde {base}. La renta ha cambiado un {income} %.",
+      "effort": "Alquilar se come el {pct} % de la renta media de un hogar ({year}).",
+      "effortBurden": "Alquilar se come el {pct} % de la renta media de un hogar ({year}): por encima del 30 % que se considera sobreesfuerzo.",
+      "saleUp": "Es lo que cuesta el m² para comprar. Un {yoy} % más que hace un año.",
+      "saleDown": "Es lo que cuesta el m² para comprar. Un {yoy} % menos que hace un año.",
+      "saleFlat": "Es lo que cuesta el m² para comprar. Lo mismo que hace un año.",
+      "tensionYes": "¿Zona tensionada? Según nuestra aproximación, sí: {reason, select, price {el alquiler sube más de 3 puntos por encima del IPC en cinco años.} effort {alquilar supera el 30 % de la renta.} other {el alquiler sube por encima del IPC y supera el 30 % de la renta.}}",
+      "tensionNo": "¿Zona tensionada? Según nuestra aproximación a la Ley 12/2023, no, por ahora."
+    },
+    "nationalUp": "En el conjunto de España, el m² para comprar ya cuesta {value} €: un {yoy} % más que hace un año ({period}).",
+    "nationalDown": "En el conjunto de España, el m² para comprar cuesta {value} €: un {yoy} % menos que hace un año ({period}).",
+    "sources": "Alquiler mediano: MIVAU (SERPAVI). Renta media por hogar: INE. Compraventa: valor tasado (MIVAU). «Zona tensionada» es una aproximación propia a la Ley 12/2023, no la declaración oficial.",
+    "names": {
+      "CA01": {
+        "name": "Andalucía",
+        "in": "En Andalucía"
+      },
+      "CA02": {
+        "name": "Aragón",
+        "in": "En Aragón"
+      },
+      "CA03": {
+        "name": "Principado de Asturias",
+        "in": "En Asturias"
+      },
+      "CA04": {
+        "name": "Illes Balears",
+        "in": "En Baleares"
+      },
+      "CA05": {
+        "name": "Canarias",
+        "in": "En Canarias"
+      },
+      "CA06": {
+        "name": "Cantabria",
+        "in": "En Cantabria"
+      },
+      "CA07": {
+        "name": "Castilla y León",
+        "in": "En Castilla y León"
+      },
+      "CA08": {
+        "name": "Castilla-La Mancha",
+        "in": "En Castilla-La Mancha"
+      },
+      "CA09": {
+        "name": "Cataluña",
+        "in": "En Cataluña"
+      },
+      "CA10": {
+        "name": "Comunitat Valenciana",
+        "in": "En la Comunitat Valenciana"
+      },
+      "CA11": {
+        "name": "Extremadura",
+        "in": "En Extremadura"
+      },
+      "CA12": {
+        "name": "Galicia",
+        "in": "En Galicia"
+      },
+      "CA13": {
+        "name": "Comunidad de Madrid",
+        "in": "En la Comunidad de Madrid"
+      },
+      "CA14": {
+        "name": "Región de Murcia",
+        "in": "En la Región de Murcia"
+      },
+      "CA15": {
+        "name": "Comunidad Foral de Navarra",
+        "in": "En Navarra"
+      },
+      "CA16": {
+        "name": "País Vasco",
+        "in": "En el País Vasco"
+      },
+      "CA17": {
+        "name": "La Rioja",
+        "in": "En La Rioja"
+      },
+      "CA18": {
+        "name": "Ceuta",
+        "in": "En Ceuta"
+      },
+      "CA19": {
+        "name": "Melilla",
+        "in": "En Melilla"
+      }
+    }
+  },
+  "posters": {
+    "title": "No es una sensación. Son cifras.",
+    "stairsAlt": "Ilustración constructivista original: una familia mira desde abajo una escalera roja empinada que sube como un gráfico de precios.",
+    "keyAlt": "Ilustración constructivista original: un puño en alto rompe una gran llave negra sobre una cuña roja, delante de bloques de viviendas.",
+    "hpiUp": "Eso cuesta hoy la vivienda más que en 2015. ¿Tu sueldo ha subido lo mismo?",
+    "hpiDown": "Eso cuesta hoy la vivienda menos que en 2015.",
+    "hpiNote": "Índice de Precios de Vivienda del INE (2015 = 100), {period}.",
+    "years": "años",
+    "effort": "de ingresos íntegros de un hogar medio para comprar 80 m² en España. Sin comer, sin pagar la luz, sin gastar un euro en nada más.",
+    "effortNote": "Media de España, {year}. Fuente: MIVAU e INE.",
+    "fallback": "La vivienda es un derecho, no un lujo."
   },
   "band": {
     "rent": "En {zone}, el alquiler de un piso se lleva el {pct} % de los ingresos de un hogar medio.",
     "sale": "Comprar 80 m² en {zone} cuesta {years} años de ingresos íntegros.",
     "cta": "Ver la asequibilidad por zona",
-    "note": "Datos de {year}. Alquiler mediano anual frente a la renta neta media por hogar."
+    "note": "Datos de {year}. Alquiler mediano anual frente a la renta neta media por hogar.",
+    "imageAlt": "Ilustración constructivista original: una multitud con puños y banderas en alto frente a un gran bloque de viviendas cruzado por una franja negra, con un sol rojo detrás."
   },
-  "tools": {
-    "title": "Herramientas para entender el mercado",
-    "description": "Todas son públicas, funcionan sin registro y muestran sus datos en tablas accesibles.",
-    "map": {
-      "title": "Mapa de precios",
-      "description": "Precio por m² de compra y alquiler en cada comunidad, provincia y municipio, de un vistazo."
-    },
-    "evolution": {
-      "title": "Evolución temporal",
-      "description": "Cómo han cambiado los precios desde 1995, trimestre a trimestre."
-    },
-    "compare": {
-      "title": "Comparar zonas",
-      "description": "Pon varias zonas una al lado de otra y compara su precio por m²."
-    },
-    "affordability": {
-      "title": "Asequibilidad",
-      "description": "Qué parte de los ingresos de un hogar se va en vivienda, zona por zona."
-    },
-    "ranking": {
-      "title": "Ranking de zonas",
-      "description": "Las zonas más caras, las más baratas y las que más suben."
-    },
-    "explorer": {
-      "title": "Explorador por municipio",
-      "description": "Busca tu municipio y consulta todos sus indicadores."
-    },
-    "download": {
-      "title": "Descargar datos",
-      "description": "Exporta las series en CSV para reutilizarlas libremente."
-    },
-    "open": "Abrir"
+  "pros": {
+    "title": "Para periodistas e investigadores →",
+    "text": "Series completas desde 1995, comparativas, mapas por municipio y descargas en CSV, con su metodología.",
+    "prices": "Herramientas de precios",
+    "data": "Datos y descargas"
   },
   "sources": {
-    "title": "Datos oficiales, abiertos y verificables",
-    "description": "No interpolamos ni inventamos valores: si la fuente no publica un dato, aquí tampoco aparece.",
-    "mivau": "Valor tasado de la vivienda y Sistema Estatal de Referencia del Precio del Alquiler (SERPAVI).",
-    "ine": "Índice de Precios de Vivienda, renta media de los hogares y padrón municipal.",
-    "ign": "Límites oficiales de comunidades, provincias y municipios.",
+    "title": "Fuentes",
     "mivauName": "Ministerio de Vivienda y Agenda Urbana",
     "ineName": "Instituto Nacional de Estadística",
     "ignName": "Instituto Geográfico Nacional",
-    "methodology": "Fuentes y metodología",
-    "download": "Descargar los datos"
+    "methodology": "Cómo calculamos cada cifra"
   },
   "period": {
     "quarter": "{quarter}.º trimestre de {year}",

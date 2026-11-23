@@ -34,6 +34,12 @@
       "retention": "Until you sign out or it expires"
     },
     {
+      "data": "Your region (and, only if you click \"Use my location\", your approximate position)",
+      "purpose": "Showing your region's figures on the home page",
+      "basis": "You request it; preference kept only in your browser (local storage), exempt from consent",
+      "retention": "The region, in your browser until you clear its data; the position is not stored: it is used once to find your region"
+    },
+    {
       "data": "Anonymous visit statistics (Umami)",
       "purpose": "Know which pages are used to improve the site",
       "basis": "Your consent (art. 6.1.a GDPR)",

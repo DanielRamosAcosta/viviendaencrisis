@@ -53,6 +53,12 @@ words:
   # Project and brand names
   - viviendaencrisis
   - Vivienda
+  # Spanish region names in the English UI copy
+  - Cantabria
+  - León
+  - Mancha
+  - Valencian
+  - Rioja
   - STYLEGUIDE
   - Umami
   - Scaleway

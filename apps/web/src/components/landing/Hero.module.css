@@ -159,7 +159,7 @@
   position: relative;
   margin: 0;
   justify-self: center;
-  width: min(100%, 420px);
+  width: min(100%, 384px);
 }
 .plane {
   position: absolute;
