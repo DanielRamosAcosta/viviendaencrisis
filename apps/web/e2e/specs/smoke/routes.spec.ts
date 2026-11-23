@@ -38,4 +38,5 @@ for (const path of PUBLIC_ROUTES) {
 test("unknown routes return 404", async ({ page }) => {
   const response = await page.goto("/this-route-does-not-exist");
   expect(response?.status()).toBe(404);
+  await expect(page).toHaveTitle("404 — Página no encontrada · Vivienda en Crisis");
 });
