@@ -3,6 +3,8 @@
 }
 
 .scroll {
+  /* Containing block for visually-hidden (absolute) labels so they cannot widen the page. */
+  position: relative;
   overflow-x: auto;
   border: var(--border-medium) solid var(--color-black);
   background: var(--color-offwhite);

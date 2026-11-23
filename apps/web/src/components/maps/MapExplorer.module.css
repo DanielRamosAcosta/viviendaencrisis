@@ -39,6 +39,7 @@
 .segment {
   position: relative;
   display: flex;
+  flex: 1 1 auto;
 }
 
 .segment + .segment {
@@ -55,13 +56,22 @@
 
 .segment span {
   display: flex;
+  flex: 1;
   align-items: center;
+  justify-content: center;
   min-height: 2.75rem;
   padding: var(--space-2) var(--space-4);
   background: var(--color-offwhite);
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: var(--text-sm);
+}
+
+/* Three segments must fit a 360px viewport. */
+@media (max-width: 25rem) {
+  .segment span {
+    padding-inline: var(--space-2);
+  }
 }
 
 .segment input:checked + span {

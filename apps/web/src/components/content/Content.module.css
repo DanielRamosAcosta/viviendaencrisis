@@ -5,6 +5,7 @@
 /* Two-column reading layout: sticky table of contents + prose. */
 .withToc {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-10);
 }
 @media (min-width: 1024px) {
@@ -112,6 +113,7 @@
 }
 .code li {
   padding: var(--space-2) 0;
+  overflow-wrap: anywhere;
   border-bottom: 1px solid rgb(26 26 26 / 0.2);
 }
 
