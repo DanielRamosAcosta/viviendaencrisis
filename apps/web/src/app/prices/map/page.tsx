@@ -8,7 +8,11 @@ import styles from "@/components/maps/MapsPage.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("maps.page");
-  return { title: t("title"), description: t("description") };
+  return {
+    title: t("title"),
+    description: t("description"),
+    alternates: { canonical: "/prices/map" },
+  };
 }
 
 export default async function Page() {

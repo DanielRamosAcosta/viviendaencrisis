@@ -8,7 +8,11 @@ import { RankingView } from "./RankingView";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("priceRanking");
-  return { title: t("title"), description: t("intro") };
+  return {
+    title: t("title"),
+    description: t("intro"),
+    alternates: { canonical: "/prices/ranking" },
+  };
 }
 
 export default async function Page({ searchParams }: { searchParams: Promise<SearchParams> }) {

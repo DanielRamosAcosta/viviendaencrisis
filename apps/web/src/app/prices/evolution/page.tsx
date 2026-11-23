@@ -8,7 +8,11 @@ import { EvolutionView } from "./EvolutionView";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("priceEvolution");
-  return { title: t("title"), description: t("intro") };
+  return {
+    title: t("title"),
+    description: t("intro"),
+    alternates: { canonical: "/prices/evolution" },
+  };
 }
 
 export default async function Page({ searchParams }: { searchParams: Promise<SearchParams> }) {

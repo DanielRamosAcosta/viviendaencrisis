@@ -188,7 +188,7 @@ export async function RankingView({ searchParams }: { searchParams: Promise<Sear
               </StatGrid>
             </div>
 
-            <section className={styles.tableSection} aria-labelledby="ranking-title">
+            <section className={styles.tableSection}>
               <SectionHeader
                 id="ranking-title"
                 title={t("tableTitle", {

@@ -212,7 +212,7 @@ export async function CompareView({ searchParams }: { searchParams: Promise<Sear
           <ChartMessage kind="empty" message={t("noCommonYears")} />
         )}
 
-        <section className={styles.yoy} aria-labelledby="compare-yoy-title">
+        <section className={styles.yoy}>
           <SectionHeader
             id="compare-yoy-title"
             title={t("yoyTitle")}

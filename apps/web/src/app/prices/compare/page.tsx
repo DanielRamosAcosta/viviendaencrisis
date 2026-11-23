@@ -8,7 +8,11 @@ import { CompareView } from "./CompareView";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("priceCompare");
-  return { title: t("title"), description: t("intro") };
+  return {
+    title: t("title"),
+    description: t("intro"),
+    alternates: { canonical: "/prices/compare" },
+  };
 }
 
 export default async function Page({ searchParams }: { searchParams: Promise<SearchParams> }) {
