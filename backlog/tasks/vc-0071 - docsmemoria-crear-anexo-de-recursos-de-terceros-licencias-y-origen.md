@@ -1,10 +1,10 @@
 ---
 id: VC-0071
 title: 'docs(memoria): crear anexo de recursos de terceros (licencias y origen)'
-status: In Progress
+status: In Review
 assignee: []
-created_date: '2026-03-29 21:53'
-updated_date: '2026-03-29 21:54'
+created_date: '2026-03-29T21:53:00Z'
+updated_date: '2026-11-23T18:54:33Z'
 labels: []
 dependencies: []
 priority: medium
