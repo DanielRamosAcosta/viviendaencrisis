@@ -10,6 +10,7 @@ import { StatCard } from "@/components/ui/StatCard";
 import { Segmented } from "@/components/filters/Fields";
 import {
   FilterForm,
+  FilterFormPlaceholder,
   FilterScope,
   HiddenParams,
   PendingArea,
@@ -23,6 +24,28 @@ const PATH = "/prices/affordability";
 const METRICS = ["rent", "sale"] as const;
 /** Usual rent-burden threshold: households spending more than 30 % of income on rent are overburdened. */
 const RENT_BURDEN_THRESHOLD = 30;
+
+/** Static-shell placeholder of the effort form (same controls and footprint, inert). */
+export async function AffordabilityFiltersSkeleton() {
+  const t = await getTranslations("priceAffordability");
+  const tf = await getTranslations("filters");
+  return (
+    <FilterFormPlaceholder>
+      <Segmented
+        name="metric"
+        legend={t("metric")}
+        value="rent"
+        options={METRICS.map((m) => ({ value: m, label: t(`metrics.${m}`) }))}
+      />
+      <Segmented
+        name="level"
+        legend={tf("level")}
+        value="region"
+        options={AFFORDABILITY_LEVELS.map((l) => ({ value: l, label: tf(`levelsPlural.${l}`) }))}
+      />
+    </FilterFormPlaceholder>
+  );
+}
 
 export async function AffordabilityView({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const sp = await searchParams;

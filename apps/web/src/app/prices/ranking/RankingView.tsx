@@ -7,7 +7,12 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { StatCard } from "@/components/ui/StatCard";
 import tableStyles from "@/components/ui/DataTable.module.css";
 import { SelectField, Segmented } from "@/components/filters/Fields";
-import { FilterForm, FilterScope, PendingArea } from "@/components/filters/FilterForm";
+import {
+  FilterForm,
+  FilterFormPlaceholder,
+  FilterScope,
+  PendingArea,
+} from "@/components/filters/FilterForm";
 import { ApiRequestError } from "@/lib/api";
 import { getMeta, getPickerZones, getSnapshot, levelsFor } from "@/lib/charts/data";
 import { formatSignedPct, formatUnitValue } from "@/lib/charts/format";
@@ -33,6 +38,30 @@ const OPPOSITE: Record<SortDir, SortDir> = { asc: "desc", desc: "asc" };
 const ARIA_SORT = { asc: "ascending", desc: "descending" } as const;
 /** Names read best A→Z; numbers highest first. */
 const defaultDir = (key: Sort): SortDir => (key === "name" ? "asc" : "desc");
+
+/** Static-shell placeholder of the ranking form (default level, same footprint, inert). */
+export async function RankingFiltersSkeleton() {
+  const t = await getTranslations("priceRanking");
+  const tc = await getTranslations("charts");
+  const tf = await getTranslations("filters");
+  return (
+    <FilterFormPlaceholder>
+      <Segmented
+        name="level"
+        legend={tf("level")}
+        value="province"
+        options={RANKING_LEVELS.map((l) => ({ value: l, label: tf(`levelsPlural.${l}`) }))}
+      />
+      <SelectField
+        id="ranking-measure"
+        name="measure"
+        label={t("measure")}
+        value="sale_eur_m2"
+        options={MEASURES.map((m) => ({ value: m, label: tc(`measures.${m}`) }))}
+      />
+    </FilterFormPlaceholder>
+  );
+}
 
 export async function RankingView({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const sp = await searchParams;

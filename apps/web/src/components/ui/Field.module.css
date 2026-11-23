@@ -1,3 +1,7 @@
+/*
+ * Form controls in the poster language: square paper fields with a black rule, condensed uppercase
+ * labels, red focus. Every single-line control is exactly 2.75rem tall (44px target).
+ */
 .field {
   display: flex;
   flex-direction: column;
@@ -5,13 +9,16 @@
 }
 
 .label {
-  font-family: var(--font-heading);
+  font-family: var(--font-condensed);
   font-weight: 600;
   font-size: var(--text-sm);
-  letter-spacing: 0.05em;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
+  color: var(--color-black);
 }
 .required {
+  font-family: var(--font-body);
   font-weight: 400;
   text-transform: none;
   letter-spacing: 0;
@@ -24,84 +31,146 @@
   color: var(--text-muted);
 }
 
+/* Mirrors the error Notice: red-dark rule, paper ground, diamond marker. */
 .error {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
   margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: var(--border-thick) solid var(--color-red-dark);
+  background: var(--color-offwhite);
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--color-red-dark);
 }
 .error::before {
   content: "";
-  display: inline-block;
+  flex: none;
   width: 0.6em;
   height: 0.6em;
-  margin-right: var(--space-2);
   background: var(--color-red);
   transform: rotate(45deg);
 }
 
 .control {
   width: 100%;
-  min-height: 44px;
-  padding: var(--space-2) var(--space-3);
+  height: 2.75rem;
+  padding: 0 var(--space-3);
   border: var(--border-medium) solid var(--color-black);
   border-radius: var(--radius);
   background: var(--color-offwhite);
   color: var(--color-black);
   font: inherit;
+  font-size: var(--text-base);
   caret-color: var(--color-red);
+  box-shadow: inset 0 3px 0 rgb(26 26 26 / 0.08);
 }
 .control::placeholder {
   color: var(--color-gray);
   opacity: 0.85;
 }
-.control:hover {
-  border-color: var(--color-gray);
+.control:hover:not(:disabled) {
+  background-color: var(--color-offwhite);
+  border-color: var(--color-red-dark);
 }
 .control:focus-visible {
-  outline: 3px solid var(--color-red);
-  outline-offset: 0;
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
   border-color: var(--color-black);
 }
 .control:disabled {
-  background: var(--color-cream);
+  background-color: var(--color-cream);
+  color: var(--color-gray);
   cursor: not-allowed;
-  opacity: 0.7;
 }
 .invalid .control {
   border-color: var(--color-red-dark);
-  border-width: 3px;
+  box-shadow: inset var(--border-thick) 0 0 var(--color-red-dark);
+}
+
+.control[type="search"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.control[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
 }
 
 .textarea {
+  height: auto;
   min-height: 8rem;
+  padding: var(--space-2) var(--space-3);
   resize: vertical;
 }
 
+/* Chevron = an ink block on the right with a paper triangle; the block turns red on focus. */
 .select {
   appearance: none;
-  padding-right: var(--space-10);
+  padding-right: calc(2.75rem + var(--space-3));
   background-image:
-    linear-gradient(45deg, transparent 50%, var(--color-black) 50%),
-    linear-gradient(-45deg, transparent 50%, var(--color-black) 50%);
+    linear-gradient(45deg, transparent 50%, var(--color-offwhite) 50%),
+    linear-gradient(-45deg, transparent 50%, var(--color-offwhite) 50%),
+    linear-gradient(var(--color-black), var(--color-black));
   background-position:
-    calc(100% - 1.25rem) 50%,
-    calc(100% - 0.85rem) 50%;
-  background-size: 0.45rem 0.45rem;
+    calc(100% - 1.3rem) 55%,
+    calc(100% - 0.95rem) 55%,
+    100% 0;
+  background-size:
+    0.36rem 0.36rem,
+    0.36rem 0.36rem,
+    2.5rem 100%;
   background-repeat: no-repeat;
+  cursor: pointer;
+}
+.select:hover:not(:disabled),
+.select:focus-visible {
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--color-offwhite) 50%),
+    linear-gradient(-45deg, transparent 50%, var(--color-offwhite) 50%),
+    linear-gradient(var(--color-red), var(--color-red));
 }
 
+/* Checkbox = square, radio = diamond; checked fills red with a paper inset. */
 .choice {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
+  gap: var(--space-3);
+  min-height: 2.75rem;
   cursor: pointer;
+  font-weight: 600;
 }
 .choice input {
+  flex: none;
+  appearance: none;
+  display: inline-block;
   width: 1.25rem;
   height: 1.25rem;
   margin: 0;
+  border: var(--border-medium) solid var(--color-black);
+  border-radius: 0;
+  background: var(--color-offwhite);
+  cursor: pointer;
+}
+.choice input[type="radio"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  transform: rotate(45deg);
+}
+.choice input:checked {
+  background: var(--color-red);
+  box-shadow: inset 0 0 0 3px var(--color-offwhite);
+}
+.choice input:hover:not(:disabled) {
+  border-color: var(--color-red-dark);
+}
+.choice input:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.choice input:disabled {
+  background: var(--color-cream);
+  cursor: not-allowed;
 }
 
 .fieldset {

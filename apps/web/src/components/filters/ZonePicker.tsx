@@ -4,6 +4,7 @@ import { useEffect, useId, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
 import { useTranslations } from "next-intl";
 import type { ZoneOption } from "@/lib/charts/actions";
+import { MAX_ZONES } from "@/lib/charts/params";
 import { useFilters } from "./FilterForm";
 import styles from "./Filters.module.css";
 
@@ -21,6 +22,37 @@ interface Props {
 }
 
 const normalize = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+/** Same footprint as a ZonePicker (one row of chips, input and hint) for static-shell placeholders. */
+export function ZonePickerPlaceholder({
+  label,
+  max = MAX_ZONES,
+  local = false,
+}: {
+  label: string;
+  max?: number;
+  /** Mirrors a picker without remote search (different placeholder and hint). */
+  local?: boolean;
+}) {
+  const t = useTranslations("filters");
+  return (
+    <div className={styles.picker}>
+      <span className={styles.label}>{label}</span>
+      <ul className={styles.chips}>
+        <li className={`${styles.chip} ${styles.chipGhost}`} />
+      </ul>
+      <div className={styles.comboWrap}>
+        <input
+          type="text"
+          className={styles.input}
+          placeholder={t(local ? "placeholderLocal" : "placeholder")}
+          disabled
+        />
+      </div>
+      <p className={styles.hint}>{t(local ? "hintLocal" : "hint", { max })}</p>
+    </div>
+  );
+}
 
 /**
  * Multi-select combobox (WAI-ARIA 1.2 combobox + listbox pattern): type to filter, arrows to move,
@@ -184,6 +216,8 @@ export function ZonePicker({
           id={listId}
           role="listbox"
           aria-label={label}
+          // a scrollable list is a Tab stop in Chromium: it would steal focus, then hide on blur
+          tabIndex={-1}
           className={styles.listbox}
           hidden={!showList}
         >

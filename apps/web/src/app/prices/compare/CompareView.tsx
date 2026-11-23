@@ -8,8 +8,14 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { LineChart } from "@/components/charts/LineChart";
 import { seriesTable, sourceLine, trendSummary } from "@/components/charts/summary";
 import { SelectField, Segmented } from "@/components/filters/Fields";
-import { FilterForm, FilterScope, PendingArea } from "@/components/filters/FilterForm";
+import {
+  FilterForm,
+  FilterFormPlaceholder,
+  FilterScope,
+  PendingArea,
+} from "@/components/filters/FilterForm";
 import { ZoneField } from "@/components/filters/ZoneField";
+import { ZonePickerPlaceholder } from "@/components/filters/ZonePicker";
 import { getPickerZones, getSeries } from "@/lib/charts/data";
 import { formatSignedPct, formatUnitValue } from "@/lib/charts/format";
 import { MEASURE_DEFS, parseEnum, parseZones, type SearchParams } from "@/lib/charts/params";
@@ -38,6 +44,30 @@ function latestBars(series: Series[]): BarDatum[] {
   });
   const max = Math.max(...items.map((i) => i.value));
   return items.map((i) => ({ ...i, highlight: i.value === max }));
+}
+
+/** Static-shell placeholder of the compare form (same controls and footprint, inert). */
+export async function CompareFiltersSkeleton() {
+  const t = await getTranslations("priceCompare");
+  const tc = await getTranslations("charts");
+  return (
+    <FilterFormPlaceholder>
+      <ZonePickerPlaceholder label={t("zones")} />
+      <Segmented
+        name="measure"
+        legend={t("measure")}
+        value="sale_eur_m2"
+        options={MEASURES.map((m) => ({ value: m, label: tc(`measures.${m}`) }))}
+      />
+      <SelectField
+        id="compare-base"
+        name="base"
+        label={t("baseYear")}
+        value=""
+        options={[{ value: "", label: "—" }]}
+      />
+    </FilterFormPlaceholder>
+  );
 }
 
 export async function CompareView({ searchParams }: { searchParams: Promise<SearchParams> }) {

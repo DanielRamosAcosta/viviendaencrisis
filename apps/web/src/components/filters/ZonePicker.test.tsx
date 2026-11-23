@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, screen } from "@testing-library/react";
 import { renderWithIntl } from "@/test/intl";
-import { FilterForm, FilterScope } from "./FilterForm";
-import { ZonePicker } from "./ZonePicker";
+import { FilterForm, FilterFormPlaceholder, FilterScope } from "./FilterForm";
+import { ZonePicker, ZonePickerPlaceholder } from "./ZonePicker";
 import { Segmented } from "./Fields";
 
 const push = vi.fn();
@@ -92,5 +92,29 @@ describe("ZonePicker", () => {
     expect(push).toHaveBeenCalledWith("/prices/evolution?zone=ES&measure=rent_eur_m2", {
       scroll: false,
     });
+  });
+});
+
+describe("FilterFormPlaceholder", () => {
+  afterEach(cleanup);
+
+  it("paints the same controls but keeps them inert and out of the accessibility tree", () => {
+    const { container } = renderWithIntl(
+      <FilterFormPlaceholder>
+        <ZonePickerPlaceholder label="Zonas" />
+        <Segmented
+          name="measure"
+          legend="Indicador"
+          value="sale_eur_m2"
+          options={[{ value: "sale_eur_m2", label: "Compraventa" }]}
+        />
+      </FilterFormPlaceholder>,
+    );
+    const shell = container.firstElementChild as HTMLElement;
+    expect(shell).toHaveAttribute("inert");
+    expect(shell).toHaveAttribute("aria-hidden", "true");
+    expect(screen.queryByRole("form")).toBeNull();
+    expect(screen.queryByRole("combobox")).toBeNull();
+    expect(container.querySelector("input[type=text]")).toBeDisabled();
   });
 });

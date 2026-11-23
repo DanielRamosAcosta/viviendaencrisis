@@ -25,6 +25,7 @@ import { ZonePanel } from "./ZonePanel";
 import { ZoneTable } from "./ZoneTable";
 import { useMapData, useProvinceName, type MapData } from "./useMapData";
 import { useMapView } from "./useMapView";
+import filterStyles from "@/components/filters/Filters.module.css";
 import styles from "./MapExplorer.module.css";
 
 const ChoroplethMap = dynamic(() => import("./ChoroplethMap"), {
@@ -71,7 +72,11 @@ function MapOverlay({ failed, onRetry }: { failed: boolean; onRetry: () => void 
 }
 
 /** Indicator select + territorial level segmented control. */
-function MapControls({ view }: { view: View }) {
+function MapControls({
+  view,
+}: {
+  view: Pick<View, "metric" | "level" | "selectMetric" | "changeLevel">;
+}) {
   const t = useTranslations("maps");
   const optionLabel = (m: MapMetric) => {
     const name = t(`metrics.${m.id}`);
@@ -101,11 +106,15 @@ function MapControls({ view }: { view: View }) {
         )}
       </Field>
       <Fieldset legend={t("controls.level")} className={styles.levels}>
-        <div className={styles.segmented}>
+        <div className={filterStyles.segmented}>
           {MAP_LEVELS.map((l) => {
             const available = view.metric.levels.includes(l);
             return (
-              <label key={l} className={styles.segment} data-disabled={!available || undefined}>
+              <label
+                key={l}
+                className={filterStyles.segment}
+                data-disabled={!available || undefined}
+              >
                 <input
                   type="radio"
                   name="map-level"
@@ -121,6 +130,20 @@ function MapControls({ view }: { view: View }) {
         </div>
       </Fieldset>
     </form>
+  );
+}
+
+/** The placeholder never receives input (it is inert): its handlers are deliberately no-ops. */
+const noop = () => undefined;
+
+/** Inert copy of the controls (default metric and level) so the static shell paints the real form. */
+export function MapControlsPlaceholder() {
+  const metric = MAP_METRICS[0];
+  const view = { metric, level: "province", selectMetric: noop, changeLevel: noop } as const;
+  return (
+    <div inert aria-hidden="true">
+      <MapControls view={view} />
+    </div>
   );
 }
 

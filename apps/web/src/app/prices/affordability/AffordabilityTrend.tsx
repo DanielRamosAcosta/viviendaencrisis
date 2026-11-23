@@ -7,11 +7,12 @@ import { LineChart } from "@/components/charts/LineChart";
 import { Segmented } from "@/components/filters/Fields";
 import {
   FilterForm,
+  FilterFormPlaceholder,
   FilterScope,
   HiddenParams,
   PendingArea,
 } from "@/components/filters/FilterForm";
-import { ZonePicker } from "@/components/filters/ZonePicker";
+import { ZonePicker, ZonePickerPlaceholder } from "@/components/filters/ZonePicker";
 import { Notice } from "@/components/ui/Notice";
 import {
   effortRows,
@@ -50,6 +51,22 @@ function gapSentence(t: TrendT, s: AffordabilitySeries): string {
     rentChange: formatSignedPct(gap.rentIndex - 100),
     incomeChange: formatSignedPct(gap.incomeIndex - 100),
   });
+}
+
+/** Static-shell placeholder of the trend form (same controls and footprint, inert). */
+export async function AffordabilityTrendFiltersSkeleton() {
+  const t = await getTranslations("priceAffordability.trend");
+  return (
+    <FilterFormPlaceholder>
+      <ZonePickerPlaceholder label={t("zones")} max={MAX_TREND_ZONES} local />
+      <Segmented
+        name="indices"
+        legend={t("indices")}
+        value="rent_income"
+        options={INDICES.map((v) => ({ value: v, label: t(`indicesOptions.${v}`) }))}
+      />
+    </FilterFormPlaceholder>
+  );
 }
 
 export async function AffordabilityTrend({

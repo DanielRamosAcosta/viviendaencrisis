@@ -3,9 +3,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { LoginForm } from "@/components/auth/LoginForm";
-import { Card } from "@/components/ui/Card";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Skeleton } from "@/components/ui/Skeleton";
 import { magicLinkErrorKey } from "@/lib/auth/errors";
 import { safeNextPath } from "@/lib/auth/next-path";
 import { getSession } from "@/lib/auth/session";
@@ -26,11 +24,12 @@ export default async function LoginPage({ searchParams }: { searchParams: Search
       <PageHeader title={t("title")} lead={t("lead")} />
       <div className={`container ${ui.page}`}>
         <div className={styles.layout}>
+          {/* The shell paints an inert copy of the form (same box) while the session is checked. */}
           <Suspense
             fallback={
-              <Card>
-                <Skeleton lines={4} height="1.5rem" announce />
-              </Card>
+              <div inert className={styles.placeholder}>
+                <LoginForm next="/" />
+              </div>
             }
           >
             <LoginContent searchParams={searchParams} />

@@ -89,6 +89,18 @@ export function FilterForm({
   );
 }
 
+/**
+ * Static-shell stand-in for a FilterForm while its Suspense boundary reads the URL: the same frame
+ * and controls (so the swap causes no layout shift), inert and hidden from assistive technology.
+ */
+export function FilterFormPlaceholder({ children }: { children: ReactNode }) {
+  return (
+    <div className={styles.form} inert aria-hidden="true" data-placeholder>
+      {children}
+    </div>
+  );
+}
+
 /** Carries params owned by another form on the same page, so submitting this one keeps them in the URL. */
 export function HiddenParams({
   params,

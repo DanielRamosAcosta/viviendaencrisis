@@ -38,3 +38,8 @@
   line-height: 1.15;
   margin: 0 0 var(--space-3);
 }
+
+/* Static-shell copy of the form: layout-neutral wrapper (the card is the grid item). */
+.placeholder {
+  display: contents;
+}

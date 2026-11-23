@@ -4,12 +4,19 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import styles from "./Chart.module.css";
 
 /** Static placeholder shown while a chart's data streams in (same footprint as the real content: no CLS). */
-export function ChartSkeleton({ rows = 1 }: { rows?: number }) {
+export function ChartSkeleton({
+  rows = 1,
+  chartHeight = "clamp(360px, 60vw, 560px)",
+}: {
+  rows?: number;
+  /** Height of each chart block; match the real figure to keep CLS at 0. */
+  chartHeight?: string;
+}) {
   return (
     <div className={styles.skeletonGroup} aria-busy="true">
       <Skeleton height="9rem" announce />
       {Array.from({ length: rows }, (_, i) => (
-        <Skeleton key={i} height="clamp(360px, 60vw, 560px)" />
+        <Skeleton key={i} height={chartHeight} />
       ))}
     </div>
   );

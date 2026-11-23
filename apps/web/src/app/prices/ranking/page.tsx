@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { ChartSkeleton } from "@/components/charts/ChartStates";
 import { PricePage } from "@/components/charts/PricePage";
 import type { SearchParams } from "@/lib/charts/params";
-import { RankingView } from "./RankingView";
+import { RankingFiltersSkeleton, RankingView } from "./RankingView";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("priceRanking");
@@ -19,7 +19,15 @@ export default async function Page({ searchParams }: { searchParams: Promise<Sea
   const t = await getTranslations("priceRanking");
   return (
     <PricePage navKey="pricesRanking" title={t("title")} intro={t("intro")}>
-      <Suspense fallback={<ChartSkeleton />}>
+      {/* The fallback carries an inert copy of the form so the controls paint with the shell. */}
+      <Suspense
+        fallback={
+          <>
+            <RankingFiltersSkeleton />
+            <ChartSkeleton />
+          </>
+        }
+      >
         <RankingView searchParams={searchParams} />
       </Suspense>
     </PricePage>
