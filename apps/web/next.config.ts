@@ -12,7 +12,10 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: new URL("../../", import.meta.url).pathname,
   transpilePackages: ["@viviendaencrisis/shared"],
   images: {
-    formats: ["image/avif", "image/webp"],
+    // WebP only: AVIF encoding on the small serverless container took ~9 s per variant on a cold cache.
+    formats: ["image/webp"],
+    // Optimized variants are immutable per build: keep them cached for 30 days.
+    minimumCacheTTL: 2592000,
     // Defaults plus 480/560 so ~300 px mobile images at DPR 1.75–2 are not served at 640 w.
     imageSizes: [32, 48, 64, 96, 128, 256, 384, 480, 560],
   },

@@ -154,7 +154,7 @@ upsert_container api \
   "${API_SECRETS[@]}"
 
 upsert_container web \
-  port=3000 min-scale=0 max-scale=2 memory-limit=512 cpu-limit=280 \
+  port=3000 min-scale=0 max-scale=2 memory-limit=1024 cpu-limit=1000 \
   privacy=public protocol=http1 http-option=redirected health-check.http.path=/ health-check.failure-threshold=5 health-check.interval=10s \
   environment-variables.NODE_ENV=production \
   environment-variables.API_URL="$API_URL" \
