@@ -25,7 +25,7 @@ export function PageHeader({ title, lead, breadcrumbs, children }: PageHeaderPro
         {lead ? <p className={styles.lead}>{lead}</p> : null}
         {children ? <div className={styles.extra}>{children}</div> : null}
       </div>
-      <span className={styles.wedge} aria-hidden="true" />
+      <span className={`${styles.wedge} print-rough`} aria-hidden="true" />
     </header>
   );
 }

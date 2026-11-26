@@ -1,28 +1,45 @@
 /**
  * Curate a raw image (assets/generated or a stock download) into apps/web/public/images as a resized WebP.
- * next/image then serves AVIF/WebP at the requested sizes at runtime.
+ * next/image then serves AVIF/WebP at the requested sizes (srcset) at runtime.
  *
- * Usage: pnpm --filter @viviendaencrisis/web images:optimize <input> <output-name> [maxWidth=1200]
+ * With --print, the image gets the site's "same press" treatment (two-ink halftone, misregistration,
+ * worn paper; see print.mts). Every illustration on the site uses it; the originals stay out of public/.
+ *
+ * Usage: pnpm --filter @viviendaencrisis/web images:optimize <input> <output-name> [maxWidth=1200] [--print]
+ *        [--out=<file>]   write to an explicit path (e.g. src/app/opengraph-image.jpg) instead of public/images
  */
-import { mkdir } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import { printTreatment } from "./print.mjs";
 
-const [input, outputName, maxWidthArg] = process.argv.slice(2) as (string | undefined)[];
+const args = process.argv.slice(2);
+const flags = new Set(args.filter((a) => a.startsWith("--")));
+const [input, outputName, maxWidthArg] = args.filter((a) => !a.startsWith("--"));
 if (!input || !outputName) {
-  console.error("Usage: tsx scripts/images/optimize.mts <input> <output-name> [maxWidth]");
+  console.error(
+    "Usage: tsx scripts/images/optimize.mts <input> <output-name> [maxWidth] [--print] [--out=<file>]",
+  );
   process.exit(1);
 }
 
-const maxWidth = Number(maxWidthArg ?? 1200);
+const maxWidth = maxWidthArg ? Number(maxWidthArg) : 1200;
+const outArg = args.find((a) => a.startsWith("--out="))?.slice("--out=".length);
 const outDir = path.resolve(import.meta.dirname, "../../public/images");
-await mkdir(outDir, { recursive: true });
-const outFile = path.join(outDir, `${outputName.replace(/\.[a-z]+$/i, "")}.webp`);
+const outFile = outArg
+  ? path.resolve(outArg)
+  : path.join(outDir, `${outputName.replace(/\.[a-z]+$/i, "")}.webp`);
+await mkdir(path.dirname(outFile), { recursive: true });
 
-const info = await sharp(input)
-  .resize({ width: maxWidth, withoutEnlargement: true })
-  .webp({ quality: 74, effort: 6 })
-  .toFile(outFile);
+// Read first, so an output that overwrites the input (re-printing a curated file) is safe.
+const source = await readFile(input);
+const pipeline = flags.has("--print")
+  ? await printTreatment(source, maxWidth)
+  : sharp(source).resize({ width: maxWidth, withoutEnlargement: true });
+const encoded = outFile.endsWith(".jpg")
+  ? pipeline.jpeg({ quality: 82, mozjpeg: true })
+  : pipeline.webp({ quality: 72, effort: 6 });
+const info = await encoded.toFile(outFile);
 
 console.log(
   `${path.relative(process.cwd(), outFile)} ${info.width}x${info.height} ${(info.size / 1024).toFixed(0)} KB`,

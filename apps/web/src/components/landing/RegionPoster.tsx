@@ -15,9 +15,9 @@ export async function RegionPoster() {
   const t = await getTranslations("landing.region");
   return (
     <section id="donde-vives" className={styles.poster} aria-labelledby="region-title">
-      <span className={styles.wedge} aria-hidden="true" />
+      <span className={`${styles.wedge} print-rough`} aria-hidden="true" />
       <div className={`container ${styles.inner}`}>
-        <h2 id="region-title" className={styles.title}>
+        <h2 id="region-title" className={`${styles.title} print-rough`}>
           {t("title")}
         </h2>
         <p className={styles.lead}>{t("lead")}</p>

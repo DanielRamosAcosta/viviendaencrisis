@@ -37,7 +37,7 @@ export async function PosterWall() {
   const t = await getTranslations("landing.posters");
   return (
     <section className={`container ${styles.wall}`} aria-labelledby="posters-title">
-      <h2 id="posters-title" className={styles.title}>
+      <h2 id="posters-title" className={`${styles.title} print-rough`}>
         {t("title")}
       </h2>
       <div className={styles.grid}>

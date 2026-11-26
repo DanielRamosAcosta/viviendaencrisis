@@ -16,7 +16,7 @@ export async function AffordabilityBand() {
 
   return (
     <section className={styles.band} aria-label={t("cta")}>
-      <span className={styles.bandWedge} aria-hidden="true" />
+      <span className={`${styles.bandWedge} print-rough`} aria-hidden="true" />
       <div className={`container ${styles.bandInner}`}>
         <div className={styles.bandQuote}>
           <p className={styles.bandRent}>

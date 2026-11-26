@@ -6,7 +6,7 @@
     "sourceUrl": "assets/generated/hero-agitprop.jpg",
     "license": "Original AI-generated work, no third-party rights; released under the project licence",
     "aiGenerated": true,
-    "notes": "Prompt: original constructivist agitprop poster, apartment blocks sliced by a red diagonal wedge, crowd at the base; no copying of existing artworks."
+    "notes": "Prompt: original constructivist agitprop poster, apartment blocks sliced by a red diagonal wedge, crowd at the base; no copying of existing artworks. Printed version (two-ink halftone, misregistration, worn paper) made with apps/web/scripts/images/optimize.mts --print; the original stays outside public/."
   },
   {
     "file": "apps/web/src/app/opengraph-image.jpg",
@@ -15,7 +15,7 @@
     "sourceUrl": "assets/generated/og-agitprop.jpg",
     "license": "Original AI-generated work, no third-party rights; released under the project licence",
     "aiGenerated": true,
-    "notes": "Also used as twitter-image.jpg. Resized to 1200x630 with sharp."
+    "notes": "Also used as twitter-image.jpg. Resized to 1200x630 with sharp. Printed version (two-ink halftone, misregistration, worn paper) made with apps/web/scripts/images/optimize.mts --print; the original stays outside public/."
   },
   {
     "file": "font: Russo One (apps/web/src/app/layout.tsx, next/font/google, self-hosted at build time)",
@@ -41,7 +41,7 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Lissitzky_-_Proposal_for_a_PROUN_street_celebration_-_Google_Art_Project.jpg",
     "license": "Public domain (public domain in Spain: author died more than 80 years ago)",
     "aiGenerated": false,
-    "notes": "Downloaded with apps/web/scripts/images/stock.mts (raw copy in assets/stock/, git-ignored). El Lissitzky, 1890-1941."
+    "notes": "Downloaded with apps/web/scripts/images/stock.mts (raw copy in assets/stock/, git-ignored). El Lissitzky, 1890-1941. Printed version (two-ink halftone, misregistration, worn paper) made with apps/web/scripts/images/optimize.mts --print; the original stays outside public/."
   },
   {
     "file": "apps/web/public/images/poster-stairs.webp",
@@ -50,7 +50,7 @@
     "sourceUrl": "assets/generated/poster-stairs.jpg",
     "license": "Original AI-generated work, no third-party rights; released under the project licence",
     "aiGenerated": true,
-    "notes": "Prompt: original 1920s constructivist agitprop poster style, no text, family silhouette looking up at a steep red staircase shaped like a rising price chart, black circles and bars; red/black/cream palette; no copying of existing artworks. Landing page (VC-0019). Resized with scripts/images/optimize.mts."
+    "notes": "Prompt: original 1920s constructivist agitprop poster style, no text, family silhouette looking up at a steep red staircase shaped like a rising price chart, black circles and bars; red/black/cream palette; no copying of existing artworks. Landing page (VC-0019). Resized with scripts/images/optimize.mts. Printed version (two-ink halftone, misregistration, worn paper) made with apps/web/scripts/images/optimize.mts --print; the original stays outside public/."
   },
   {
     "file": "apps/web/public/images/poster-key-fist.webp",
@@ -59,7 +59,7 @@
     "sourceUrl": "assets/generated/poster-key-fist.jpg",
     "license": "Original AI-generated work, no third-party rights; released under the project licence",
     "aiGenerated": true,
-    "notes": "Prompt: original 1920s constructivist agitprop poster style, no text, raised fist breaking a giant black key through a red diagonal wedge over apartment blocks; red/black/cream palette; no copying of existing artworks. Landing page (VC-0019). Resized with scripts/images/optimize.mts."
+    "notes": "Prompt: original 1920s constructivist agitprop poster style, no text, raised fist breaking a giant black key through a red diagonal wedge over apartment blocks; red/black/cream palette; no copying of existing artworks. Landing page (VC-0019). Resized with scripts/images/optimize.mts. Printed version (two-ink halftone, misregistration, worn paper) made with apps/web/scripts/images/optimize.mts --print; the original stays outside public/."
   },
   {
     "file": "apps/web/public/images/poster-crowd.webp",
@@ -68,6 +68,6 @@
     "sourceUrl": "assets/generated/poster-crowd.jpg",
     "license": "Original AI-generated work, no third-party rights; released under the project licence",
     "aiGenerated": true,
-    "notes": "Prompt: original 1920s constructivist agitprop poster style, no text, crowd of tenants with raised arms before an apartment block split by a black diagonal band, red sun behind; red/black/cream palette; no copying of existing artworks. Landing page (VC-0019). Resized with scripts/images/optimize.mts."
+    "notes": "Prompt: original 1920s constructivist agitprop poster style, no text, crowd of tenants with raised arms before an apartment block split by a black diagonal band, red sun behind; red/black/cream palette; no copying of existing artworks. Landing page (VC-0019). Resized with scripts/images/optimize.mts. Printed version (two-ink halftone, misregistration, worn paper) made with apps/web/scripts/images/optimize.mts --print; the original stays outside public/."
   }
 ]

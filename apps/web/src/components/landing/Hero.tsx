@@ -16,7 +16,7 @@ export async function Hero() {
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.stage} aria-hidden="true">
         <div className={`${styles.layer} ${styles.deep}`}>
-          <span className={`${styles.shape} ${styles.wedge}`} />
+          <span className={`${styles.shape} ${styles.wedge} print-rough`} />
         </div>
         <div className={`${styles.layer} ${styles.mid}`}>
           <span className={`${styles.shape} ${styles.ring}`} />
