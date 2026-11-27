@@ -170,6 +170,14 @@ Elevation is flat by design and the system uses no box-shadows. Depth comes from
 - **Bar:** a short, thick red bar with a 45° cut end, used above section titles.
 - **Diamond / triangle:** error bullets, trend arrows, the disclosure caret and breadcrumb separators (45° red strokes).
 
+### Photomontage
+
+The geometric language gets a photographic layer, after constructivist photomontage: cut-out photo fragments (raised fists, hands with keys, a crowd, apartment windows, a «SE ALQUILA» sign) repeated in rhythmic rows, each copy slightly rotated, cut against flat diagonal red/black blocks with the display type on top (`FragmentRepeat`, `AgitpropBand`, `PageHeader fragment`).
+
+- Fragments are always printed: `scripts/images/cutout.mts` removes the flat background and prints them as two-ink halftone (red + black, red plate off register, worn ink) on a transparent sheet. The `-ink` variant (black plate only) goes over red blocks, where red dots would vanish.
+- They are decorative (`alt=""`, `aria-hidden`), lazy, with explicit dimensions, under 40 KB each. Text never sits on them: slogans go on a solid black sheet, hero copy on its off-white sheet.
+- The row's drift is scroll-driven and disabled under `prefers-reduced-motion`.
+
 ## Components
 
 All components live in `src/components/ui/`. They work on the server (no "use client"), and their copy comes from the `ui` messages namespace.

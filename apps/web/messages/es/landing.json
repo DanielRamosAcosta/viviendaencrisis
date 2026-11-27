@@ -168,5 +168,9 @@
   "period": {
     "quarter": "{quarter}.º trimestre de {year}",
     "year": "{year}"
+  },
+  "bands": {
+    "roof": "Un techo es un derecho",
+    "data": "Los datos son de todos"
   }
 }

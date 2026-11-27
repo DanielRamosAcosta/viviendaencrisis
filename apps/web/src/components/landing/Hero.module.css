@@ -39,6 +39,15 @@
   opacity: 0.18;
 }
 
+/* Photomontage: the same cut-out hand with keys repeated up the wedge's diagonal. */
+.montage {
+  position: absolute;
+  left: -2rem;
+  bottom: 1.5rem;
+  rotate: -5deg;
+  transform-origin: left bottom;
+}
+
 /* Black ring, half hidden behind the image (Lissitzky). */
 .ring {
   top: 6%;
@@ -225,6 +234,9 @@
   .bars,
   .disc {
     display: none;
+  }
+  .montage {
+    bottom: 2.5rem;
   }
   .wedge {
     clip-path: polygon(0 100%, 0 90%, 100% 40%, 100% 56%, 30% 100%);

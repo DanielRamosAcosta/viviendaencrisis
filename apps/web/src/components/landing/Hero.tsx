@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import { FragmentRepeat } from "@/components/collage/FragmentRepeat";
 import { Button } from "@/components/ui/Button";
 import heroImage from "../../../public/images/hero-agitprop.webp";
 import styles from "./Hero.module.css";
@@ -17,6 +18,7 @@ export async function Hero() {
       <div className={styles.stage} aria-hidden="true">
         <div className={`${styles.layer} ${styles.deep}`}>
           <span className={`${styles.shape} ${styles.wedge} print-rough`} />
+          <FragmentRepeat fragment="handKeys" height={120} span={1800} className={styles.montage} />
         </div>
         <div className={`${styles.layer} ${styles.mid}`}>
           <span className={`${styles.shape} ${styles.ring}`} />

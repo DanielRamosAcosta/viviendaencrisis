@@ -2,7 +2,8 @@
  * Curate a raw image (assets/generated or a stock download) into apps/web/public/images as a resized WebP.
  * next/image then serves AVIF/WebP at the requested sizes (srcset) at runtime.
  *
- * With --print, the image gets the site's "same press" treatment (two-ink halftone, misregistration,
+ * Anything listed as AI-generated in assets/CREDITS.json ALWAYS gets the print treatment (the flag is
+ * forced): a raw generated image never reaches the site. With --print, the image gets the site's "same press" treatment (two-ink halftone, misregistration,
  * worn paper; see print.mts). Every illustration on the site uses it; the originals stay out of public/.
  *
  * Usage: pnpm --filter @viviendaencrisis/web images:optimize <input> <output-name> [maxWidth=1200] [--print]
@@ -31,9 +32,25 @@ const outFile = outArg
   : path.join(outDir, `${outputName.replace(/\.[a-z]+$/i, "")}.webp`);
 await mkdir(path.dirname(outFile), { recursive: true });
 
+// AI-generated outputs are printed whether or not --print was passed.
+const repoRoot = path.resolve(import.meta.dirname, "../../../..");
+const credits = JSON.parse(await readFile(path.join(repoRoot, "assets/CREDITS.json"), "utf8")) as {
+  file: string;
+  variants?: string[];
+  aiGenerated: boolean;
+}[];
+const outRel = path.relative(repoRoot, outFile);
+const aiGenerated = credits.some(
+  (c) => c.aiGenerated && (c.file === outRel || c.variants?.includes(outRel)),
+);
+if (aiGenerated && !flags.has("--print")) {
+  console.warn(`${outRel} is AI-generated (assets/CREDITS.json): applying the print treatment.`);
+}
+const print = aiGenerated || flags.has("--print");
+
 // Read first, so an output that overwrites the input (re-printing a curated file) is safe.
 const source = await readFile(input);
-const pipeline = flags.has("--print")
+const pipeline = print
   ? await printTreatment(source, maxWidth)
   : sharp(source).resize({ width: maxWidth, withoutEnlargement: true });
 const encoded = outFile.endsWith(".jpg")

@@ -31,7 +31,9 @@ export default async function Page() {
   ]);
   return (
     <>
-      <PageHeader title={p("title")} lead={t("lead")} breadcrumbs={[{ label: p("title") }]} />
+      <PageHeader title={p("title")} lead={t("lead")} breadcrumbs={[{ label: p("title") }]}
+        fragment="windows"
+      />
       <div className={`container ${styles.body} ${styles.hub}`}>
         <HubCards cards={cards} />
         <MoreInfo id="data-more" title={moreTitle} items={more} />

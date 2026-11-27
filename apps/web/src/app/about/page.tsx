@@ -32,7 +32,12 @@ export default async function Page() {
   ]);
   return (
     <>
-      <PageHeader title={p("title")} lead={t("lead")} breadcrumbs={[{ label: p("title") }]} />
+      <PageHeader
+        title={p("title")}
+        lead={t("lead")}
+        breadcrumbs={[{ label: p("title") }]}
+        fragment="fist"
+      />
       <div className={`container ${styles.body} ${styles.hub}`}>
         <HubCards cards={cards} />
       </div>

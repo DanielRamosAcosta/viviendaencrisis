@@ -69,3 +69,10 @@
     padding-right: calc(var(--space-4) + 3.5rem);
   }
 }
+
+/* Hub pages: keep the copy clear of the photomontage band on the right. */
+@media (min-width: 768px) {
+  .withMontage .inner {
+    padding-right: clamp(5rem, 34vw, 26rem);
+  }
+}

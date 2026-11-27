@@ -1,0 +1,146 @@
+/* ---------- repeated fragment row ---------- */
+.repeat {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  width: max-content;
+  pointer-events: none;
+}
+.copy {
+  display: block;
+  flex: none;
+  max-width: none;
+  margin-inline-end: -0.9rem; /* copies overlap like pasted cut-outs */
+  transform: rotate(-6deg);
+}
+.copy:nth-child(even) {
+  transform: translateY(-0.9rem) rotate(5deg);
+}
+.copy:nth-child(3n) {
+  transform: translateY(0.5rem) rotate(-2deg) scale(0.92);
+}
+
+/* ---------- agitprop separator band ---------- */
+.band {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: clamp(13rem, 24vw, 18rem);
+  padding: var(--space-8) var(--space-4);
+  border-block: var(--border-thick) solid var(--color-black);
+  background: var(--color-cream);
+}
+.blockRed,
+.blockBlack {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  display: block;
+}
+.blockRed {
+  background: var(--color-red);
+  clip-path: polygon(0 0, 68% 0, 42% 100%, 0 100%);
+}
+.blockBlack {
+  background: var(--color-black);
+  clip-path: polygon(74% 0, 86% 0, 60% 100%, 48% 100%);
+}
+.flip .blockRed {
+  clip-path: polygon(32% 0, 100% 0, 100% 100%, 58% 100%);
+}
+.flip .blockBlack {
+  clip-path: polygon(14% 0, 26% 0, 52% 100%, 40% 100%);
+}
+
+.bandRow {
+  position: absolute;
+  z-index: -1;
+  left: -4rem;
+  top: 50%;
+  translate: 0 -55%;
+  rotate: -7deg;
+}
+.flip .bandRow {
+  rotate: 6deg;
+}
+
+/* The slogan always sits on a solid ink sheet: the fragments never run under the letters. */
+.slogan {
+  margin: 0;
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: 1.02;
+  text-align: center;
+  text-transform: uppercase;
+}
+.slogan span {
+  padding: 0.08em 0.3em;
+  background: var(--color-black);
+  color: var(--color-cream);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  box-shadow: 0.18em 0.18em 0 var(--color-red);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .bandRow {
+      animation: march linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes march {
+  from {
+    transform: translateX(-3rem);
+  }
+  to {
+    transform: translateX(3rem);
+  }
+}
+
+/* ---------- page-header montage (hub pages) ---------- */
+.headerMontage {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: clamp(5rem, 34vw, 26rem);
+  overflow: hidden;
+  pointer-events: none;
+}
+.headerMontage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-red);
+  clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%);
+}
+.headerMontage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-black);
+  clip-path: polygon(30% 0, 38% 0, 0 100%, -8% 100%);
+}
+/* The row climbs along the black stripe, from the bottom-left corner of the band. */
+.headerRow {
+  position: absolute;
+  left: 14%;
+  bottom: -2.5rem;
+  transform-origin: left bottom;
+  rotate: -58deg;
+}
+@media (max-width: 767px) {
+  .headerMontage {
+    width: 4.5rem;
+  }
+  .headerRow {
+    left: 40%;
+    rotate: -80deg;
+  }
+}

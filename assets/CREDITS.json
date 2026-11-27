@@ -10,12 +10,13 @@
   },
   {
     "file": "apps/web/src/app/opengraph-image.jpg",
-    "title": "Cartel «Vivienda en Crisis» para redes sociales (ilustración original al estilo constructivista)",
+    "title": "Cartel «Vivienda en Crisis» para redes sociales: rótulo impreso y fotomontaje de puños y multitud (original)",
     "author": "Generada con IA (Google Gemini, vía mcp-image) para Vivienda en Crisis",
     "sourceUrl": "assets/generated/og-agitprop.jpg",
     "license": "Original AI-generated work, no third-party rights; released under the project licence",
     "aiGenerated": true,
-    "notes": "Also used as twitter-image.jpg. Resized to 1200x630 with sharp. Printed version (two-ink halftone, misregistration, worn paper) made with apps/web/scripts/images/optimize.mts --print; the original stays outside public/."
+    "notes": "Also used as twitter-image.jpg. Composed with apps/web/scripts/images/og.mts: the lettering of assets/generated/og-agitprop.jpg printed with print.mts (two-ink halftone, misregistration, worn paper) and a photomontage of the AI-generated fist and crowd fragments printed with cutout.mts; no raw generated pixels are published.",
+    "variants": ["apps/web/src/app/twitter-image.jpg"]
   },
   {
     "file": "font: Russo One (apps/web/src/app/layout.tsx, next/font/google, self-hosted at build time)",
@@ -69,5 +70,65 @@
     "license": "Original AI-generated work, no third-party rights; released under the project licence",
     "aiGenerated": true,
     "notes": "Prompt: original 1920s constructivist agitprop poster style, no text, crowd of tenants with raised arms before an apartment block split by a black diagonal band, red sun behind; red/black/cream palette; no copying of existing artworks. Landing page (VC-0019). Resized with scripts/images/optimize.mts. Printed version (two-ink halftone, misregistration, worn paper) made with apps/web/scripts/images/optimize.mts --print; the original stays outside public/."
+  },
+  {
+    "file": "apps/web/public/images/fragments/fist.webp",
+    "variants": ["apps/web/public/images/fragments/fist-ink.webp"],
+    "title": "Puño en alto (fragmento fotográfico recortado para fotomontaje, original)",
+    "author": "Generada con IA (Google Gemini, vía mcp-image) para Vivienda en Crisis",
+    "sourceUrl": "assets/generated/frag-fist.jpg (raw output, kept outside the repository)",
+    "license": "Original AI-generated work, no third-party rights; released under the project licence",
+    "aiGenerated": true,
+    "notes": "Prompt: black and white high-contrast photograph of a single raised clenched fist and forearm, cut-out isolated on a pure flat white background. Cut out (flood-filled white background to alpha) and printed with apps/web/scripts/images/cutout.mts: two-ink halftone (red + black) on a transparent sheet with the red plate off register and worn ink; the -ink variant is the black plate alone, for the red blocks. Photomontage layer (VC-0037)."
+  },
+  {
+    "file": "apps/web/public/images/fragments/hand-keys.webp",
+    "variants": ["apps/web/public/images/fragments/hand-keys-ink.webp"],
+    "title": "Mano que sostiene un manojo de llaves (fragmento fotográfico recortado para fotomontaje, original)",
+    "author": "Generada con IA (Google Gemini, vía mcp-image) para Vivienda en Crisis",
+    "sourceUrl": "assets/generated/frag-hand-keys.jpg (raw output, kept outside the repository)",
+    "license": "Original AI-generated work, no third-party rights; released under the project licence",
+    "aiGenerated": true,
+    "notes": "Prompt: black and white high-contrast photograph of a hand holding up a bunch of house keys, cut-out isolated on a pure flat white background. Cut out (flood-filled white background to alpha) and printed with apps/web/scripts/images/cutout.mts: two-ink halftone (red + black) on a transparent sheet with the red plate off register and worn ink; the -ink variant is the black plate alone, for the red blocks. Photomontage layer (VC-0037)."
+  },
+  {
+    "file": "apps/web/public/images/fragments/hand-envelope.webp",
+    "variants": ["apps/web/public/images/fragments/hand-envelope-ink.webp"],
+    "title": "Mano que sostiene un sobre (recibo del alquiler) (fragmento fotográfico recortado para fotomontaje, original)",
+    "author": "Generada con IA (Google Gemini, vía mcp-image) para Vivienda en Crisis",
+    "sourceUrl": "assets/generated/frag-hand-envelope.jpg (raw output, kept outside the repository)",
+    "license": "Original AI-generated work, no third-party rights; released under the project licence",
+    "aiGenerated": true,
+    "notes": "Prompt: black and white high-contrast photograph of a hand holding an envelope (a rent receipt), cut-out isolated on a pure flat white background. Cut out (flood-filled white background to alpha) and printed with apps/web/scripts/images/cutout.mts: two-ink halftone (red + black) on a transparent sheet with the red plate off register and worn ink; the -ink variant is the black plate alone, for the red blocks. Photomontage layer (VC-0037)."
+  },
+  {
+    "file": "apps/web/public/images/fragments/crowd.webp",
+    "variants": ["apps/web/public/images/fragments/crowd-ink.webp"],
+    "title": "Multitud en una protesta por la vivienda con pancartas en blanco (fragmento fotográfico recortado para fotomontaje, original)",
+    "author": "Generada con IA (Google Gemini, vía mcp-image) para Vivienda en Crisis",
+    "sourceUrl": "assets/generated/frag-crowd.jpg (raw output, kept outside the repository)",
+    "license": "Original AI-generated work, no third-party rights; released under the project licence",
+    "aiGenerated": true,
+    "notes": "Prompt: black and white high-contrast photograph of a crowd at a housing protest holding blank placards, cut-out isolated on a pure flat white background. Cut out (flood-filled white background to alpha) and printed with apps/web/scripts/images/cutout.mts: two-ink halftone (red + black) on a transparent sheet with the red plate off register and worn ink; the -ink variant is the black plate alone, for the red blocks. Photomontage layer (VC-0037)."
+  },
+  {
+    "file": "apps/web/public/images/fragments/se-alquila.webp",
+    "variants": ["apps/web/public/images/fragments/se-alquila-ink.webp"],
+    "title": "Cartel «SE ALQUILA» en una barandilla (fragmento fotográfico recortado para fotomontaje, original)",
+    "author": "Generada con IA (Google Gemini, vía mcp-image) para Vivienda en Crisis",
+    "sourceUrl": "assets/generated/frag-se-alquila.jpg (raw output, kept outside the repository)",
+    "license": "Original AI-generated work, no third-party rights; released under the project licence",
+    "aiGenerated": true,
+    "notes": "Prompt: black and white high-contrast photograph of a rental sign reading \"SE ALQUILA\" on a balcony railing, cut-out isolated on a pure flat white background. Cut out (flood-filled white background to alpha) and printed with apps/web/scripts/images/cutout.mts: two-ink halftone (red + black) on a transparent sheet with the red plate off register and worn ink; the -ink variant is the black plate alone, for the red blocks. Photomontage layer (VC-0037)."
+  },
+  {
+    "file": "apps/web/public/images/fragments/windows.webp",
+    "variants": ["apps/web/public/images/fragments/windows-ink.webp"],
+    "title": "Fachada de un bloque de viviendas: rejilla de ventanas y balcones (fragmento fotográfico recortado para fotomontaje, original)",
+    "author": "Generada con IA (Google Gemini, vía mcp-image) para Vivienda en Crisis",
+    "sourceUrl": "assets/generated/frag-windows.jpg (raw output, kept outside the repository)",
+    "license": "Original AI-generated work, no third-party rights; released under the project licence",
+    "aiGenerated": true,
+    "notes": "Prompt: black and white high-contrast photograph of a facade fragment of a Spanish apartment block, cut-out isolated on a pure flat white background. Cut out (flood-filled white background to alpha) and printed with apps/web/scripts/images/cutout.mts: two-ink halftone (red + black) on a transparent sheet with the red plate off register and worn ink; the -ink variant is the black plate alone, for the red blocks. Photomontage layer (VC-0037)."
   }
 ]

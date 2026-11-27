@@ -168,5 +168,9 @@
   "period": {
     "quarter": "Q{quarter} {year}",
     "year": "{year}"
+  },
+  "bands": {
+    "roof": "A roof is a right",
+    "data": "The data belongs to everyone"
   }
 }
