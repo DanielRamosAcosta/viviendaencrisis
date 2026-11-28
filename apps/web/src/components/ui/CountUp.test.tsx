@@ -46,7 +46,19 @@ describe("CountUp", () => {
     render(<CountUp to={3.8} decimals={1} suffix=" años" />);
     act(() => fireIntersection(false));
     expect(screen.getByText("0,0 años")).toHaveAttribute("aria-hidden", "true");
-    expect(screen.getByText("3,8 años")).toHaveClass("visually-hidden");
+    const finals = screen.getAllByText("3,8 años");
+    expect(finals.some((el) => el.classList.contains("visually-hidden"))).toBe(true);
+  });
+
+  it("keeps the final value in the flow while counting so the box never resizes", () => {
+    mockMotion(false);
+    render(<CountUp to={2355} suffix=" €/m²" />);
+    act(() => fireIntersection(false));
+    const ghost = screen
+      .getAllByText("2355 €/m²")
+      .find((el) => !el.classList.contains("visually-hidden"));
+    expect(ghost).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByText("0 €/m²")).toHaveAttribute("aria-hidden", "true");
   });
 
   it("does not animate when reduced motion is requested", () => {

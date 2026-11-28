@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import styles from "./CountUp.module.css";
 
 export interface CountUpProps {
   /** Final value. Server and no-JS render show it directly, so there is no layout shift or empty state. */
@@ -76,11 +77,18 @@ export function CountUp({
   }, [to, durationMs]);
 
   const finalText = `${prefix}${format(to, decimals)}${suffix}`;
+  // The final value always sits in the flow (invisible while counting) and sizes the box from first
+  // paint; the moving value is overlaid on top, so changing digit widths never resize the card.
   return (
-    <span ref={ref}>
-      <span aria-hidden="true">
-        {shown === null ? finalText : `${prefix}${format(shown, decimals)}${suffix}`}
+    <span ref={ref} className={styles.root} data-countup="">
+      <span aria-hidden="true" className={shown === null ? undefined : styles.ghost}>
+        {finalText}
       </span>
+      {shown === null ? null : (
+        <span aria-hidden="true" className={styles.live}>
+          {`${prefix}${format(shown, decimals)}${suffix}`}
+        </span>
+      )}
       <span className="visually-hidden">{finalText}</span>
     </span>
   );

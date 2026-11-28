@@ -39,6 +39,43 @@ test.describe("landing: ¿Dónde vives?", () => {
     expect(after?.y).toBe(before?.y);
   });
 
+  test("stat cards keep their size while the figures count up", async ({ page }) => {
+    const home = new HomePage(page);
+    await home.goto();
+    await expect(home.regionStatements).toHaveCount(4);
+    await page.evaluate(() => document.fonts.ready);
+    // Sample every card's box on each frame while it scrolls in and the CountUp runs (~1.4 s).
+    const frames = await home.regionStatements.evaluateAll(async (els: HTMLElement[]) => {
+      const boxes: string[][] = [];
+      els[0].scrollIntoView({ block: "center" });
+      const end = performance.now() + 2000;
+      await new Promise<void>((done) => {
+        const tick = () => {
+          boxes.push(
+            els.map((el) => {
+              const r = el.getBoundingClientRect();
+              return `${r.left},${r.top},${r.width},${r.height}`;
+            }),
+          );
+          if (performance.now() < end) requestAnimationFrame(tick);
+          else done();
+        };
+        requestAnimationFrame(tick);
+      });
+      return boxes;
+    });
+    expect(frames.length).toBeGreaterThan(10);
+    const distinct = new Set(frames.map((f) => f.join("|")));
+    expect(distinct.size).toBe(1);
+    // Cards sharing a row have the same height.
+    const rows = new Map<string, Set<string>>();
+    for (const box of frames[0]) {
+      const [, top, , height] = box.split(",");
+      rows.set(top, (rows.get(top) ?? new Set()).add(height));
+    }
+    for (const heights of rows.values()) expect(heights.size).toBe(1);
+  });
+
   test("locates the region only after a click", async ({ page, context }) => {
     let located = 0;
     await page.route(/\/api\/geo\/locate/, (route) => {

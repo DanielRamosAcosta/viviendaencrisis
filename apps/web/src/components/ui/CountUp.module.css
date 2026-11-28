@@ -1,0 +1,15 @@
+/* Fixed-size counter: the final value reserves the space, the animated value is painted over it. */
+.root {
+  position: relative;
+  display: inline-block;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+}
+.ghost {
+  visibility: hidden;
+}
+.live {
+  position: absolute;
+  inset: 0 auto 0 0;
+  white-space: nowrap;
+}

@@ -1,22 +1,40 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Inter, JetBrains_Mono, Montserrat, Oswald, Russo_One } from "next/font/google";
+import { IBM_Plex_Mono, Newsreader, Oswald, Russo_One } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ConsentBanner } from "@/components/consent/ConsentBanner";
 import "./globals.css";
 
 // Display face (poster voice). KONSTRUKT was requested but its OFL license could not be verified at the original source.
-const russo = Russo_One({ subsets: ["latin"], variable: "--font-russo", weight: "400" });
-const oswald = Oswald({ subsets: ["latin"], variable: "--font-oswald", weight: ["500", "700"] });
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-montserrat",
-  weight: ["600", "700"],
+const russo = Russo_One({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-russo",
+  weight: "400",
+  display: "swap",
 });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
+// Condensed UI voice: nav, buttons, labels, small headings. Variable font: one file for every weight.
+const oswald = Oswald({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-oswald",
+  display: "swap",
+});
+// Teletype voice for short text: captions, data labels, metadata, footer, table cells, hints.
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-plex-mono",
+  weight: ["300", "400", "600"],
+  display: "swap",
+});
+// Newspaper serif for long-form reading (methodology, privacy, FAQ, about). Variable with optical sizes.
+const newsreader = Newsreader({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-newsreader",
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  display: "swap",
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("common");
@@ -35,7 +53,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html
       lang={locale}
-      className={`${russo.variable} ${oswald.variable} ${montserrat.variable} ${inter.variable} ${jetbrains.variable}`}
+      className={`${russo.variable} ${oswald.variable} ${plexMono.variable} ${newsreader.variable}`}
     >
       <body>
         <NextIntlClientProvider>

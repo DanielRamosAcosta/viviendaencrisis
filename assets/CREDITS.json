@@ -28,9 +28,9 @@
     "notes": "Display typeface. KONSTRUKT (rakapatakunta) was evaluated first but discarded: its OFL licence could only be found on a third-party aggregator, not on an original source."
   },
   {
-    "file": "font: Oswald, Montserrat, Inter, JetBrains Mono (next/font/google)",
-    "title": "Oswald · Montserrat · Inter · JetBrains Mono",
-    "author": "Vernon Adams et al. · Julieta Ulanovsky et al. · Rasmus Andersson · JetBrains",
+    "file": "font: Oswald, IBM Plex Mono, Newsreader (apps/web/src/app/layout.tsx, next/font/google)",
+    "title": "Oswald · IBM Plex Mono · Newsreader",
+    "author": "Vernon Adams et al. · Mike Abbink, Bold Monday (IBM) · Production Type",
     "sourceUrl": "https://fonts.google.com/",
     "license": "SIL Open Font License 1.1 (https://openfontlicense.org)",
     "aiGenerated": false

@@ -22,17 +22,22 @@ typography:
     fontWeight: 400
     lineHeight: 1
   title:
-    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontFamily: "Oswald, Arial Narrow, sans-serif"
     fontSize: "1.375rem"
     fontWeight: 600
     lineHeight: 1.15
   body:
-    fontFamily: "Inter, system-ui, sans-serif"
-    fontSize: "1rem"
+    fontFamily: "IBM Plex Mono, ui-monospace, Courier New, monospace"
+    fontSize: "0.9375rem"
+    fontWeight: 400
+    lineHeight: 1.6
+  reading:
+    fontFamily: "Newsreader, Georgia, Times New Roman, serif"
+    fontSize: "clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem)"
     fontWeight: 400
     lineHeight: 1.6
   label:
-    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontFamily: "Oswald, Arial Narrow, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 600
     letterSpacing: "0.06em"
@@ -43,7 +48,7 @@ typography:
     lineHeight: 1
     fontFeature: "tnum, lnum"
   data:
-    fontFamily: "JetBrains Mono, ui-monospace, monospace"
+    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
     fontSize: "0.875rem"
     fontFeature: "tnum"
 rounded:
@@ -100,7 +105,7 @@ components:
 
 A 1920s constructivist street poster pasted onto aged newsprint, carrying verified public statistics. The voice is urgency, denunciation and collective action, but the content is a serious observatory: every claim is a number with a source and a period, and every number can be read as a table. The poster gets attention and the data earns trust.
 
-Surfaces are flat paper with a faint grain and fibre texture, built from inline SVG noise of about 0.4 KB with no bitmaps. Composition is asymmetric: red diagonal wedges cut into headers and footers, thick ink rules separate sections, and display type is condensed and uppercase. Halftone dot fields add print texture on decorative elements only.
+Surfaces are flat paper with a faint grain and fibre texture, built from inline SVG noise of about 0.4 KB with no bitmaps. Composition is asymmetric: red diagonal wedges cut into headers and footers, thick ink rules separate sections, and display type is condensed and uppercase. Halftone dot fields add print texture on decorative elements only. The worn-press speck tile (`--texture-press`, ≈2 KB) is part of the paper: an absolutely positioned layer spanning the whole document, so it scrolls with the content like ink (never a fixed, screen-attached layer); it sits below fixed UI and is removed under reduced transparency, forced colours and print.
 
 **Key Characteristics:**
 
@@ -135,12 +140,13 @@ The palette is restricted and high-contrast, faithful to constructivist print ec
 ## Typography
 
 **Display Font:** Russo One 400 (`--font-display`; Oswald / Arial Narrow fallback), a heavy geometric poster face with constructivist proportions. SIL OFL 1.1.
-**Condensed Font:** Oswald 500/700 (`--font-condensed`), for secondary headings, buttons, nav links, tags and table headers.
-**Heading Font:** Montserrat 600/700
-**Body Font:** Inter
-**Data Font:** JetBrains Mono, for numeric table cells only
+**Condensed Font:** Oswald, variable (`--font-condensed`, aliased as `--font-heading`), for h3/h4, buttons, nav links, labels, tags and table headers.
+**Teletype Font:** IBM Plex Mono 300/400/600 (`--font-mono`, also `--font-body`): the default voice for short text: footer, captions, chart and data labels, metadata, eyebrows, breadcrumbs, table cells, form hints and small notes. 300 only at `--text-sm` and up on high-contrast grounds (the footer); 400 elsewhere.
+**Reading Font:** Newsreader, variable with optical sizes (`--font-serif`, `.prose` / `.serif`): long-form paragraphs (methodology, privacy, FAQ answers, glossary, about pages) and PageHeader leads (italic). Set at `--text-serif` with a 62ch measure (≈65–70 characters per line).
 
-**Character:** a geometric poster shout (Russo One) backed by condensed labels (Oswald) over a quiet, highly legible body. Hierarchy comes from size and weight, not from adding families.
+**Character:** a geometric poster shout (Russo One) and condensed stencil labels (Oswald) over the teletype of a press agency (Plex Mono); when the page asks to be read, it switches to a newspaper column (Newsreader). Four families, each with one job; all SIL OFL 1.1, self-hosted by next/font with `display: swap` and latin + latin-ext subsets.
+
+Russo One has no tabular figures, so animated figures (CountUp) keep the final value in the flow, invisible, and paint the counting value over it: the box is fixed from first paint and never resizes.
 
 Russo One ships in a single weight: never request 700 from `--font-display` (it would be faux-bolded). KONSTRUKT was evaluated and discarded because its OFL licence could not be verified at an original source.
 
@@ -149,10 +155,11 @@ Russo One ships in a single weight: never request 700 from `--font-display` (it 
 - **Display** (Russo One 400, `--text-display`, line-height 0.95): the landing hero headline only.
 - **Headline** (Russo One 400, `--text-4xl`): the page h1, uppercase and balanced.
 - **Section** (Russo One 400, `--text-3xl`): h2 in SectionHeader, uppercase.
-- **Title** (600, Montserrat, `--text-xl`): h3 and card titles.
-- **Body** (400, 1rem–1.125rem, line-height 1.6, measure 68ch via `.prose`).
-- **Label** (600, Montserrat, 0.875rem, uppercase, tracking 0.06em): stat labels, field labels and breadcrumbs.
-- **Number** (Russo One 400, `--text-number`, tabular): StatCard figures.
+- **Title** (600, Oswald, `--text-xl`): h3 and card titles.
+- **Body** (Plex Mono 400, 0.9375rem, line-height 1.6): UI copy and short text.
+- **Reading** (Newsreader 400/italic, `--text-serif`, line-height 1.6, measure 62ch via `.prose`).
+- **Label** (600, Oswald, 0.875rem, uppercase, tracking 0.06em): stat labels, field labels and breadcrumbs.
+- **Number** (Russo One 400, fluid up to `--text-number`): StatCard figures. The size follows the card width (container query units) and long values (dates, "Sin cargas") step down and wrap, so a value never overflows its card.
 
 ## Layout
 

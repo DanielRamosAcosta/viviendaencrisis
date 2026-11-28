@@ -9,6 +9,7 @@
     "transform": "tsx --max-old-space-size=4096 src/transform.ts",
     "load": "tsx src/load.ts",
     "seed": "tsx src/load.ts --drop",
+    "record-load": "tsx src/record-load.ts",
     "etl": "pnpm run extract && pnpm run transform && pnpm run load",
     "test": "vitest run",
     "check-types": "tsc --noEmit"

@@ -42,12 +42,14 @@ export function StatCard({
   const t = useTranslations("ui");
   const dir = trendDirection(trendPct);
   const alarming = dir !== null && dir !== "flat" && (dir === "up") === upIsBad;
+  // Plain words or a date are longer than a figure; render them a size down.
+  const isText = typeof value === "string" && (!/\d/.test(value) || value.length > 12);
   const dirLabel = dir === "up" ? t("trendUp") : dir === "down" ? t("trendDown") : t("trendFlat");
 
   return (
     <div className={[styles.stat, styles[tone], className].filter(Boolean).join(" ")}>
       <p className={styles.label}>{label}</p>
-      <p className={styles.value}>{value}</p>
+      <p className={isText ? `${styles.value} ${styles.valueText}` : styles.value}>{value}</p>
       {dir !== null ? (
         <p className={`${styles.trend} ${alarming ? styles.alarming : ""}`}>
           <svg

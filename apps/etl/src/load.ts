@@ -3,6 +3,7 @@
  *   - geodata: geodata.json + geometry decoded from geometries/*.topojson (cleaned, RFC 7946 winding).
  *     Geometries MongoDB rejects for the 2dsphere index are stored as null and reported.
  *   - price_series: price_series.ndjson, upsert by the contract unique key.
+ *   - etl_runs: upserts the last-load document (timestamp + counts) shown in the admin dashboard.
  * Env: MONGO_URI (required), MONGO_DB (default "viviendaencrisis").
  */
 import { readdir, readFile } from "node:fs/promises";
@@ -13,6 +14,7 @@ import type { Topology } from "topojson-specification";
 import type { MultiPolygon, Polygon } from "geojson";
 import { cleanGeometry, repairGeometry } from "./lib/geo.js";
 import { GEOMETRIES_DIR, PROCESSED_DIR } from "./lib/paths.js";
+import { recordLoad } from "./lib/runs.js";
 import type { GeoData, GeoDataLite, PriceSeries } from "./lib/types.js";
 
 const BATCH = 1000;
@@ -159,6 +161,9 @@ async function main() {
       await sleep(150);
     }
     log(`price_series: ${series.length} processed (${upserted} inserted, ${modified} updated)`);
+
+    const run = await recordLoad(db);
+    log(`recorded load run at ${run.loadedAt.toISOString()}`);
 
     const stats = await db.command({ dbStats: 1, scale: 1024 * 1024 });
     log(

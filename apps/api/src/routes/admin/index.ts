@@ -8,7 +8,7 @@ import {
 } from "@viviendaencrisis/shared";
 import type { AppEnv } from "../../types";
 import { getDb } from "../../db/client";
-import { geodata, priceSeries } from "../../db/collections";
+import { etlRuns, geodata, LAST_LOAD_ID, priceSeries } from "../../db/collections";
 import { ApiException, notFound } from "../../lib/errors";
 import { validate } from "../../lib/validate";
 import { requireAuth, requireRole } from "../../middleware/auth";
@@ -107,18 +107,18 @@ adminRoutes.delete("/users/:id", async (c) => {
 adminRoutes.get("/stats", async (c) => {
   const col = users(getDb());
   const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-  const [total, admins, banned, last7d, zones, observations] = await Promise.all([
+  const [total, admins, banned, last7d, zones, observations, lastLoad] = await Promise.all([
     col.countDocuments(),
     col.countDocuments({ role: "admin" }),
     col.countDocuments({ banned: true }),
     col.countDocuments({ createdAt: { $gte: since } }),
     geodata().countDocuments(),
     priceSeries().estimatedDocumentCount(),
+    etlRuns().findOne({ _id: LAST_LOAD_ID }),
   ]);
-  // The ETL does not record load runs yet, so the last load time is unknown.
   const body: AdminStats = {
     users: { total, admins, banned, last7d },
-    data: { zones, observations, lastLoadAt: null },
+    data: { zones, observations, lastLoadAt: lastLoad?.loadedAt.toISOString() ?? null },
   };
   return c.json(body);
 });

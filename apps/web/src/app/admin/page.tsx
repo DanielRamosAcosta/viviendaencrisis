@@ -70,7 +70,7 @@ async function Dashboard() {
             label={t("lastLoad")}
             value={
               stats.data.lastLoadAt
-                ? format.dateTime(new Date(stats.data.lastLoadAt), { dateStyle: "short" })
+                ? format.dateTime(new Date(stats.data.lastLoadAt), { dateStyle: "medium" })
                 : t("never")
             }
             footnote={

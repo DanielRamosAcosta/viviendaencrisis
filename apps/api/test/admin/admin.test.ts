@@ -143,4 +143,13 @@ describe("admin user management", () => {
     expect(stats.users.total).toBe(stats.users.last7d);
     expect(stats.data).toEqual({ zones: 2, observations: 1, lastLoadAt: null });
   });
+
+  it("reports the last ETL load recorded in etl_runs", async () => {
+    const loadedAt = new Date("2026-12-05T18:30:00.000Z");
+    await t.db
+      .collection<{ _id: string; loadedAt: Date; geodata: number; priceSeries: number }>("etl_runs")
+      .insertOne({ _id: "last_load", loadedAt, geodata: 2, priceSeries: 1 });
+    const stats = AdminStats.parse(await (await t.call(admin, "/api/admin/stats")).json());
+    expect(stats.data.lastLoadAt).toBe(loadedAt.toISOString());
+  });
 });

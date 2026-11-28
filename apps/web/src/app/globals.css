@@ -11,12 +11,17 @@
   /* red lifted for AA text contrast on black backgrounds */
   --color-red-on-ink: #ff5a4d;
 
-  /* Poster voice: Russo One (OFL) for h1/h2, big numbers and brand. Oswald for secondary headings and UI labels. */
+  /* Four voices, all OFL via next/font:
+   * - display: Russo One for h1/h2, big numbers and brand (the poster);
+   * - condensed: Oswald for nav, buttons, labels and small headings (the stencil);
+   * - mono: IBM Plex Mono 300/400 for short text, the default UI voice (the teletype);
+   * - serif: Newsreader for long-form paragraphs (the newspaper column). */
   --font-display: var(--font-russo), "Russo One", var(--font-oswald), "Arial Narrow", sans-serif;
   --font-condensed: var(--font-oswald), "Oswald", "Arial Narrow", sans-serif;
-  --font-heading: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
-  --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  --font-heading: var(--font-condensed);
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, "Courier New", monospace;
+  --font-serif: var(--font-newsreader), "Newsreader", Georgia, "Times New Roman", serif;
+  --font-body: var(--font-mono);
 
   --border-thick: 4px;
   --border-medium: 2px;
@@ -55,6 +60,8 @@
   --text-4xl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
   --text-display: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
   --text-number: clamp(2.125rem, 1.6rem + 2.2vw, 3.25rem);
+  /* Newsreader has a small x-height: one step up from --text-lg so it reads like the mono beside it. */
+  --text-serif: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
   --leading-tight: 1;
   --leading-snug: 1.15;
   --leading-body: 1.6;
@@ -125,8 +132,8 @@ body {
     420px 420px;
   color: var(--color-black);
   font-family: var(--font-body);
-  font-size: 1rem;
-  line-height: 1.55;
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 
 h1,
@@ -153,6 +160,7 @@ h3,
 h4 {
   font-family: var(--font-heading);
   font-weight: 600;
+  letter-spacing: 0.01em;
   margin: 0 0 var(--space-3);
 }
 
@@ -180,11 +188,27 @@ svg {
   max-width: 100%;
 }
 
-/* Reading column for long-form content (methodology, privacy, FAQ). */
-.prose {
+/* Reading column for long-form content (methodology, privacy, FAQ, about): newspaper serif, ≈65ch. */
+.prose,
+.serif {
   max-width: var(--measure);
-  font-size: var(--text-lg);
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: var(--text-serif);
+  font-weight: 400;
   line-height: var(--leading-body);
+}
+.prose em,
+.serif em {
+  font-style: italic;
+}
+/* Data inside a reading column keeps the teletype voice. */
+.prose table,
+.prose code,
+.prose kbd,
+.prose figcaption {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
 }
 .prose > * + * {
   margin-top: var(--space-4);
@@ -259,19 +283,26 @@ svg {
 }
 
 /* ---------- worn print feel (site-wide) ----------
- * A fixed overlay with a sparse halftone/speck tile, as if the whole page came off the same worn press.
- * Plain low alpha (no blend mode, no filter, no animation) so it costs one composited layer; dots cover a
- * small fraction of the surface at ≤ 0.15 alpha, which keeps text contrast within AA. Display headings and
- * red wedges get a rough ink edge through a small alpha mask. Clean fallback for reduced transparency,
- * forced colours and print. */
+ * The paper itself carries a sparse halftone/speck tile, as if the whole page came off the same worn press.
+ * It is an absolutely positioned layer spanning the whole document (body is its containing block), so it
+ * scrolls with the content like ink on paper instead of sitting on the screen like dirt. Tiny tiled PNG,
+ * plain low alpha (no blend mode, filter, animation or fixed layer); dots cover a small fraction of the
+ * surface at ≤ 0.15 alpha, keeping text contrast within AA. It stays below fixed UI (consent banner).
+ * Display headings and red wedges get a rough ink edge through a small alpha mask. Clean fallback for
+ * reduced transparency, forced colours and print. */
+body {
+  position: relative;
+  min-height: 100vh;
+}
 body::after {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
-  z-index: 60;
+  z-index: 40;
   pointer-events: none;
   background-image: var(--texture-press);
   background-size: 192px 192px;
+  background-attachment: scroll;
   opacity: 0.24;
 }
 h1,

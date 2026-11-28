@@ -24,9 +24,9 @@
   padding: var(--space-3) var(--space-4);
   caption-side: top;
   text-align: left;
-  font-family: var(--font-heading);
+  font-family: var(--font-mono);
   font-weight: 600;
-  font-size: var(--text-base);
+  font-size: var(--text-sm);
   background: var(--color-cream);
   border-bottom: var(--border-medium) solid var(--color-black);
 }
