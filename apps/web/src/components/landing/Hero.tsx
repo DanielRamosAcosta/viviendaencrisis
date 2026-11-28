@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Picture } from "@/components/ui/Picture";
 import { getTranslations } from "next-intl/server";
 import { FragmentRepeat } from "@/components/collage/FragmentRepeat";
 import { Button } from "@/components/ui/Button";
@@ -48,7 +48,7 @@ export async function Hero() {
         </div>
         <figure className={styles.figure}>
           <span className={styles.plane} aria-hidden="true" />
-          <Image
+          <Picture
             src={heroImage}
             alt={t("imageAlt")}
             preload

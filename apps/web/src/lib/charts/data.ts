@@ -15,12 +15,14 @@ import { api, ApiRequestError } from "@/lib/api";
 
 /*
  * Server-side data access for the price pages. Open data is reloaded at most daily by the ETL,
- * so every read is cached for hours and shared across requests (keyed by its arguments).
+ * so every read is cached for days ("days": stale after 1 d, expires after 1 w) and shared across
+ * requests (keyed by its arguments). Reads made at build time are baked into the static pages, so a
+ * cold container serves them without calling the API; every deploy rebuilds them with fresh data.
  */
 
 export async function getMeta(): Promise<PricesMeta> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("days");
   cacheTag("prices");
   return api(API_ROUTES.pricesMeta, PricesMeta);
 }
@@ -62,7 +64,7 @@ export async function getSeries(
   unit?: Unit,
 ): Promise<Series[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("days");
   cacheTag("prices");
   if (geo.length === 0) return [];
   return api(API_ROUTES.pricesSeries, Series.array(), { query: { geo, indicator, unit } });
@@ -75,7 +77,7 @@ export async function getSnapshot(
   parent?: string,
 ): Promise<Snapshot> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("days");
   cacheTag("prices");
   return api(API_ROUTES.pricesSnapshot, Snapshot, { query: { level, indicator, unit, parent } });
 }
@@ -85,7 +87,7 @@ export async function getAffordability(
   year?: number,
 ): Promise<AffordabilityItem[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("days");
   cacheTag("prices");
   return api(API_ROUTES.pricesAffordability, AffordabilityItem.array(), { query: { level, year } });
 }
@@ -93,7 +95,7 @@ export async function getAffordability(
 /** Yearly rent, income and base-100 indices for up to five zones (country, regions, provinces). */
 export async function getAffordabilitySeries(geo: string[]): Promise<AffordabilitySeries[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("days");
   cacheTag("prices");
   if (geo.length === 0) return [];
   return api(API_ROUTES.pricesAffordabilitySeries, AffordabilitySeries.array(), {

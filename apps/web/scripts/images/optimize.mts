@@ -1,6 +1,6 @@
 /**
  * Curate a raw image (assets/generated or a stock download) into apps/web/public/images as a resized WebP.
- * next/image then serves AVIF/WebP at the requested sizes (srcset) at runtime.
+ * The build (scripts/images/variants.mts) then encodes it as AVIF/WebP at every srcset width.
  *
  * Anything listed as AI-generated in assets/CREDITS.json ALWAYS gets the print treatment (the flag is
  * forced): a raw generated image never reaches the site. With --print, the image gets the site's "same press" treatment (two-ink halftone, misregistration,

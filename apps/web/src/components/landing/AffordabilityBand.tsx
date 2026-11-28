@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Picture } from "@/components/ui/Picture";
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/Button";
 import { formatNumber } from "@/lib/format";
@@ -33,7 +33,7 @@ export async function AffordabilityBand() {
           </p>
         </div>
         <figure className={styles.bandFigure}>
-          <Image
+          <Picture
             src={crowdImage}
             alt={t("imageAlt")}
             sizes="(min-width: 1024px) 460px, 92vw"

@@ -57,14 +57,14 @@ async function fetchLandingStats(): Promise<LandingStats> {
 }
 
 /**
- * Headline figures for the landing page. Cached for hours; when the API is unreachable (e.g. at build
+ * Headline figures for the landing page. Cached for days; when the API is unreachable (e.g. at build
  * time) the partial result is cached only briefly so the next request retries.
  */
 export async function getLandingStats(): Promise<LandingStats> {
   "use cache";
   const stats = await fetchLandingStats();
   const complete = Object.values(stats).every((v) => v !== null);
-  if (complete) cacheLife("hours");
+  if (complete) cacheLife("days");
   else cacheLife("seconds");
   return stats;
 }

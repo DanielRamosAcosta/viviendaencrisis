@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Picture } from "@/components/ui/Picture";
 import { getTranslations } from "next-intl/server";
 import styles from "@/components/content/Content.module.css";
 import { Button } from "@/components/ui/Button";
@@ -55,7 +55,7 @@ export default async function Page() {
             </section>
           </div>
           <figure className={styles.figure}>
-            <Image
+            <Picture
               src={proun}
               alt={t("artAlt")}
               placeholder="blur"

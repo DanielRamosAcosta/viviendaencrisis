@@ -1,4 +1,5 @@
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
+import { Picture } from "@/components/ui/Picture";
 import { Suspense, type ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { CountUp } from "@/components/ui/CountUp";
@@ -25,7 +26,7 @@ function Poster({
   return (
     <article className={`${styles.poster} ${flip ? styles.flip : ""}`}>
       <figure className={styles.figure}>
-        <Image src={image} alt={alt} sizes={SIZES} placeholder="blur" className={styles.image} />
+        <Picture src={image} alt={alt} sizes={SIZES} placeholder="blur" className={styles.image} />
       </figure>
       <div className={styles.copy}>{children}</div>
     </article>

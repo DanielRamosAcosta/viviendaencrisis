@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 import { withSentryConfig } from "@sentry/nextjs/config";
+import { DEVICE_SIZES, IMAGE_SIZES } from "./src/lib/images/sizes";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
@@ -12,12 +13,21 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: new URL("../../", import.meta.url).pathname,
   transpilePackages: ["@viviendaencrisis/shared"],
   images: {
-    // WebP only: AVIF encoding on the small serverless container took ~9 s per variant on a cold cache.
-    formats: ["image/webp"],
-    // Optimized variants are immutable per build: keep them cached for 30 days.
-    minimumCacheTTL: 2592000,
-    // Defaults plus 480/560 so ~300 px mobile images at DPR 1.75–2 are not served at 640 w.
-    imageSizes: [32, 48, 64, 96, 128, 256, 384, 480, 560],
+    // No runtime optimizer: every srcset width is encoded to AVIF + WebP at build time
+    // (scripts/images/variants.mts) and the loader maps next/image requests to those static files.
+    loader: "custom",
+    loaderFile: "./src/lib/images/loader.ts",
+    deviceSizes: DEVICE_SIZES,
+    imageSizes: IMAGE_SIZES,
+  },
+  headers() {
+    // Build-time variants are versioned by the content hash in their ?v= query (see the loader)
+    return Promise.resolve([
+      {
+        source: "/_img/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ]);
   },
 };
 

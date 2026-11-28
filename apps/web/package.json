@@ -4,16 +4,17 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "predev": "node scripts/copy-geo.mjs",
+    "predev": "node scripts/copy-geo.mjs && tsx scripts/images/variants.mts",
     "build": "next build",
-    "prebuild": "node scripts/copy-geo.mjs",
+    "prebuild": "node scripts/copy-geo.mjs && tsx scripts/images/variants.mts",
     "start": "next start",
     "lint": "eslint .",
     "check-types": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
     "images:optimize": "tsx scripts/images/optimize.mts",
-    "images:stock": "tsx scripts/images/stock.mts"
+    "images:stock": "tsx scripts/images/stock.mts",
+    "images:variants": "tsx scripts/images/variants.mts"
   },
   "dependencies": {
     "@sentry/nextjs": "^11.23.0",

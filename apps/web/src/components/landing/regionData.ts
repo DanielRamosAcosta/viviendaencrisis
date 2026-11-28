@@ -70,13 +70,13 @@ async function fetchRegionData(): Promise<RegionData> {
   };
 }
 
-/** Per-region figures for the "¿Dónde vives?" poster. Cached for hours; partial results only briefly. */
+/** Per-region figures for the "¿Dónde vives?" poster. Cached for days; partial results only briefly. */
 export async function getRegionData(): Promise<RegionData> {
   "use cache";
   const data = await fetchRegionData();
   const complete =
     data.national !== null && Object.keys(data.regions).length === REGION_CODES.length;
-  if (complete) cacheLife("hours");
+  if (complete) cacheLife("days");
   else cacheLife("seconds");
   return data;
 }

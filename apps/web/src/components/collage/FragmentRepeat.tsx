@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Picture } from "@/components/ui/Picture";
 import { fragments, type FragmentInk, type FragmentName } from "./fragments";
 import styles from "./Collage.module.css";
 
@@ -33,7 +33,7 @@ export function FragmentRepeat({
   return (
     <div className={`${styles.repeat} ${className ?? ""}`} aria-hidden="true">
       {Array.from({ length: count }, (_, i) => (
-        <Image
+        <Picture
           key={i}
           src={src}
           alt=""
