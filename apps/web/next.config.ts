@@ -41,4 +41,6 @@ export default withSentryConfig(withNextIntl(nextConfig), {
   sourcemaps: { disable: !process.env.SENTRY_AUTH_TOKEN },
   silent: !process.env.CI,
   telemetry: false,
+  // Errors only: tree-shake tracing and debug logging out of the bundles
+  bundleSizeOptimizations: { excludeTracing: true, excludeDebugStatements: true },
 });
