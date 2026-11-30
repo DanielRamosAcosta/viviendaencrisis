@@ -24,3 +24,5 @@ playwright-report/
 # ETL raw downloads (regenerable with `pnpm --filter @viviendaencrisis/etl extract`)
 data/raw/
 assets/stock/
+# raw mcp-image outputs (only print-processed versions are published)
+assets/generated/frag-*

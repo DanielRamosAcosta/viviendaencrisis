@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "docs/video/slide-intro.html"
+        ],
+        "createdAt": "2026-12-05T19:09:36.841Z",
+        "reason": "orchestrator: closing title slide of the demo video; the slogan is the only content on that slide and was already reduced to 4.8em"
+      }
+    ]
+  }
+}
