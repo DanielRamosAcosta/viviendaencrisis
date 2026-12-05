@@ -39,21 +39,21 @@
     "no": "NO",
     "tensionLink": "Ver el mapa de zonas tensionadas",
     "statements": {
-      "rentAhead": "{zone}, el alquiler ha subido un {rent} % desde {base}. La renta de los hogares, solo un {income} %.",
-      "incomeAhead": "{zone}, el alquiler ha subido un {rent} % desde {base}. La renta, algo más: un {income} %. El sueldo aguanta, de momento.",
-      "even": "{zone}, el alquiler ha subido un {rent} % desde {base}, al mismo ritmo que la renta de los hogares ({income} %).",
-      "rentFell": "{zone}, el alquiler ha bajado un {rent} % desde {base}. La renta ha cambiado un {income} %.",
-      "effort": "Alquilar se come el {pct} % de la renta media de un hogar ({year}).",
-      "effortBurden": "Alquilar se come el {pct} % de la renta media de un hogar ({year}): por encima del 30 % que se considera sobreesfuerzo.",
+      "rentAhead": "{zone}, el alquiler ha subido un {rent} % desde {base}. Los ingresos de los hogares, solo un {income} %.",
+      "incomeAhead": "{zone}, el alquiler ha subido un {rent} % desde {base}. Los ingresos medios, algo más: un {income} %. Pero la media no cuenta a quienes menos tienen, y el alquiler oficial incluye contratos antiguos.",
+      "even": "{zone}, el alquiler ha subido un {rent} % desde {base}, al mismo ritmo que los ingresos de los hogares ({income} %).",
+      "rentFell": "{zone}, el alquiler ha bajado un {rent} % desde {base}. Los ingresos han cambiado un {income} %.",
+      "effort": "Alquilar se come el {pct} % de los ingresos medios de un hogar ({year}).",
+      "effortBurden": "Alquilar se come el {pct} % de los ingresos medios de un hogar ({year}): por encima del 30 % que se considera sobreesfuerzo.",
       "saleUp": "Es lo que cuesta el m² para comprar. Un {yoy} % más que hace un año.",
       "saleDown": "Es lo que cuesta el m² para comprar. Un {yoy} % menos que hace un año.",
       "saleFlat": "Es lo que cuesta el m² para comprar. Lo mismo que hace un año.",
-      "tensionYes": "¿Zona tensionada? Según nuestra aproximación, sí: {reason, select, price {el alquiler sube más de 3 puntos por encima del IPC en cinco años.} effort {alquilar supera el 30 % de la renta.} other {el alquiler sube por encima del IPC y supera el 30 % de la renta.}}",
+      "tensionYes": "¿Zona tensionada? Según nuestra aproximación, sí: {reason, select, price {el alquiler sube más de 3 puntos por encima del IPC en cinco años.} effort {alquilar supera el 30 % de los ingresos.} other {el alquiler sube por encima del IPC y supera el 30 % de los ingresos.}}",
       "tensionNo": "¿Zona tensionada? Según nuestra aproximación a la Ley 12/2023, no, por ahora."
     },
     "nationalUp": "En el conjunto de España, el m² para comprar ya cuesta {value} €: un {yoy} % más que hace un año ({period}).",
     "nationalDown": "En el conjunto de España, el m² para comprar cuesta {value} €: un {yoy} % menos que hace un año ({period}).",
-    "sources": "Alquiler mediano: MIVAU (SERPAVI). Renta media por hogar: INE. Compraventa: valor tasado (MIVAU). «Zona tensionada» es una aproximación propia a la Ley 12/2023, no la declaración oficial.",
+    "sources": "Alquiler mediano: MIVAU (SERPAVI). Ingresos (renta neta media por hogar): INE. La media oculta a los hogares con menos ingresos, y el alquiler oficial incluye contratos antiguos. Compraventa: valor tasado (MIVAU). «Zona tensionada» es una aproximación propia a la Ley 12/2023, no la declaración oficial.",
     "names": {
       "CA01": {
         "name": "Andalucía",
@@ -149,7 +149,7 @@
     "rent": "En {zone}, el alquiler de un piso se lleva el {pct} % de los ingresos de un hogar medio.",
     "sale": "Comprar 80 m² en {zone} cuesta {years} años de ingresos íntegros.",
     "cta": "Ver la asequibilidad por zona",
-    "note": "Datos de {year}. Alquiler mediano anual frente a la renta neta media por hogar.",
+    "note": "Datos de {year}. Alquiler mediano anual frente a los ingresos medios por hogar: para quien alquila hoy, con menos ingresos que la media, el esfuerzo es mayor.",
     "imageAlt": "Ilustración constructivista original: una multitud con puños y banderas en alto frente a un gran bloque de viviendas cruzado por una franja negra, con un sol rojo detrás."
   },
   "pros": {

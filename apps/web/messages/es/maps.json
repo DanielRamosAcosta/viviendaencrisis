@@ -160,12 +160,12 @@
     "count": "{count, plural, one {# zona} other {# zonas}}",
     "criteria": {
       "price": "Precio: el alquiler ha subido más de 3 puntos por encima del IPC en los últimos cinco años.",
-      "effort": "Esfuerzo: el alquiler medio supera el 30 % de la renta media del hogar (solo comunidades y provincias: no hay renta municipal).",
+      "effort": "Esfuerzo: el alquiler medio supera el 30 % de los ingresos medios del hogar (solo comunidades y provincias: no hay datos de ingresos por municipio).",
       "noise": "En municipios pequeños hay pocos contratos declarados: sus variaciones son más inestables y deben leerse con cautela."
     },
     "period": "Periodo: {from}–{to}",
     "tooltipGrowth": "alquiler {rent} vs IPC {cpi} ({from}–{to})",
-    "tooltipEffort": "Esfuerzo: {effort} de la renta",
+    "tooltipEffort": "Esfuerzo: {effort} de los ingresos",
     "noDataWhy": "Sin serie de alquiler de cinco años para calcular los criterios.",
     "criterion": {
       "met": "Sí",
@@ -177,7 +177,7 @@
       "cpiGrowth": "Subida del IPC",
       "excess": "Exceso sobre el IPC",
       "priceCriterion": "Criterio de precio",
-      "effort": "Esfuerzo (alquiler / renta)",
+      "effort": "Esfuerzo (alquiler / ingresos)",
       "effortCriterion": "Criterio de esfuerzo"
     },
     "table": {

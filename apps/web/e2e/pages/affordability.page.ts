@@ -22,17 +22,17 @@ export class AffordabilityPage extends BasePage {
     super(page);
     this.chart = page.getByRole("img", { name: /Gráfico de barras ordenado/ });
     this.methodologyLink = this.main.getByRole("link", { name: "Fuentes y metodología" });
-    this.trendForm = page.getByRole("form", { name: /evolución del alquiler y la renta/ });
+    this.trendForm = page.getByRole("form", { name: /evolución del alquiler y los ingresos/ });
     this.zoneInput = this.trendForm.getByRole("combobox", { name: "Zonas" });
     this.selectedZones = this.trendForm
       .getByRole("list", { name: "Zonas seleccionadas" })
       .getByRole("listitem");
     this.trendCharts = page.getByRole("img", { name: /índices base 100/ });
     this.effortChart = page.getByRole("img", {
-      name: /esfuerzo del alquiler sobre la renta por año/,
+      name: /esfuerzo del alquiler sobre los ingresos por año/,
     });
     this.trendDataDetails = page
-      .getByRole("region", { name: /Alquiler vs\. renta/ })
+      .getByRole("region", { name: /Alquiler vs\. ingresos/ })
       .getByText("Ver los datos del gráfico en una tabla");
     this.methodologyNote = page.getByText("Cómo leer estos datos y sus límites");
     this.trendMethodologyLink = this.main.getByRole("link", {

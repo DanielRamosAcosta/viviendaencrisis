@@ -334,6 +334,8 @@
     "effortNote": "Ambos esfuerzos se calculan con datos del mismo año y del mismo territorio. Como la renta de los hogares no está publicada por municipio, el esfuerzo solo se ofrece para España, comunidades y provincias.",
     "limitsTitle": "Limitaciones conocidas",
     "limits": [
+      "Los esfuerzos usan la renta neta media de todos los hogares, no la mediana: la media puede subir aunque solo mejoren los hogares con más ingresos, y cuenta también a los propietarios, que de media ingresan más que los inquilinos. Por eso el esfuerzo real de los hogares que alquilan con menos ingresos es mayor que el que se muestra.",
+      "El SERPAVI recoge todos los contratos de alquiler declarados, también los antiguos y más baratos, así que queda por debajo de lo que paga quien firma un contrato hoy. Como mejora, está previsto incorporar la renta mediana y la desigualdad (índice de Gini, ratio P80/P20) del INE, la tasa de sobrecarga del coste de la vivienda de los inquilinos (Encuesta de Condiciones de Vida) y los percentiles del SERPAVI.",
       "El SERPAVI no publica un total nacional, y País Vasco y Navarra (con régimen fiscal propio) solo tienen años recientes.",
       "El valor tasado municipal solo existe para municipios de más de 25.000 habitantes.",
       "La renta de los hogares por municipio no se ha incorporado: el INE la publica en 52 tablas de gran volumen que su API no permite descargar.",

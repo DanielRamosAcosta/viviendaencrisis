@@ -40,7 +40,7 @@
     "tensionLink": "See the stressed areas map",
     "statements": {
       "rentAhead": "{zone}, rent has risen {rent} % since {base}. Household income, only {income} %.",
-      "incomeAhead": "{zone}, rent has risen {rent} % since {base}. Income, a bit more: {income} %. Wages are holding up, for now.",
+      "incomeAhead": "{zone}, rent has risen {rent} % since {base}. Average income, a bit more: {income} %. But the average hides those with the least, and official rent includes old contracts.",
       "even": "{zone}, rent has risen {rent} % since {base}, at the same pace as household income ({income} %).",
       "rentFell": "{zone}, rent has fallen {rent} % since {base}. Income has changed {income} %.",
       "effort": "Renting eats {pct} % of an average household's income ({year}).",
@@ -53,7 +53,7 @@
     },
     "nationalUp": "Across Spain, a m² to buy already costs {value} €: {yoy} % more than a year ago ({period}).",
     "nationalDown": "Across Spain, a m² to buy costs {value} €: {yoy} % less than a year ago ({period}).",
-    "sources": "Median rent: MIVAU (SERPAVI). Mean household income: INE. Sale: appraised value (MIVAU). \"Stressed area\" is our own approximation of Ley 12/2023, not the official declaration.",
+    "sources": "Median rent: MIVAU (SERPAVI). Income (mean net income per household): INE. The mean hides lower-income households, and official rent includes old contracts. Sale: appraised value (MIVAU). \"Stressed area\" is our own approximation of Ley 12/2023, not the official declaration.",
     "names": {
       "CA01": {
         "name": "Andalusia",
@@ -149,7 +149,7 @@
     "rent": "In {zone}, renting a flat takes {pct} % of an average household's income.",
     "sale": "Buying 80 m² in {zone} costs {years} years of gross income.",
     "cta": "See affordability by area",
-    "note": "{year} data. Annual median rent versus mean net household income.",
+    "note": "{year} data. Annual median rent versus mean household income: for those renting today, who earn less than average, the burden is higher.",
     "imageAlt": "Original constructivist illustration: a crowd with raised fists and flags before a large apartment block crossed by a black band, with a red sun behind."
   },
   "pros": {

@@ -148,6 +148,12 @@ export async function AffordabilityTrend({
           )}
 
           {comparable.length > 0 && (
+            <Notice title={t("caveatTitle")} className={styles.notice}>
+              <p>{t("caveat")}</p>
+            </Notice>
+          )}
+
+          {comparable.length > 0 && (
             <ChartFigure
               id="affordability-trend"
               title={title}

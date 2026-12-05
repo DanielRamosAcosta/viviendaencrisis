@@ -67,7 +67,7 @@
     "baseLabel": "Base 100",
     "gap": {
       "rent": "Since {baseYear}, rent has risen {gap} points more than income in {zone}: {rentChange} versus {incomeChange} up to {year}.",
-      "income": "Since {baseYear}, income has risen {gap} points more than rent in {zone}: {incomeChange} versus {rentChange} up to {year}.",
+      "income": "Since {baseYear}, average income has risen {gap} points more than rent in {zone}: {incomeChange} versus {rentChange} up to {year}.",
       "even": "Since {baseYear}, rent and income have grown at almost the same pace in {zone}: {rentChange} versus {incomeChange} up to {year}.",
       "none": "There are not enough years with both rent and income to compare their trend in {zone} yet."
     },
@@ -95,9 +95,11 @@
       "summary": "How to read these data and their limits",
       "base": "The indices set to 100 the first year in which a zone has both rent and income. An index of 130 means the value has risen 30 % since that year; the difference between two indices is expressed in points.",
       "serpavi": "Rent comes from SERPAVI, which collects contracts declared to the tax agency. It includes older contracts and arrives with a delay, so it tends to sit below the prices advertised today.",
-      "income": "Income is the average of all households, including those who own their home outright or have a mortgage. Renting households tend to earn less, so their real burden is higher than shown.",
+      "income": "Income is the mean net income of all households, including those who own their home outright or have a mortgage. It is a mean, not the median: it can rise even if only the highest-income households improve. Renting households tend to earn less, so their real burden is higher than shown.",
       "utilities": "The burden only counts rent: it excludes utilities, community fees and other housing costs.",
       "link": "See the full methodology"
-    }
+    },
+    "caveatTitle": "Careful: this can hide those with the least",
+    "caveat": "We compare with the average income of all households. The average can rise even if only the top improves, and it also counts owners: renting households earn less than average. On top of that, official rent includes old contracts, cheaper than those signed today. So the real burden of someone renting now is higher than what you see here."
   }
 }

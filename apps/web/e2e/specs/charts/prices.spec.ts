@@ -85,7 +85,7 @@ test.describe("affordability", () => {
     await expect(affordability.trendCharts).toHaveCount(3);
     await expect(affordability.trendChart("Comunidad de Madrid")).toHaveAttribute(
       "aria-label",
-      /Desde \d{4}, (el alquiler|la renta|alquiler y renta) ha/,
+      /Desde \d{4}, (el alquiler|los ingresos medios|alquiler e ingresos) ha/,
     );
     await expect(affordability.panel("Cataluña")).toContainText(/puntos más que|mismo ritmo/);
     await expect(affordability.effortChart).toHaveAttribute(
@@ -94,7 +94,7 @@ test.describe("affordability", () => {
     );
     await affordability.trendDataDetails.click();
     await expect(
-      affordability.main.getByRole("table", { name: /Índices de alquiler y renta/ }),
+      affordability.main.getByRole("table", { name: /Índices de alquiler e ingresos/ }),
     ).toBeVisible();
   });
 

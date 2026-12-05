@@ -334,6 +334,8 @@
     "effortNote": "Both efforts are calculated with data from the same year and territory. As household income is not published by municipality, effort is only available for Spain, regions and provinces.",
     "limitsTitle": "Known limitations",
     "limits": [
+      "Both burdens use the mean net income of all households, not the median: the mean can rise even if only the highest-income households improve, and it also counts owners, who on average earn more than tenants. So the real burden of lower-income renting households is higher than shown.",
+      "SERPAVI collects every declared rental contract, including older and cheaper ones, so it sits below what someone signing a contract today pays. As an improvement, we plan to add median income and inequality (Gini index, P80/P20 ratio) from INE, the housing cost overburden rate for tenants (Living Conditions Survey) and SERPAVI percentiles.",
       "SERPAVI does not publish a national total, and the Basque Country and Navarre (own tax regime) only have recent years.",
       "Municipal appraised value only exists for municipalities with more than 25,000 inhabitants.",
       "Household income by municipality has not been included: INE publishes it in 52 large tables that its API does not allow downloading.",
