@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { MapExplorer } from "@/components/maps/MapExplorer";
 import { MapExplorerSkeleton } from "@/components/maps/MapExplorerSkeleton";
@@ -8,11 +9,7 @@ import styles from "@/components/maps/MapsPage.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("maps.page");
-  return {
-    title: t("title"),
-    description: t("description"),
-    alternates: { canonical: "/prices/map" },
-  };
+  return pageMetadata({ title: t("title"), description: t("description"), path: "/prices/map" });
 }
 
 export default async function Page() {

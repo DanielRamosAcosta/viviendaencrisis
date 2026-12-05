@@ -1,10 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { IBM_Plex_Mono, Newsreader, Oswald, Russo_One } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ConsentBanner } from "@/components/consent/ConsentBanner";
+import { ogLocale, SITE_NAME } from "@/lib/seo";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 import "./page-transition.css";
 
@@ -37,14 +39,55 @@ const newsreader = Newsreader({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#1a1a1a",
+  colorScheme: "light",
+};
+
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("common");
+  const [t, locale] = await Promise.all([getTranslations("common"), getLocale()]);
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://viviendaencrisis.com"),
-    title: { default: "Vivienda en Crisis", template: "%s · Vivienda en Crisis" },
+    metadataBase: new URL(siteUrl()),
+    applicationName: SITE_NAME,
+    title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
     description: t("siteDescription"),
-    openGraph: { type: "website", locale: "es_ES", siteName: "Vivienda en Crisis" },
-    twitter: { card: "summary_large_image" },
+    keywords: [
+      "vivienda",
+      "crisis de la vivienda",
+      "precio del alquiler",
+      "precio de la vivienda",
+      "precio por metro cuadrado",
+      "compraventa de vivienda",
+      "asequibilidad",
+      "esfuerzo de alquiler",
+      "zonas tensionadas",
+      "Ley de Vivienda",
+      "SERPAVI",
+      "INE",
+      "MIVAU",
+      "datos abiertos",
+      "observatorio de vivienda",
+      "mapa de precios",
+      "España",
+    ],
+    authors: [{ name: "Daniel Ramos", url: "https://github.com/DanielRamosAcosta" }],
+    creator: "Daniel Ramos",
+    publisher: SITE_NAME,
+    category: "housing",
+    formatDetection: { telephone: false, email: false, address: false },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    },
+    openGraph: {
+      type: "website",
+      locale: ogLocale(locale),
+      siteName: SITE_NAME,
+      title: SITE_NAME,
+      description: t("siteDescription"),
+    },
+    twitter: { card: "summary_large_image", title: SITE_NAME, description: t("siteDescription") },
   };
 }
 

@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 import { Suspense } from "react";
 import { API_ROUTES, GeoZone } from "@viviendaencrisis/shared";
 import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
 import { z } from "zod";
 import styles from "@/components/content/Content.module.css";
 import { DownloadForm, type Zone } from "@/components/content/DownloadForm";
@@ -34,11 +35,11 @@ export async function generateMetadata(): Promise<Metadata> {
     getTranslations("pages.dataDownload"),
     getTranslations("content.download"),
   ]);
-  return {
+  return pageMetadata({
     title: p("title"),
     description: t("metaDescription"),
-    alternates: { canonical: "/data/download" },
-  };
+    path: "/data/download",
+  });
 }
 
 async function Form() {

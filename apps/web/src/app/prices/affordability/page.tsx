@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
 import { ChartSkeleton } from "@/components/charts/ChartStates";
 import { PricePage } from "@/components/charts/PricePage";
 import type { SearchParams } from "@/lib/charts/params";
@@ -9,11 +10,11 @@ import { AffordabilityFiltersSkeleton, AffordabilityView } from "./Affordability
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("priceAffordability");
-  return {
+  return pageMetadata({
     title: t("title"),
     description: t("intro"),
-    alternates: { canonical: "/prices/affordability" },
-  };
+    path: "/prices/affordability",
+  });
 }
 
 export default async function Page({ searchParams }: { searchParams: Promise<SearchParams> }) {

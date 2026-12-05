@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
 import styles from "@/components/content/Content.module.css";
 import { HubCards } from "@/components/content/HubCards";
 import { loadHub } from "@/components/content/loadHub";
@@ -11,11 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
     getTranslations("pages.prices"),
     getTranslations("content.prices"),
   ]);
-  return {
-    title: p("title"),
-    description: t("metaDescription"),
-    alternates: { canonical: "/prices" },
-  };
+  return pageMetadata({ title: p("title"), description: t("metaDescription"), path: "/prices" });
 }
 
 export default async function Page() {

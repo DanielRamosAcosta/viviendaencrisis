@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/seo";
 import { ConsentPreferencesButton } from "@/components/consent/ConsentPreferencesButton";
 import styles from "@/components/content/Content.module.css";
 import { buttonClassName } from "@/components/ui/Button";
@@ -21,11 +22,7 @@ interface Row {
 
 export async function generateMetadata(): Promise<Metadata> {
   const [p, t] = await Promise.all([getTranslations("pages.privacy"), getTranslations("privacy")]);
-  return {
-    title: p("title"),
-    description: t("metaDescription"),
-    alternates: { canonical: "/privacy" },
-  };
+  return pageMetadata({ title: p("title"), description: t("metaDescription"), path: "/privacy" });
 }
 
 export default async function Page() {
