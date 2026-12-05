@@ -1,0 +1,34 @@
+---
+title: "Flujo 8 — Reporte de irregularidad (ampliación futura)"
+---
+flowchart TD
+    A([Reportes y reseñas ›<br/>Reportar]) --> B{¿Sesión activa?}
+    B -- No --> C([Flujo 6])
+    C --> D
+    B -- Sí --> D[Aviso de garantías<br/>de anonimato]
+    D --> E[Paso 1: tipo y ubicación]
+    E --> F[Paso 2: descripción<br/>y evidencias]
+    F --> G{¿Formulario<br/>válido?}
+    G -- No --> H[Errores junto<br/>a los campos]
+    H --> F
+    G -- Sí --> I{¿Reporte duplicado<br/>en la dirección?}
+    I -- Sí --> J[Contribuir al existente<br/>o crear uno nuevo]
+    J --> K
+    I -- No --> K[Paso 3: confirmación<br/>y envío]
+    K --> L[Cola de moderación]
+    L --> M{¿Resolución?}
+    M -- Aprobado --> N[Publicado en el mapa]
+    M -- Rechazado --> O[Motivo visible<br/>y opción de apelar]
+    M -- Más información --> F
+
+    classDef entrada fill:#dbeafe,stroke:#2563eb,color:#1e3a5f
+    classDef pantalla fill:#ffffff,stroke:#64748b,color:#0f172a
+    classDef decision fill:#fef9c3,stroke:#ca8a04,color:#422006
+    classDef error fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef enlace fill:#f3e8ff,stroke:#9333ea,color:#2e1065
+    classDef fin fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class A entrada
+    class D,E,F,J,K,L,N,O pantalla
+    class B,G,I,M decision
+    class H error
+    class C enlace

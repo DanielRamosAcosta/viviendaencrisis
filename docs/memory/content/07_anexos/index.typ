@@ -5,3 +5,4 @@
 #include "03_encuesta_resultados.typ"
 #include "04_diagramas_flujo.typ"
 #include "05_recursos_terceros.typ"
+#include "06_api.typ"

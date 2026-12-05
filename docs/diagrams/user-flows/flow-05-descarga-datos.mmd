@@ -1,0 +1,25 @@
+---
+title: "Flujo 5 — Descarga de datos abiertos"
+---
+flowchart TD
+    A([Datos abiertos › Descargar]) --> B[Elige indicador<br/>y nivel territorial]
+    B --> C[Selecciona zonas<br/>máx. 10]
+    C --> D{¿Hay al menos<br/>una zona?}
+    D -- No --> E[No se ofrece descarga<br/>hasta elegir una zona]
+    E --> C
+    D -- Sí --> F[Opcional: años<br/>inicial y final]
+    F --> G[Descarga del CSV]
+    G --> H{¿Metodología?}
+    H --> I([Fuentes y metodología])
+
+    classDef entrada fill:#dbeafe,stroke:#2563eb,color:#1e3a5f
+    classDef pantalla fill:#ffffff,stroke:#64748b,color:#0f172a
+    classDef decision fill:#fef9c3,stroke:#ca8a04,color:#422006
+    classDef error fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef enlace fill:#f3e8ff,stroke:#9333ea,color:#2e1065
+    classDef fin fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class A entrada
+    class B,C,F,G pantalla
+    class D,H decision
+    class E error
+    class I enlace

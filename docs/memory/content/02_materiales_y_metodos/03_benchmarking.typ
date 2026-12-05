@@ -100,3 +100,57 @@ La @tabla:benchmarking resume las principales funcionalidades observadas en cada
 El análisis comparativo permite identificar con claridad el espacio que "Vivienda en Crisis" aspira a ocupar. Los portales comerciales ---Idealista y Fotocasa--- ofrecen la mejor experiencia de usuario del conjunto analizado y disponen de la mayor cantidad de datos, pero esos datos son propietarios, se basan en precios de oferta ---no en transacciones reales--- y responden a una motivación comercial que condiciona su presentación y acceso. Las fuentes institucionales ---en particular el MIVAU--- publican datos de mayor calidad estadística, dado que proceden de registros oficiales de compraventa y arrendamiento, pero lo hacen exclusivamente mediante boletines en formato PDF que el usuario debe descargar y consultar manualmente, sin visualizaciones interactivas, con actualizaciones lentas y sin ningún mecanismo de participación ciudadana. Las plataformas de datos abiertos y periodismo de datos ---Datadista, Inside Airbnb y DataHippo--- adoptan una perspectiva cívica y trabajan con datos abiertos, pero su alcance es parcial: cada una se especializa en una dimensión concreta del problema ---el alquiler turístico o la investigación periodística--- sin ofrecer una visión integrada del mercado residencial en su conjunto. El Sindicato de Inquilinas aporta la perspectiva ciudadana más explícita y un sistema de denuncia de abusos, pero carece de cualquier herramienta de datos o visualización.
 
 Ninguna de las plataformas analizadas combina simultáneamente todos los elementos que definen el enfoque de "Vivienda en Crisis": datos abiertos y de calidad estadística contrastada, visualizaciones interactivas accesibles para una audiencia no especializada, cobertura tanto del mercado de alquiler como del de compraventa, granularidad territorial a nivel de municipio y comunidad autónoma, y un sistema integrado de reportes ciudadanos para la denuncia de abusos inmobiliarios. Este vacío constituye la justificación funcional del proyecto y orienta las decisiones de diseño y desarrollo desarrolladas en las secciones siguientes.
+
+=== Análisis DAFO <sec:dafo>
+
+Como cierre del análisis de mercado, la @tabla:dafo sintetiza las debilidades, amenazas, fortalezas y oportunidades de "Vivienda en Crisis" a partir del contraste con las plataformas y las fuentes estudiadas. Los factores internos (fortalezas y debilidades) se refieren al estado real de la versión beta, y los externos (oportunidades y amenazas) al entorno de datos y plataformas descrito en este capítulo.
+
+#figure(
+  block(
+    width: 100%,
+    inset: 1em,
+    table(
+      columns: (1fr, 1fr),
+      align: (left + top, left + top),
+      stroke: 0.5pt + luma(180),
+      inset: 8pt,
+      fill: (x, y) => if calc.even(y) { rgb("#2c3e50").lighten(80%) } else { white },
+      [*Fortalezas (internas)*], [*Debilidades (internas)*],
+      [
+        - Integración de fuentes oficiales (MIVAU, SERPAVI, INE) en un único modelo de datos normalizado.
+        - Datos abiertos y reutilizables, con procedencia auditable de cada descarga.
+        - Visualización interactiva sin registro y exportación en CSV.
+        - Indicadores propios que cruzan precio, renta e IPC (esfuerzo del alquiler, zonas tensionadas).
+        - Coste operativo muy bajo y código abierto.
+      ],
+      [
+        - Cobertura municipal parcial: valor tasado solo en municipios de más de 25.000 habitantes.
+        - Renta de los hogares solo hasta nivel provincial.
+        - Alquiler con retraso: el último año disponible es 2024.
+        - Carga de datos manual y sin registro de ejecuciones.
+        - Catastro, portales, reportes y reseñas no integrados.
+      ],
+      [*Oportunidades (externas)*], [*Amenazas (externas)*],
+      [
+        - Ninguna plataforma analizada combina datos abiertos, visualización accesible y cobertura de alquiler y compraventa.
+        - Interés público creciente por la vivienda y por la transparencia de los datos.
+        - Nuevas series oficiales (p. ej. SERPAVI) y ampliación progresiva de la cobertura.
+        - Posibilidad de añadir reportes ciudadanos, reseñas y nuevas fuentes.
+      ],
+      [
+        - Cambios de URL, formato o estructura de los ficheros oficiales sin aviso.
+        - Periodicidades dispares y retrasos de publicación entre fuentes.
+        - Restricciones de descarga (p. ej. la API del INE para renta municipal).
+        - Datos privados (Idealista, Fotocasa) inaccesibles o de acceso restringido.
+        - Plataformas comerciales con mayor audiencia y recursos.
+      ],
+    ),
+  ),
+  caption: [Matriz DAFO de "Vivienda en Crisis". Elaboración propia a partir del análisis de mercado y del estado de la versión beta (@sec:impl-etl).],
+) <tabla:dafo>
+
+La integración de fuentes oficiales es el principal elemento diferenciador. Los portales comerciales trabajan con precios de oferta y datos propietarios, y los organismos públicos publican datos de calidad estadística, pero dispersos en ficheros y boletines que exigen consulta manual. La plataforma unifica el valor tasado, el alquiler de SERPAVI, el índice de precios de vivienda, la renta y el IPC bajo un mismo contrato de datos y un mismo mapa de zonas, lo que permite relacionar precios y capacidad económica, algo que ninguna de las fuentes ofrece por separado.
+
+Ese mismo rasgo introduce el riesgo principal: depender de datos externos con formatos, periodicidades y políticas de descarga distintos. Los ficheros pueden cambiar de estructura o de dirección, y las series se publican con retrasos desiguales. El diseño atenúa parte de este riesgo mediante un adaptador por fuente, la validación de cada observación con un esquema común, la carga idempotente por _upsert_ con la fuente en la clave única, y el registro de fecha, tamaño y huella SHA-256 de cada descarga (@sec:impl-etl). Además, no se interpolan valores ausentes y los huecos se comunican en la interfaz.
+
+La mitigación es, no obstante, incompleta. La renta municipal no pudo integrarse por las restricciones de descarga del INE, y el proceso ETL se ejecuta manualmente y no registra sus ejecuciones, de modo que un cambio en el origen se detecta por fallo de validación y no de forma automática. La automatización y el registro de cargas se consideran, por tanto, las líneas de trabajo prioritarias para reducir esta dependencia.

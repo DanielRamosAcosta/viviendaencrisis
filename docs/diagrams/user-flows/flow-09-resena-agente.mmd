@@ -1,0 +1,28 @@
+---
+title: "Flujo 9 — Reseña de agente inmobiliario (ampliación futura)"
+---
+flowchart TD
+    A([Reportes y reseñas ›<br/>Reseñas]) --> B{¿Sesión activa?}
+    B -- No --> C([Flujo 6])
+    C --> D
+    B -- Sí --> D[Busca al agente<br/>por nombre o zona]
+    D --> E{¿Encontrado?}
+    E -- No --> F[Aviso: agente<br/>no encontrado]
+    F --> D
+    E -- Sí --> G[Formulario: puntuación<br/>y texto valorativo]
+    G --> H{¿Válido y<br/>no duplicado?}
+    H -- No --> I[Errores o aviso<br/>de reseña existente]
+    I --> G
+    H -- Sí --> J[Reseña publicada]
+
+    classDef entrada fill:#dbeafe,stroke:#2563eb,color:#1e3a5f
+    classDef pantalla fill:#ffffff,stroke:#64748b,color:#0f172a
+    classDef decision fill:#fef9c3,stroke:#ca8a04,color:#422006
+    classDef error fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef enlace fill:#f3e8ff,stroke:#9333ea,color:#2e1065
+    classDef fin fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class A entrada
+    class D,G,J pantalla
+    class B,E,H decision
+    class F,I error
+    class C enlace

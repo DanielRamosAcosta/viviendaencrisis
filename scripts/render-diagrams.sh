@@ -13,9 +13,12 @@ find "$ROOT/docs/diagrams" -name '*.mmd' | sort | while read -r src; do
     */user-flows/*) out="$IMG/user-flows/$name.png" ;;
     *) out="$IMG/$name.png" ;;
   esac
+  # User flows use a compact, large-font config so they stay legible when printed.
+  cfg=()
+  [[ "$src" == */user-flows/* ]] && cfg=(-c "$ROOT/docs/diagrams/user-flows/mermaid.config.json")
   mkdir -p "$(dirname "$out")"
   echo "render $src -> ${out#$ROOT/}"
   # shellcheck disable=SC2086
-  "$MMDC" -i "$src" -o "$out" -b white -s 2 ${MMDC_ARGS:-}
+  "$MMDC" -i "$src" -o "$out" -b white -s 2 "${cfg[@]}" ${MMDC_ARGS:-}
   cp "$out" "${src%.mmd}.png"
 done

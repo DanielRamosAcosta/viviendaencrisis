@@ -4,7 +4,7 @@ La API se ha implementado con Hono sobre Node.js, tal y como se justificó en la
 
 === Rutas implementadas
 
-Los datos de precios y territorios son públicos y no requieren autenticación, en coherencia con el principio de transparencia de la plataforma. La @tbl:impl-endpoints enumera las rutas públicas. Las rutas de autenticación, perfil y administración se describen en las secciones @sec:impl-auth y @sec:impl-admin.
+Los datos de precios y territorios son públicos y no requieren autenticación, en coherencia con el principio de transparencia de la plataforma. La @tbl:impl-endpoints enumera las rutas públicas, y el @anexo:api documenta la API completa con sus parámetros, permisos y ejemplos de respuesta. Las rutas de autenticación, perfil y administración se describen en las secciones @sec:impl-auth y @sec:impl-admin.
 
 #figure(
   table(
@@ -14,7 +14,7 @@ Los datos de precios y territorios son públicos y no requieren autenticación, 
     fill: (x, y) => if y == 0 { rgb("#2c3e50").lighten(80%) } else if calc.odd(y) { luma(245) } else { white },
     table.header([*Ruta*], [*Descripción*]),
     [`GET /api/health`], [Estado del servicio y de la conexión a la base de datos (`{"status":"ok","db":"ok"}`).],
-    [`GET /api/geo`], [Lista de zonas filtrable por nivel, zona superior y texto `q` (insensible a mayúsculas y tildes, ordenado por población y limitado a 50). Nunca devuelve la geometría.],
+    [`GET /api/geo`], [Lista de zonas filtrable por nivel, zona superior y texto `q` (insensible a mayúsculas y tildes, ordenado por población y limitado a 50 resultados cuando se usa `q`). Nunca devuelve la geometría.],
     [`GET /api/geo/locate`], [Zona que contiene un punto (`lat`, `lng`) mediante `$geoIntersects`; 404 si ninguna lo contiene.],
     [`GET /api/geo/:code`], [Detalle de una zona; 400 si el código no es válido y 404 si no existe.],
     [`GET /api/prices/meta`], [Indicadores, unidades, periodicidades, fuentes, niveles y rango de años disponibles, en una sola agregación.],

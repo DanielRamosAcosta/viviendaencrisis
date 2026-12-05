@@ -1,0 +1,29 @@
+---
+title: "Flujo 4 — Ficha de municipio"
+---
+flowchart TD
+    A([Datos abiertos › Explorador]) --> B{¿Cómo localiza<br/>el municipio?}
+    B -- Escribe el nombre --> C{¿Hay<br/>coincidencias?}
+    B -- Cerca de mí --> D{¿Ubicación<br/>disponible?}
+    C -- No --> E[Aviso: municipio<br/>no encontrado]
+    D -- No --> F[Aviso: permiso<br/>denegado o error]
+    E --> B
+    F --> B
+    C -- Sí --> G[Ficha del municipio]
+    D -- Sí --> G
+    G --> H[Valores de venta y alquiler,<br/>variación, minigráfico y mapa]
+    H --> I{¿Siguiente paso?}
+    I --> J([Evolución: Flujo 1])
+    I --> K([Descargar: Flujo 5])
+
+    classDef entrada fill:#dbeafe,stroke:#2563eb,color:#1e3a5f
+    classDef pantalla fill:#ffffff,stroke:#64748b,color:#0f172a
+    classDef decision fill:#fef9c3,stroke:#ca8a04,color:#422006
+    classDef error fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef enlace fill:#f3e8ff,stroke:#9333ea,color:#2e1065
+    classDef fin fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class A entrada
+    class G,H pantalla
+    class B,C,D,I decision
+    class E,F error
+    class J,K enlace

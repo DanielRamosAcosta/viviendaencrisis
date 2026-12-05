@@ -176,6 +176,13 @@
   set text(region: region, lang:  lang)
   
   show link: underline
+  // Internal cross-references (sections, figures, tables, annexes) are visibly
+  // styled as links; bibliography citations keep the normal text style.
+  show ref: it => {
+    if it.element == none { it } else {
+      text(fill: rgb("#0b5cad"), underline(stroke: 0.4pt, offset: 1.5pt, it))
+    }
+  }
 
   body
 }

@@ -10,11 +10,11 @@ La presente especificación cubre el alcance del producto mínimo viable (MVP). 
 
 Se identifican tres actores en el sistema, organizados mediante una jerarquía de generalización en la que cada actor hereda los casos de uso del nivel inferior:
 
-*Visitante anónimo.* Usuario no autenticado. Accede a la totalidad de las funcionalidades de consulta y visualización públicas sin necesidad de registro. Puede explorar la evolución de precios, comparar zonas, consultar el precio por metro cuadrado, interactuar con los mapas coropléticos y descargar datos en formatos abiertos. También puede iniciar el proceso de registro. Este actor representa al arquetipo de ciudadano afectado (Arquetipo 1 — Marina Delgado) y al activista de datos (Arquetipo 2 — Alejandro Ruiz) cuando operan sin sesión activa.
+*Visitante anónimo.* Usuario no autenticado. Accede a la totalidad de las funcionalidades de consulta y visualización públicas sin necesidad de registro. Puede explorar la evolución de precios, comparar zonas, consultar el precio por metro cuadrado, interactuar con los mapas coropléticos y descargar datos en formato abierto (CSV). También puede iniciar el proceso de registro. Este actor representa al arquetipo de ciudadano afectado (Arquetipo 1 — Marina Delgado) y al activista de datos (Arquetipo 2 — Alejandro Ruiz) cuando operan sin sesión activa.
 
-*Usuario registrado.* Dispone de una cuenta verificada en el sistema. Hereda todos los casos del visitante anónimo y añade la capacidad de gestionar su propia cuenta —modificar datos de perfil, consultar el historial de actividad— y, en el ámbito de la ampliación futura, de crear reportes ciudadanos y escribir reseñas de agentes inmobiliarios.
+*Usuario registrado.* Dispone de una cuenta verificada en el sistema. Hereda todos los casos del visitante anónimo y añade la capacidad de gestionar su propia cuenta: modificar su perfil, cerrar la sesión o eliminar la cuenta.
 
-*Administrador.* Actor con privilegios máximos. Hereda todos los casos del usuario registrado y añade el acceso al panel de administración, la gestión de usuarios y roles, y la moderación de contenidos generados por la comunidad. En el diagrama de casos de uso se representa mediante una relación de generalización entre el actor Administrador y el actor Usuario registrado, de modo que los casos de uso comunes no se duplican.
+*Administrador.* Actor con privilegios máximos. Hereda todos los casos del usuario registrado y añade el acceso al panel de administración, y la gestión de usuarios y roles. En el diagrama de casos de uso se representa mediante una relación de generalización entre el actor Administrador y el actor Usuario registrado, de modo que los casos de uso comunes no se duplican.
 
 === Diagrama de casos de uso <sec:diagrama-casos-de-uso>
 
@@ -74,10 +74,10 @@ Se detallan a continuación los cuatro casos de uso más representativos del MVP
     [*Precondiciones*],    [Ninguna. El acceso es público y no requiere registro.],
     [*Flujo principal*],   [
       1. El visitante accede a la sección _Precios y comparativas_ desde la navegación principal o mediante el buscador por zona de la página de inicio. \
-      2. Selecciona el tipo de operación (alquiler, compraventa o ambas) y la unidad territorial (comunidad autónoma o municipio). \
+      2. Selecciona el indicador (venta o alquiler por m², alquiler mensual o índice de precios), las zonas, hasta un máximo de cinco, y el periodo. \
       3. El sistema recupera los datos del índice de precios correspondientes a los filtros activos. \
       4. Se renderiza el gráfico de evolución temporal con estilo de líneas. \
-      5. El visitante puede ajustar el rango de fechas, cambiar de zona o alternar a la vista de mapa mediante el _toggle_ integrado.
+      5. El visitante puede ajustar el rango de fechas, cambiar de zona o acceder a la vista de mapa desde la sección _Precios_.
     ],
     [*Flujos alternativos / excepciones*], [
       - Si la zona introducida no se reconoce → el sistema muestra sugerencias de corrección y el flujo retoma desde el paso 2. \
@@ -103,10 +103,10 @@ Se detallan a continuación los cuatro casos de uso más representativos del MVP
     [*Flujo principal*],   [
       1. El visitante accede a la sección _Precios y comparativas > Comparar zonas_ desde la navegación principal o desde el buscador del _Home_. \
       2. Selecciona una primera zona de referencia mediante el campo de búsqueda. \
-      3. Añade sucesivamente zonas adicionales para la comparación, hasta un máximo de cuatro simultáneas. \
+      3. Añade sucesivamente zonas adicionales para la comparación, hasta un máximo de cinco simultáneas. \
       4. Selecciona la métrica de comparación: precio por metro cuadrado, variación anual u otra disponible. \
       5. El sistema genera el gráfico de barras o la tabla comparativa con los datos correspondientes. \
-      6. El visitante puede descargar la comparativa en formato CSV o JSON sin necesidad de registro.
+      6. El visitante puede descargar los datos de la comparativa en formato CSV sin necesidad de registro.
     ],
     [*Flujos alternativos / excepciones*], [
       - Si se selecciona una sola zona → el sistema muestra una indicación de que se requieren al menos dos zonas para activar la comparativa. \

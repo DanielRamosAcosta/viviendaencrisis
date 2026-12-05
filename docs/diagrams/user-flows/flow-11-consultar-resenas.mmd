@@ -1,0 +1,25 @@
+---
+title: "Flujo 11 — Consultar reseñas (ampliación futura)"
+---
+flowchart TD
+    A([Reportes y reseñas ›<br/>Reseñas]) --> B[Busca agente<br/>por nombre o zona]
+    B --> C{¿Encontrado?}
+    C -- No --> D[Aviso: sin resultados]
+    D --> B
+    C -- Sí --> E[Perfil del agente]
+    E --> F{¿Tiene reseñas?}
+    F -- No --> G[Invitación a escribir<br/>la primera: Flujo 9]
+    F -- Sí --> H[Reseñas con filtros<br/>por puntuación y periodo]
+    H --> I[Valorar la utilidad<br/>de una reseña]
+
+    classDef entrada fill:#dbeafe,stroke:#2563eb,color:#1e3a5f
+    classDef pantalla fill:#ffffff,stroke:#64748b,color:#0f172a
+    classDef decision fill:#fef9c3,stroke:#ca8a04,color:#422006
+    classDef error fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef enlace fill:#f3e8ff,stroke:#9333ea,color:#2e1065
+    classDef fin fill:#dcfce7,stroke:#16a34a,color:#14532d
+    class A entrada
+    class B,E,H,I pantalla
+    class C,F decision
+    class D error
+    class G enlace
