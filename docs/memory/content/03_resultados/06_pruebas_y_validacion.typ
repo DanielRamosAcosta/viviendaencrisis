@@ -10,7 +10,7 @@ Estas pruebas se ejecutan en cada _pull request_ dentro del flujo de integració
 
 === Accesibilidad
 
-El diseño técnico orientado a la accesibilidad se describe en la @sec:accesibilidad, y las comprobaciones automáticas con axe-core se integran en las pruebas extremo a extremo mencionadas. Los resultados de la auditoría específica se recogen en la sección _Auditoría de accesibilidad_ de este mismo capítulo, a la que se remite para evitar su duplicación.
+El diseño técnico orientado a la accesibilidad se describe en la @sec:accesibilidad, y las comprobaciones automáticas con axe-core se integran en las pruebas extremo a extremo mencionadas.
 
 === Prueba con personas usuarias
 
