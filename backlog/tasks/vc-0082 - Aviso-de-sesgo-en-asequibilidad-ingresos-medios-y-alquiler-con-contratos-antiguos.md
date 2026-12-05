@@ -3,9 +3,10 @@ id: VC-0082
 title: >-
   Aviso de sesgo en asequibilidad: ingresos medios y alquiler con contratos
   antiguos
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-05T21:21:01Z'
+updated_date: '2026-12-05T21:23:11Z'
 labels:
   - refined
 dependencies: []
@@ -22,10 +23,16 @@ Hoy el indicador de asequibilidad compara el alquiler con la renta neta MEDIA de
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Los textos visibles de la comparativa de alquiler e ingresos hablan de «ingresos de los hogares» y no de «renta»
-- [ ] #2 Hay un aviso visible (no plegado) en la evolución del alquiler frente a los ingresos que explica el sesgo de la media y de los contratos antiguos
-- [ ] #3 La landing deja de decir «El sueldo aguanta» cuando los ingresos medios suben más que el alquiler
-- [ ] #4 La página de metodología recoge las dos limitaciones
-- [ ] #5 La memoria recoge la limitación y la propuesta de mejora para el P4
+- [x] #1 Los textos visibles de la comparativa de alquiler e ingresos hablan de «ingresos de los hogares» y no de «renta»
+- [x] #2 Hay un aviso visible (no plegado) en la evolución del alquiler frente a los ingresos que explica el sesgo de la media y de los contratos antiguos
+- [x] #3 La landing deja de decir «El sueldo aguanta» cuando los ingresos medios suben más que el alquiler
+- [x] #4 La página de metodología recoge las dos limitaciones
+- [x] #5 La memoria recoge la limitación y la propuesta de mejora para el P4
 - [ ] #6 Pasan los tests unitarios y los e2e afectados se actualizan
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Hecho: renombrado «renta» → «ingresos» en los textos de asequibilidad, mapas y landing (es; en ya decía income). Aviso visible «Ojo» (Notice) en AffordabilityTrend. «El sueldo aguanta» sustituido. Dos limitaciones nuevas en /data/methodology. Memoria: limitación en 05_frontend_visualizaciones.typ y propuesta en 02_lineas_de_trabajo_futuro.typ, con la nueva entrada ine_ecv del .bib sin verificar. Typecheck, Prettier y 156 tests unitarios OK. Los e2e se han actualizado pero no se han ejecutado: hace falta la build, la API y MongoDB.
+<!-- SECTION:NOTES:END -->
