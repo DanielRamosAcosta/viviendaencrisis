@@ -3,9 +3,10 @@ id: VC-0085
 title: >-
   El mapa se rompe al volver a una ruta conservada (Activity) — Leaflet
   appendChild
-status: In Progress
+status: In Review
 assignee: []
 created_date: '2026-12-05T21:58:45Z'
+updated_date: '2026-12-05T22:07:43Z'
 labels:
   - refined
 dependencies: []
@@ -22,8 +23,14 @@ Sentry VIVIENDAENCRISIS-WEB-1 («Map container is being reused by another instan
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 El mapa coroplético y el mapa de localización crean y destruyen la instancia de Leaflet en el mismo efecto, sin estado que sobreviva a una reconexión
-- [ ] #2 Un test unitario simula la reconexión de efectos (Activity hidden → visible) y comprueba que no hay errores y que las capas están en un mapa vivo
-- [ ] #3 Un test e2e recorre /prices → mapa → Precios → atrás y falla si hay pageerror
-- [ ] #4 Pasan el typecheck, el lint y los tests
+- [x] #1 El mapa coroplético y el mapa de localización crean y destruyen la instancia de Leaflet en el mismo efecto, sin estado que sobreviva a una reconexión
+- [x] #2 Un test unitario simula la reconexión de efectos (Activity hidden → visible) y comprueba que no hay errores y que las capas están en un mapa vivo
+- [x] #3 Un test e2e recorre /prices → mapa → Precios → atrás y falla si hay pageerror
+- [x] #4 Pasan el typecheck, el lint y los tests
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Causa confirmada con Sentry (sentry CLI) y reproducida en producción con Playwright (/prices → mapa → Precios → atrás). Arreglo: ChoroplethMap deja de usar react-leaflet. Cada ZonesMap crea y destruye L.map en un mismo efecto, declarado antes de los efectos de capas (en una reconexión corren en orden de declaración). Se quita la capa antes de map.remove(). Se elimina la dependencia react-leaflet. LocatorMap ya seguía este patrón. Tests: ChoroplethMap.test.tsx (Activity hidden→visible; antes del arreglo fallaba con los mismos errores de Sentry) y e2e/specs/maps/map-navigation.spec.ts. Contra un build local pasan los 20 e2e de maps; contra producción (código viejo), el nuevo e2e falla en el «atrás». Unit 158/158, typecheck, lint y prettier OK.
+<!-- SECTION:NOTES:END -->
