@@ -60,7 +60,12 @@ export function ConsentBanner({ websiteId }: { websiteId?: string }) {
   if (!open) return null;
 
   return (
-    <section ref={regionRef} className={styles.banner} aria-labelledby={titleId} tabIndex={-1}>
+    <section
+      ref={regionRef}
+      className={`${styles.banner} vt-consent-banner`}
+      aria-labelledby={titleId}
+      tabIndex={-1}
+    >
       <div className={`container ${styles.inner}`}>
         <div className={styles.text}>
           <h2 id={titleId} className={styles.title}>

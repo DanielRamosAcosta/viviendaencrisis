@@ -9,9 +9,9 @@ import styles from "./Navbar.module.css";
 export async function Navbar() {
   const t = await getTranslations("nav");
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} vt-site-header`}>
       <nav className={`container ${styles.nav}`} aria-label={t("label")}>
-        <Link href="/" className={styles.brand}>
+        <Link href="/" className={styles.brand} transitionTypes={["nav-back"]}>
           <BrandMark size={30} className={styles.mark} />
           <span>
             {t("brand")} <span className={styles.accent}>{t("brandAccent")}</span>

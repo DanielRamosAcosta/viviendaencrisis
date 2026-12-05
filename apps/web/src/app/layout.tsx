@@ -6,6 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ConsentBanner } from "@/components/consent/ConsentBanner";
 import "./globals.css";
+import "./page-transition.css";
 
 // Display face (poster voice). KONSTRUKT was requested but its OFL license could not be verified at the original source.
 const russo = Russo_One({
@@ -65,6 +66,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             {children}
           </main>
           <Footer />
+          <div className="press-wedge" aria-hidden="true" />
           <ConsentBanner websiteId={process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID} />
         </NextIntlClientProvider>
       </body>

@@ -1,0 +1,173 @@
+/* ---------- page change: the press changes plate ----------
+ * Client-side route changes run as a View Transition (React <ViewTransition> in the route templates, see
+ * components/layout/PageTransition.tsx). A red wedge, like a press roller, sweeps across the viewport: ahead
+ * of it the old sheet is pulled away (slight tilt and shrink), behind it the new page is printed and its ink
+ * settles. Masthead and consent banner are captured on their own and stay still; the rest of the document
+ * (root) swaps instantly underneath. Links tagged "nav-back" sweep the other way. Only transform, clip-path,
+ * opacity and a short contrast step are animated; the overlay lets clicks through. Reduced motion gets a
+ * 150 ms cross-fade; browsers without View Transitions navigate normally. */
+:root {
+  --plate-duration: 560ms;
+  --plate-ease: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+/* Invisible stand-in captured as the wedge: its transition group is painted red below. */
+.press-wedge {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 50vw;
+  height: 100vh;
+  pointer-events: none;
+  opacity: 0;
+  view-transition-name: press-wedge;
+}
+
+/* Global (not CSS Modules) so the names are not hashed per module. */
+.vt-site-header {
+  view-transition-name: site-header;
+}
+.vt-consent-banner {
+  view-transition-name: consent-banner;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-group(.plate) {
+  z-index: 1;
+}
+::view-transition-group(press-wedge) {
+  z-index: 2;
+  animation: none;
+}
+::view-transition-group(site-header) {
+  z-index: 3;
+  animation: none;
+}
+::view-transition-group(consent-banner) {
+  z-index: 4;
+  animation: none;
+}
+::view-transition-old(site-header),
+::view-transition-old(consent-banner) {
+  display: none;
+}
+::view-transition-new(site-header),
+::view-transition-new(consent-banner),
+::view-transition-old(press-wedge),
+::view-transition-new(press-wedge) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(press-wedge) {
+    background: var(--halftone-ink), var(--color-red);
+    clip-path: polygon(32% 0, 100% 0, 68% 100%, 0 100%);
+    animation: plate-wedge var(--plate-duration) var(--plate-ease) both;
+  }
+  ::view-transition-old(.plate) {
+    transform-origin: 50% 0;
+    animation: plate-pull var(--plate-duration) var(--plate-ease) both;
+  }
+  ::view-transition-new(.plate) {
+    animation:
+      plate-print var(--plate-duration) var(--plate-ease) both,
+      plate-ink var(--plate-duration) ease-out both;
+  }
+  :root:active-view-transition-type(nav-back)::view-transition-group(press-wedge) {
+    animation-name: plate-wedge-back;
+  }
+  :root:active-view-transition-type(nav-back)::view-transition-old(.plate) {
+    animation-name: plate-pull-back;
+  }
+  :root:active-view-transition-type(nav-back)::view-transition-new(.plate) {
+    animation-name: plate-print-back, plate-ink;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.plate) {
+    animation: 150ms linear both plate-fade-out;
+  }
+  ::view-transition-new(.plate) {
+    animation: 150ms linear both plate-fade-in;
+  }
+}
+
+/* The wedge (50vw wide, slanted 16vw) travels 150vw; the seams between old sheet, wedge and new page ride
+ * 22-28vw behind its leading edge, so they stay hidden under the red at every frame. */
+@keyframes plate-wedge {
+  from {
+    transform: translateX(100vw);
+  }
+  to {
+    transform: translateX(-50vw);
+  }
+}
+@keyframes plate-wedge-back {
+  from {
+    transform: translateX(-50vw);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+@keyframes plate-pull {
+  from {
+    clip-path: polygon(0 0, 122vw 0, 122vw 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, -28vw 0, -28vw 100%, 0 100%);
+    transform: translateX(-3vw) rotate(-2deg) scale(0.96);
+  }
+}
+@keyframes plate-pull-back {
+  from {
+    clip-path: polygon(-22vw 0, 200vw 0, 200vw 100%, -22vw 100%);
+  }
+  to {
+    clip-path: polygon(128vw 0, 200vw 0, 200vw 100%, 128vw 100%);
+    transform: translateX(3vw) rotate(2deg) scale(0.96);
+  }
+}
+@keyframes plate-print {
+  from {
+    clip-path: polygon(128vw 0, 200vw 0, 200vw 100%, 128vw 100%);
+  }
+  to {
+    clip-path: polygon(-22vw 0, 200vw 0, 200vw 100%, -22vw 100%);
+  }
+}
+@keyframes plate-print-back {
+  from {
+    clip-path: polygon(0 0, -28vw 0, -28vw 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 122vw 0, 122vw 100%, 0 100%);
+  }
+}
+/* Fresh ink: a touch heavy and dark, then it settles into the paper. */
+@keyframes plate-ink {
+  from,
+  55% {
+    filter: contrast(1.35) brightness(0.92);
+  }
+  to {
+    filter: none;
+  }
+}
+@keyframes plate-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes plate-fade-in {
+  from {
+    opacity: 0;
+  }
+}
