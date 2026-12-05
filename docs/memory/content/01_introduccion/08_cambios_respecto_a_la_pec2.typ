@@ -13,7 +13,7 @@ Durante el desarrollo se revisaron varias decisiones de diseño por razones de c
     stroke: 0.5pt + luma(180),
     fill: (x, y) => if y == 0 { rgb("#2c3e50").lighten(80%) } else if calc.odd(y) { luma(245) } else { white },
     table.header([*Aspecto*], [*PEC2*], [*PEC3*]),
-    [Base de datos], [Scaleway Managed Database for MongoDB (≈ 49 €/mes con el nodo más económico)], [MongoDB Atlas M0, región AWS eu-west-3 (París), coste nulo],
+    [Base de datos], [Scaleway Managed Database for MongoDB (≈ 78 €/mes con el nodo más económico)], [MongoDB Atlas M0, región AWS eu-west-3 (París), coste nulo],
     [Backend], [Scaleway Serverless Function], [Scaleway Serverless Container con el adaptador oficial de Node.js],
     [Dominio y TLS], [No definido], [Dominio propio en Cloudflare DNS `viviendaencrisis.com`, certificado de Let's Encrypt a través de Scaleway],
     [Acceso a la base de datos], [Red de Scaleway], [Lista de acceso `0.0.0.0/0` con TLS, usuario `readWrite` y contraseña de 40 caracteres],
