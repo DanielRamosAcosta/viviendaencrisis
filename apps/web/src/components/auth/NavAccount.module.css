@@ -1,15 +1,19 @@
 /* Matches the navbar link look (Navbar.module.css .account a) for the sign-out <button>. */
 .navButton {
-  font-family: var(--font-display);
-  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-condensed);
+  font-size: var(--text-lg);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--color-cream);
   background: none;
   border: 0;
   border-bottom: 3px solid transparent;
-  padding: var(--space-2) 0;
+  padding: 0;
   cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out);
 }
 .navButton:hover:not(:disabled) {
   border-bottom-color: var(--color-red);
