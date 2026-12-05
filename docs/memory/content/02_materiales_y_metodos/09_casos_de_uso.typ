@@ -18,14 +18,19 @@ Se identifican tres actores en el sistema, organizados mediante una jerarquía d
 
 === Diagrama de casos de uso <sec:diagrama-casos-de-uso>
 
-La @fig:casos-de-uso presenta el diagrama de casos de uso de la plataforma. El diagrama se organiza en dos bloques diferenciados: el bloque del MVP, delimitado por una línea continua, que recoge los dieciséis casos identificados para la versión inicial, y el bloque de ampliación futura, delimitado por una línea discontinua, que agrupa los casos correspondientes al sistema de reportes (CU11–CU13) y al sistema de reseñas (CU14–CU16).
+Para que el texto sea legible a tamaño de página, el diagrama de casos de uso se presenta en dos figuras. La @fig:casos-de-uso recoge los diez casos del MVP (CU01–CU10) y la @fig:casos-de-uso-futuros los seis de ampliación futura, que corresponden al sistema de reportes (CU11–CU13) y al sistema de reseñas (CU14–CU16).
 
 #figure(
-  image("/images/use-cases.png", width: 95%),
-  caption: [Diagrama de casos de uso de la plataforma Vivienda en Crisis. Los casos del bloque de ampliación futura (línea discontinua) quedan fuera del alcance del MVP.],
+  image("/images/use-cases.png", width: 100%),
+  caption: [Diagrama de casos de uso del MVP de la plataforma Vivienda en Crisis (CU01–CU10).],
 ) <fig:casos-de-uso>
 
-Las relaciones «include» del diagrama reflejan dependencias obligatorias entre casos de uso. Los casos CU09 (acceder al panel de administración) y CU11 (crear reporte ciudadano) incluyen CU07 (iniciar sesión), puesto que su ejecución requiere necesariamente que el actor esté autenticado. La generalización entre actores, visible en el extremo derecho del diagrama, muestra que el Administrador hereda el conjunto completo de casos del Usuario registrado, y este a su vez hereda los del Visitante anónimo, eliminando la necesidad de replicar los casos de consulta pública en los niveles superiores.
+#figure(
+  image("/images/use-cases-futuros.png", width: 75%),
+  caption: [Diagrama de casos de uso de ampliación futura (CU11–CU16), fuera del alcance del MVP. Se repite CU07 por ser el caso incluido por los casos que requieren sesión.],
+) <fig:casos-de-uso-futuros>
+
+Las relaciones «include» de los diagramas reflejan dependencias obligatorias entre casos de uso. Los casos CU08 (gestionar cuenta propia), CU09 (acceder al panel de administración) y CU10 (gestionar usuarios y roles) incluyen CU07 (iniciar sesión) en la @fig:casos-de-uso; del mismo modo, en la @fig:casos-de-uso-futuros los casos CU11, CU13, CU14 y CU16 requieren que el actor esté autenticado. La generalización entre actores muestra que el Administrador hereda el conjunto completo de casos del Usuario registrado, y este a su vez hereda los del Visitante anónimo, eliminando la necesidad de replicar los casos de consulta pública en los niveles superiores.
 
 === Catálogo de casos de uso <sec:catalogo-casos-de-uso>
 

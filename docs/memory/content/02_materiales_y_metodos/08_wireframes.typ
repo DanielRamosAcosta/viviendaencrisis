@@ -7,14 +7,14 @@ La elección de este enfoque sobre las herramientas de diseño habituales respon
 El desarrollo del prototipo se aceleró de forma significativa mediante el uso de inteligencia artificial generativa como herramienta de co-desarrollo. Con el apoyo de Claude Code, las más de treinta pantallas que componen el prototipo se construyeron en pocas sesiones de trabajo intensivo, iterando sobre el diseño de cada pantalla con rapidez. Esta modalidad de trabajo, en la que el diseñador y la herramienta de inteligencia artificial colaboran en la generación y refinamiento de código de interfaz, resultó especialmente adecuada para la fase de prototipado, donde la velocidad de iteración tiene más valor que la perfección técnica del código producido.
 
 #figure(
-  image("/images/wireframe-home.png", width: 90%),
+  image("/images/wireframe-home.png", width: 100%),
   caption: [Página de inicio del prototipo interactivo (_wireframe_). Se muestran los indicadores clave del mercado de la vivienda, el buscador por zona, el acceso a las secciones principales y un gráfico de evolución de precios con estilo _hand-drawn_.],
 ) <fig:wireframe-home>
 
 El prototipo cubre la totalidad de las secciones principales de la plataforma. La página de inicio integra indicadores clave del mercado, un buscador por zona y acceso directo a las secciones principales. La sección de precios y comparativas incluye seis vistas diferenciadas: evolución temporal de precios, ranking de zonas, precio por metro cuadrado, indicadores de asequibilidad, comparativa entre datos oficiales y datos de portales inmobiliarios, y comparación entre múltiples zonas simultáneas. El área de datos abiertos cuenta con un explorador de datos por municipio, una herramienta de descarga y una página de fuentes y metodología. La zona de usuario incluye el perfil personal con el estado de los reportes enviados, las zonas favoritas y las alertas de precios. La sección de información recoge la página _Acerca de_, las preguntas frecuentes, el glosario de términos y la guía de derechos del inquilino. Por último, el prototipo incluye, como diseño de ampliación futura y fuera del alcance del MVP, las pantallas de reportes ciudadanos y de reseñas de agentes inmobiliarios.
 
 #figure(
-  image("/images/wireframe-precios-evolucion.png", width: 90%),
+  image("/images/wireframe-precios-evolucion.png", width: 100%),
   caption: [Vista de evolución temporal de precios del prototipo interactivo. La pantalla muestra el selector de zona, el gráfico de líneas con estilo _hand-drawn_, los filtros de periodo y tipo de vivienda, y el acceso a las demás vistas de la sección de precios y comparativas.],
 ) <fig:wireframe-precios-evolucion>
 

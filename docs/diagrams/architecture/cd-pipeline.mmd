@@ -1,0 +1,6 @@
+flowchart TB
+  MG["Fusión en main"] --> B["deploy: construcción con buildx y caché"]
+  B --> R["Scaleway Container Registry: etiquetas sha y latest"]
+  R --> P["Actualización de los contenedores api y web"]
+  P --> H["Espera a ready y comprobación de salud"]
+  H --> SN["Sentry: versión y mapas de código"]

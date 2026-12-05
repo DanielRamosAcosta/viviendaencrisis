@@ -1,6 +1,6 @@
 == Cambios y mejoras respecto a la PEC2 <sec:cambios-pec2>
 
-Esta sección recoge, conforme al enunciado de la PEC3, los cambios y mejoras introducidos en esta versión de la memoria respecto a la entrega anterior. Se agrupan en cinco bloques: decisiones de infraestructura, alcance y planificación, funcionalidades incorporadas en la implementación, capítulos y anexos nuevos, y revisión de contenidos existentes. Cada cambio remite a la sección donde se desarrolla.
+Esta sección recoge, conforme al enunciado de la PEC3, los cambios y mejoras introducidos en esta versión de la memoria respecto a la entrega anterior. Se agrupan en seis bloques: decisiones de infraestructura, alcance y planificación, funcionalidades incorporadas en la implementación, capítulos y anexos nuevos, correcciones a partir de la evaluación de la PEC2 y revisión de contenidos existentes. Cada cambio remite a la sección donde se desarrolla.
 
 === Decisiones de infraestructura
 
@@ -49,6 +49,19 @@ La @tbl:impl-desviaciones recoge las desviaciones del _frontend_. Además, el Ca
 === Capítulos y anexos nuevos
 
 Se incorpora el capítulo «Desarrollo e implementación» (@cap:desarrollo), que describe la construcción de la versión beta: monorepo, proceso ETL, API, autenticación, _frontend_, panel de administración, pruebas, despliegue y estado de la beta. También se añade el anexo de recursos de terceros (@anexo:recursos-terceros), exigido por el enunciado, con el inventario de bibliotecas, datos, servicios y recursos de diseño utilizados y su licencia.
+
+=== Correcciones a partir de la evaluación de la PEC2
+
+Se atendieron las observaciones recibidas en la evaluación de la PEC2, que se resumen a continuación.
+
+- *Menor protagonismo de reportes y reseñas*: los flujos de usuario se reordenan con los siete flujos del MVP en primer lugar y los de reportes y reseñas como ampliación futura, y el flujo de referencia pasa a ser el del mapa de precios (@sec:diagrama-flujo). Se ajustan en coherencia el mapa del sitio (@sec:arquitectura-informacion), los _wireframes_ (@sec:wireframes), los casos de uso (@sec:casos-de-uso) y el flujo interactivo (@sec:flujo-interactivo). Se elimina además el capítulo vacío de resultados del sistema de reportes.
+- *Análisis DAFO* al final del análisis de mercado (@sec:dafo).
+- *Prueba de usabilidad*: la tarea T3 pasa a ser la descarga en CSV de los datos de alquiler de una provincia (@sec:prueba-usabilidad).
+- *Documentación de la API* en un anexo propio (@anexo:api).
+- *Modelo de datos*: la renta de los hogares y el IPC se almacenan como indicadores de `price_series`, y se incorpora la tabla de índices reales, con el índice único compuesto alineado con la clave de deduplicación del proceso ETL (@sec:modelo-datos).
+- *Seguridad*: la protección frente a CSRF se trata como defensa por capas con condiciones de suficiencia, y no como garantía absoluta (@sec:seguridad).
+- *Legibilidad en papel*: se regeneran los diagramas en formato vertical y con mayor tamaño de letra, y se amplían las imágenes del anexo de mapas de empatía.
+- *Referencias cruzadas*: las referencias internas se resaltan visualmente como enlaces.
 
 === Revisión de contenidos existentes
 

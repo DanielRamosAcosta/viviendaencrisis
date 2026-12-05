@@ -9,6 +9,8 @@ A partir de esos tres arquetipos validados por la encuesta (N = 40), se han cons
   caption: [Tablero de personas usuarias elaborado en FigJam. Se presentan las tres personas principales (Marina, Alejandro y Pablo) y las dos secundarias (Elena y Antonio), con sus datos demográficos, motivaciones, frustraciones y nivel de competencia técnica. Cada persona tiene correspondencia directa con un arquetipo identificado en el estudio del público objetivo (@sec:publico-objetivo).],
 ) <fig:user-personae>
 
+Las fichas de cada persona se reproducen individualmente y a tamaño legible en el @anexo:figuras-ampliadas.
+
 Cada persona fue verificada individualmente contra los datos de la encuesta, contrastando que los atributos asignados —esfuerzo económico en vivienda, fuentes de información, disposición a reportar, demanda de funcionalidades— fueran coherentes con los hallazgos cuantitativos y cualitativos documentados en la sección anterior. A continuación se describe cada perfil de forma sintética, destacando los aspectos más relevantes para las decisiones de diseño.
 
 === Personas principales

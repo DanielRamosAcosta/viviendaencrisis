@@ -32,12 +32,19 @@ Se combinan dos tipos de pruebas: las que simulan la API con datos controlados, 
 
 === Barreras de calidad en integración continua <sec:impl-guardrails>
 
-Además de las pruebas, la integración continua ejecuta un flujo de trabajo de GitHub Actions con nueve trabajos sobre `ubuntu-24.04`, que pueden configurarse como comprobaciones obligatorias de la rama principal. La @fig:ci-pipeline muestra el flujo y la @tbl:impl-ci detalla cada trabajo y su duración medida en una ejecución reciente de la rama principal. En conjunto, el flujo completo tarda entre tres y cuatro minutos gracias a la ejecución en paralelo, a un filtro de rutas que omite los trabajos no afectados y al uso de cachés (almacén de pnpm, Turborepo, ESLint y compilación de Next.js).
+Además de las pruebas, la integración continua ejecuta un flujo de trabajo de GitHub Actions con nueve trabajos sobre `ubuntu-24.04`, que pueden configurarse como comprobaciones obligatorias de la rama principal. La @fig:ci-pipeline muestra las comprobaciones previas a la fusión, la @fig:cd-pipeline el despliegue posterior y la @tbl:impl-ci detalla cada trabajo y su duración medida en una ejecución reciente de la rama principal. En conjunto, el flujo completo tarda entre tres y cuatro minutos gracias a la ejecución en paralelo, a un filtro de rutas que omite los trabajos no afectados y al uso de cachés (almacén de pnpm, Turborepo, ESLint y compilación de Next.js).
+
+#page(flipped: true, header: none, margin: (x: 1.5cm, top: 1.5cm, bottom: 2cm))[
+  #figure(
+    image("/images/ci-pipeline.png", width: 100%, height: 15.5cm, fit: "contain"),
+    caption: [Flujo de integración continua: comprobaciones ejecutadas en cada _pull request_ y condición previa a la fusión en la rama principal.],
+  ) <fig:ci-pipeline>
+]
 
 #figure(
-  image("/images/ci-pipeline.png", width: 100%),
-  caption: [Flujo de integración y despliegue continuos.],
-) <fig:ci-pipeline>
+  image("/images/cd-pipeline.png", width: 28%),
+  caption: [Flujo de despliegue continuo tras la fusión en la rama principal.],
+) <fig:cd-pipeline>
 
 #figure(
   table(

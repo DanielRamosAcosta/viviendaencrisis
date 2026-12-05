@@ -16,6 +16,10 @@ find "$ROOT/docs/diagrams" -name '*.mmd' | sort | while read -r src; do
   # User flows use a compact, large-font config so they stay legible when printed.
   cfg=()
   [[ "$src" == */user-flows/* ]] && cfg=(-c "$ROOT/docs/diagrams/user-flows/mermaid.config.json")
+  # Architecture and use-case diagrams use a shared large-font config (>= ~7 pt once printed
+  # at page width); the ER diagram has its own wider config because tables are wide.
+  [[ "$src" == */architecture/* || "$src" == */use-cases/* ]] && cfg=(-c "$ROOT/docs/diagrams/mermaid.config.json")
+  [[ "$src" == */data-model.mmd ]] && cfg=(-c "$ROOT/docs/diagrams/architecture/data-model.config.json")
   mkdir -p "$(dirname "$out")"
   echo "render $src -> ${out#$ROOT/}"
   # shellcheck disable=SC2086

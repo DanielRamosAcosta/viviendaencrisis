@@ -7,7 +7,7 @@ La plataforma Vivienda en Crisis se organiza como un monorepo que agrupa tres ca
 El flujo de datos sigue una dirección unidireccional. El frontend (Next.js) se comunica con el backend mediante llamadas HTTP sobre una API REST. El backend (Hono sobre Node.js) gestiona la lógica de negocio, la autenticación y el acceso a los datos, y actúa como única capa autorizada para leer y escribir en la base de datos (MongoDB). Las fuentes de datos externas —Ministerio de Vivienda (MIVAU/SERPAVI), INE y Catastro— no se consumen directamente desde el frontend: se ingresan en MongoDB mediante un proceso de extracción, transformación y carga (ETL) que corre en el backend, de modo que los datos siempre se sirven en una forma normalizada y validada. La @fig:tech-stack ilustra esta arquitectura de capas.
 
 #figure(
-  image("/images/tech-stack.png", width: 85%),
+  image("/images/tech-stack.png", width: 100%),
   caption: [Diagrama del conjunto tecnológico de la plataforma: capas de presentación, servidor, datos y fuentes externas.],
 ) <fig:tech-stack>
 

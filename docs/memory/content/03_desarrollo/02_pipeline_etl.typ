@@ -2,10 +2,12 @@
 
 El proceso de extracción, transformación y carga (ETL) se ha implementado como un paquete independiente (`apps/etl`) que descarga datos reales de la Administración, los normaliza al contrato compartido y los carga en MongoDB. La @fig:etl-pipeline resume el flujo. Este diseño materializa lo previsto en la sección @sec:modelo-datos, con las adaptaciones que se describen a continuación.
 
-#figure(
-  image("/images/etl-pipeline.png", width: 100%),
+#page(flipped: true, header: none, margin: (x: 1.5cm, top: 1.5cm, bottom: 2cm))[
+  #figure(
+  image("/images/etl-pipeline.png", width: 100%, height: 15.5cm, fit: "contain"),
   caption: [Flujo del proceso ETL, desde las fuentes oficiales hasta la base de datos y la copia de geometrías a la aplicación web.],
 ) <fig:etl-pipeline>
+]
 
 === Fuentes integradas
 

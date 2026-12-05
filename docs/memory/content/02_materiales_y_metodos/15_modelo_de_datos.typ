@@ -8,10 +8,12 @@ La decisión de modelar las relaciones entre colecciones mediante referencias (p
 
 La @fig:data-model recoge el diagrama entidad-relación de las colecciones, con indicación de los campos, sus tipos, las claves primarias y foráneas, y los índices relevantes.
 
-#figure(
-  image("/images/data-model.png", width: 95%),
-  caption: [Diagrama entidad-relación del modelo de datos de MongoDB. Las colecciones del núcleo (MVP) se indican en la zona superior del diagrama; las colecciones de ampliación futura opcional (_reports_ y _reviews_) se sitúan en la zona inferior. Las líneas de relación expresan cardinalidad; los campos marcados como FK son referencias entre colecciones, no claves foráneas en sentido relacional estricto.],
-) <fig:data-model>
+#page(flipped: true, header: none, margin: (x: 1.5cm, top: 1.5cm, bottom: 2cm))[
+  #figure(
+    image("/images/data-model.png", width: 100%, height: 16cm, fit: "contain"),
+    caption: [Diagrama entidad-relación del modelo de datos de MongoDB. Las colecciones del núcleo (MVP) son _user_, _geodata_ y _price_series_; _reports_ y _reviews_ corresponden a la ampliación futura opcional. Las líneas de relación expresan cardinalidad; los campos marcados como FK son referencias entre colecciones, no claves foráneas en sentido relacional estricto.],
+  ) <fig:data-model>
+]
 
 === Colecciones del núcleo (MVP)
 

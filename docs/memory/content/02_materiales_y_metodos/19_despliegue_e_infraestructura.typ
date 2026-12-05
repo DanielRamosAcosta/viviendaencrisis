@@ -7,7 +7,7 @@ La plataforma se despliega sobre dos proveedores de infraestructura con centros 
 La arquitectura separa los tres componentes del sistema en servicios independientes. El frontend —aplicación Next.js— y el backend —API Hono sobre Node.js— se despliegan como _Serverless Containers_ de Scaleway: contenedores Docker que la plataforma ejecuta bajo demanda, escala en función del tráfico y detiene cuando no hay peticiones activas. La base de datos se consume como servicio gestionado en MongoDB Atlas, que delega en el proveedor la actualización y la disponibilidad del servidor. El dominio `viviendaencrisis.com` se gestiona en Cloudflare DNS: la web se sirve en `viviendaencrisis.com` y `www`, y la API en `api.viviendaencrisis.com`. Cada nombre apunta mediante un registro CNAME sin proxy (_DNS-only_) al contenedor correspondiente de Scaleway, y el certificado TLS lo emite Let's Encrypt a través de Scaleway. La @fig:infrastructure ilustra las relaciones entre estos componentes y la pipeline de CI/CD que los despliega.
 
 #figure(
-  image("/images/infrastructure.png", width: 90%),
+  image("/images/infrastructure.png", width: 100%),
   caption: [Diagrama de infraestructura de despliegue: integración continua, DNS, contenedores en Scaleway y base de datos en MongoDB Atlas.],
 ) <fig:infrastructure>
 

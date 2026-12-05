@@ -1,0 +1,41 @@
+---
+title: "Casos de uso de ampliación futura (Vivienda en Crisis)"
+---
+%% Diagrama UML de casos de uso.
+%% Mermaid no tiene un tipo nativo "use case": se representa con un flowchart LR
+flowchart LR
+    ANON(["fa:fa-user Visitante anónimo"])
+    REG(["fa:fa-user-check Usuario registrado"])
+    ADMIN(["fa:fa-user-shield Administrador"])
+    CU07(["CU07 · Iniciar / cerrar sesión (enlace mágico)"])
+
+    subgraph FUT_REPORTES["Reportes ciudadanos"]
+        direction TB
+        CU11(["CU11 · Crear reporte de irregularidad"])
+        CU12(["CU12 · Consultar reportes"])
+        CU13(["CU13 · Moderar reportes"])
+    end
+    subgraph FUT_RESENAS["Reseñas inmobiliarias"]
+        direction TB
+        CU14(["CU14 · Escribir reseña de agencia"])
+        CU15(["CU15 · Consultar reseñas y rankings"])
+        CU16(["CU16 · Moderar reseñas"])
+    end
+
+    ANON --- CU12 & CU15
+    REG --- CU11 & CU14
+    ADMIN --- CU13 & CU16
+
+    CU11 -.->|«include»| CU07
+    CU13 -.->|«include»| CU07
+    CU14 -.->|«include»| CU07
+    CU16 -.->|«include»| CU07
+
+    classDef actor    fill:#dbeafe,stroke:#3b82f6,color:#1e3a5f,font-weight:bold
+    classDef account  fill:#fef9c3,stroke:#ca8a04,color:#451a03
+    classDef optional fill:#f3e8ff,stroke:#9333ea,color:#2e1065,stroke-dasharray:4 3
+    class ANON,REG,ADMIN actor
+    class CU07 account
+    class CU11,CU12,CU13,CU14,CU15,CU16 optional
+    style FUT_REPORTES fill:#faf5ff,stroke:#9333ea,stroke-dasharray:6 4,color:#2e1065
+    style FUT_RESENAS fill:#faf5ff,stroke:#9333ea,stroke-dasharray:6 4,color:#2e1065

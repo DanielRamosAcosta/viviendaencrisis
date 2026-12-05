@@ -9,7 +9,7 @@ La persona usuaria introduce su correo en la página `/login`, validado en el cl
 La interfaz refuerza el flujo con un estado de confirmación («Revisa tu correo») que informa de la caducidad, un tiempo de espera de 60 segundos para reenviar el enlace y mensajes específicos para los enlaces caducados o inválidos. La @fig:impl-login muestra la pantalla de confirmación. El parámetro de destino `?next=` solo acepta rutas internas (función `safeNextPath`), y la API rechaza con un 403 cualquier URL de retorno cuyo origen no esté en la lista de orígenes de confianza, lo que impide las redirecciones abiertas.
 
 #figure(
-  image("/images/beta/login.webp", width: 90%),
+  image("/images/beta/login.webp", width: 100%),
   caption: [Pantalla de confirmación del acceso con enlace mágico en la versión beta.],
 ) <fig:impl-login>
 

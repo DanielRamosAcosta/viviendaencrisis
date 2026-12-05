@@ -28,3 +28,5 @@ Las directrices para las visualizaciones de datos completaron el sistema. Los ma
   image("/images/DesignSystem.png", width: 100%),
   caption: [Vista general del sistema de diseño desarrollado en Figma, que muestra las fundaciones compositivas, los tokens de color, la jerarquía tipográfica y la biblioteca de componentes derivados del lenguaje visual constructivista.],
 ) <fig:design-system>
+
+Las tres láminas del sistema de diseño se reproducen por separado y a tamaño legible en el @anexo:figuras-ampliadas.

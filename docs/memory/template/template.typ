@@ -172,7 +172,7 @@
 
   set par(justify: true)
   set cite(style: "apa")
-  set image(width: 75%)
+  set image(width: 100%)
   set text(region: region, lang:  lang)
   
   show link: underline

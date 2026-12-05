@@ -18,20 +18,26 @@ La diversidad intencional de perfiles permite detectar no solo los consensos ent
 
 ==== Resultados de las agrupaciones
 
-#figure(
-  image("/images/Card Sorting_ Ileana.png", width: 100%),
-  caption: [Tablero de card sorting de Ileana (periodista de investigación). Las tarjetas se organizan con separación clara entre las categorías orientadas al análisis de datos (_Precios y comparativas_, _Datos abiertos_) y las de gestión personal (_Mi cuenta_).],
-) <fig:card-sorting-ileana>
+#page(flipped: true, header: none, margin: (x: 1.5cm, top: 1.5cm, bottom: 2cm))[
+  #figure(
+    image("/images/card-sorting-ileana.png", width: 100%, height: 15.5cm, fit: "contain"),
+    caption: [Tablero de card sorting de Ileana (periodista de investigación). Las tarjetas se organizan con separación clara entre las categorías orientadas al análisis de datos (_Precios y comparativas_, _Datos abiertos_) y las de gestión personal (_Mi cuenta_).],
+  ) <fig:card-sorting-ileana>
+]
 
-#figure(
-  image("/images/Card Sorting_ Alex.png", width: 100%),
-  caption: [Tablero de card sorting de Alexander (propietario, competencia digital baja). La categoría _Precios y comparativas_ concentra diez tarjetas y _Datos abiertos_ aparece completamente vacía, lo que refleja un modelo mental centrado en el precio como eje principal y una baja familiaridad con el concepto de datos exportables.],
-) <fig:card-sorting-alexander>
+#page(flipped: true, header: none, margin: (x: 1.5cm, top: 1.5cm, bottom: 2cm))[
+  #figure(
+    image("/images/card-sorting-alex.png", width: 100%, height: 15.5cm, fit: "contain"),
+    caption: [Tablero de card sorting de Alexander (propietario, competencia digital baja). La categoría _Precios y comparativas_ concentra diez tarjetas y _Datos abiertos_ aparece completamente vacía, lo que refleja un modelo mental centrado en el precio como eje principal y una baja familiaridad con el concepto de datos exportables.],
+  ) <fig:card-sorting-alexander>
+]
 
-#figure(
-  image("/images/Card Sorting_ Cristina.png", width: 100%),
-  caption: [Tablero de card sorting de Cristina (joven inquilina). La categoría _Mapas_ recibe tarjetas de exploración activa —guardar zonas favoritas, ranking de zonas— lo que revela un modelo mental orientado a la búsqueda geográfica como eje de navegación.],
-) <fig:card-sorting-cristina>
+#page(flipped: true, header: none, margin: (x: 1.5cm, top: 1.5cm, bottom: 2cm))[
+  #figure(
+    image("/images/card-sorting-cristina.png", width: 100%, height: 15.5cm, fit: "contain"),
+    caption: [Tablero de card sorting de Cristina (joven inquilina). La categoría _Mapas_ recibe tarjetas de exploración activa —guardar zonas favoritas, ranking de zonas— lo que revela un modelo mental orientado a la búsqueda geográfica como eje de navegación.],
+  ) <fig:card-sorting-cristina>
+]
 
 Del análisis de los tres tableros emergen patrones de acuerdo y de discrepancia que se sintetizan a continuación. Catorce tarjetas alcanzaron consenso total entre los tres participantes: las cuatro correspondientes al núcleo de _Precios y comparativas_ (evolución del alquiler, comparar barrios, relación precio-salario y comparar datos oficiales con portales inmobiliarios), las tres de _Reportes y reseñas_ (reportar piso turístico, escribir reseña y consultar reseñas), cuatro de _Mi cuenta_ (crear cuenta, iniciar sesión, estado de reporte y alertas de precios) y tres de _Información y ayuda_ (qué es Vivienda en Crisis, preguntas frecuentes e información legal sobre derechos del inquilino).
 
@@ -77,8 +83,25 @@ Como módulo de ampliación futura, el sitemap contempla además _Reportes y res
 
 #figure(
   image("/images/sitemap.png", width: 100%),
-  caption: [Sitemap v1.2 de la plataforma Vivienda en Crisis, derivado de los resultados del card sorting. La estructura refleja cinco secciones de primer nivel accesibles desde la navegación principal. Los mapas se integran como vistas dentro de _Precios y comparativas_ en lugar de constituir una sección independiente. La sección _Reportes y reseñas_ corresponde a una ampliación futura.],
+  caption: [Vista general del sitemap v1.2 de la plataforma Vivienda en Crisis, derivado de los resultados del card sorting. La estructura refleja cinco secciones de primer nivel accesibles desde la navegación principal. Los mapas se integran como vistas dentro de _Precios y comparativas_ en lugar de constituir una sección independiente. La sección _Reportes y reseñas_ corresponde a una ampliación futura.],
 ) <fig:sitemap>
+
+Dado que la vista general no permite leer los textos con comodidad al imprimirse, las ramas del sitemap se reproducen ampliadas en las @fig:sitemap-precios, @fig:sitemap-reportes-datos y @fig:sitemap-cuenta-info.
+
+#figure(
+  image("/images/sitemap-precios.png", height: 18cm, fit: "contain"),
+  caption: [Detalle del sitemap v1.2: rama _Precios y comparativas_.],
+) <fig:sitemap-precios>
+
+#figure(
+  image("/images/sitemap-reportes-datos.png", height: 18cm, fit: "contain"),
+  caption: [Detalle del sitemap v1.2: ramas _Reportes y reseñas_ (ampliación futura) y _Datos abiertos_.],
+) <fig:sitemap-reportes-datos>
+
+#figure(
+  image("/images/sitemap-cuenta-info.png", height: 18cm, fit: "contain"),
+  caption: [Detalle del sitemap v1.2: ramas _Mi cuenta_ e _Información y ayuda_.],
+) <fig:sitemap-cuenta-info>
 
 ==== Trazabilidad de las treinta tarjetas
 
