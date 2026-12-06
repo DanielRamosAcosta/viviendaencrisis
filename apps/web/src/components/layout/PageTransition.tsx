@@ -8,7 +8,7 @@ import { ViewTransition } from "react";
  */
 export function PageTransition({ children }: { children: React.ReactNode }) {
   return (
-    <ViewTransition enter="plate" exit="plate" default="none">
+    <ViewTransition enter="plate-in" exit="plate-out" default="none">
       <div>{children}</div>
     </ViewTransition>
   );

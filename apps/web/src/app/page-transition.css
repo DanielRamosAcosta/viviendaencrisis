@@ -5,7 +5,9 @@
  * settles. Masthead and consent banner are captured on their own and stay still; the rest of the document
  * (root) swaps instantly underneath. Links tagged "nav-back" sweep the other way. Only transform, clip-path,
  * opacity and a short contrast step are animated; the overlay lets clicks through. Reduced motion gets a
- * 150 ms cross-fade; browsers without View Transitions navigate normally. */
+ * 150 ms cross-fade; browsers without View Transitions navigate normally.
+ * The old sheet is painted above the new one and on paper: its snapshot is transparent where the page has no
+ * background, and if a browser does not clip the new page (seen on iOS Safari) both pages would show at once. */
 :root {
   --plate-duration: 560ms;
   --plate-ease: cubic-bezier(0.7, 0, 0.2, 1);
@@ -38,19 +40,29 @@
 ::view-transition-new(root) {
   animation: none;
 }
-::view-transition-group(.plate) {
+::view-transition-group(.plate-in) {
   z-index: 1;
 }
-::view-transition-group(press-wedge) {
+::view-transition-group(.plate-out) {
   z-index: 2;
-  animation: none;
 }
-::view-transition-group(site-header) {
+::view-transition-old(.plate-out) {
+  background-color: var(--color-cream);
+  background-image: var(--texture-grain), var(--texture-fibers);
+  background-size:
+    160px 160px,
+    420px 420px;
+}
+::view-transition-group(press-wedge) {
   z-index: 3;
   animation: none;
 }
-::view-transition-group(consent-banner) {
+::view-transition-group(site-header) {
   z-index: 4;
+  animation: none;
+}
+::view-transition-group(consent-banner) {
+  z-index: 5;
   animation: none;
 }
 ::view-transition-old(site-header),
@@ -70,11 +82,11 @@
     clip-path: polygon(32% 0, 100% 0, 68% 100%, 0 100%);
     animation: plate-wedge var(--plate-duration) var(--plate-ease) both;
   }
-  ::view-transition-old(.plate) {
+  ::view-transition-old(.plate-out) {
     transform-origin: 50% 0;
     animation: plate-pull var(--plate-duration) var(--plate-ease) both;
   }
-  ::view-transition-new(.plate) {
+  ::view-transition-new(.plate-in) {
     animation:
       plate-print var(--plate-duration) var(--plate-ease) both,
       plate-ink var(--plate-duration) ease-out both;
@@ -82,19 +94,19 @@
   :root:active-view-transition-type(nav-back)::view-transition-group(press-wedge) {
     animation-name: plate-wedge-back;
   }
-  :root:active-view-transition-type(nav-back)::view-transition-old(.plate) {
+  :root:active-view-transition-type(nav-back)::view-transition-old(.plate-out) {
     animation-name: plate-pull-back;
   }
-  :root:active-view-transition-type(nav-back)::view-transition-new(.plate) {
+  :root:active-view-transition-type(nav-back)::view-transition-new(.plate-in) {
     animation-name: plate-print-back, plate-ink;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(.plate) {
+  ::view-transition-old(.plate-out) {
     animation: 150ms linear both plate-fade-out;
   }
-  ::view-transition-new(.plate) {
+  ::view-transition-new(.plate-in) {
     animation: 150ms linear both plate-fade-in;
   }
 }
