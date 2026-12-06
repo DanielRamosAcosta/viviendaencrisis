@@ -71,7 +71,6 @@ export const metricById = (id: string | null | undefined): MapMetric =>
 export const defaultMetricFor = (level: MapLevel): MapMetric["id"] =>
   level === "municipality" ? "rent_eur_m2" : DEFAULT_METRIC.id;
 
-
 const nf = (decimals: number) =>
   new Intl.NumberFormat("es-ES", {
     minimumFractionDigits: decimals,

@@ -51,6 +51,7 @@ languageSettings:
       - /§[\p{L}-]+/gu
 words:
   - nuqs
+  - Gini
   # Project and brand names
   - viviendaencrisis
   - Vivienda
