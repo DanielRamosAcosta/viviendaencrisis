@@ -4,7 +4,6 @@
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { useEffect, useMemo, useRef } from "react";
-import { MapContainer, useMap } from "react-leaflet";
 import type { ZoneCollection, ZoneProps } from "@/lib/maps/geometry";
 import styles from "./ChoroplethMap.module.css";
 
@@ -70,49 +69,104 @@ function tooltipNode(t: ZoneTooltip): HTMLElement {
   return root;
 }
 
-interface LayerProps extends Omit<
+interface ZonesMapProps extends Omit<
   ChoroplethMapProps,
   "main" | "canary" | "insetLabel" | "attribution"
 > {
+  variant: "main" | "inset";
   data: ZoneCollection;
-  bounds: L.LatLngBounds;
-  fit: boolean;
   attribution?: string;
 }
 
-/** Imperative GeoJSON layer on a canvas renderer: re-created on geometry change, restyled on data/selection change. */
-function ZonesLayer({
+const MAP_OPTIONS: Record<
+  ZonesMapProps["variant"],
+  { bounds: L.LatLngBounds; options: L.MapOptions }
+> = {
+  main: {
+    bounds: SPAIN_BOUNDS,
+    options: { zoomSnap: 0.25, minZoom: 4, maxZoom: 12, scrollWheelZoom: false },
+  },
+  inset: {
+    bounds: CANARY_BOUNDS,
+    options: {
+      zoomSnap: 0.25,
+      zoomControl: false,
+      attributionControl: false,
+      dragging: false,
+      scrollWheelZoom: false,
+      doubleClickZoom: false,
+      touchZoom: false,
+      boxZoom: false,
+      keyboard: false,
+    },
+  },
+};
+
+/**
+ * One Leaflet map with an imperative GeoJSON layer on a canvas renderer: the layer is re-created on geometry
+ * change and restyled on data/selection change.
+ *
+ * The map is created and destroyed inside a single effect, declared before the layer effects. React may
+ * disconnect and reconnect effects without unmounting (Next keeps visited routes in <Activity>, StrictMode):
+ * effects of one component re-run in declaration order, so the layers always attach to the fresh map. Never
+ * keep the map in state or context (react-leaflet's MapContainer did, and crashed: Sentry VIVIENDAENCRISIS-WEB-1/2).
+ */
+function ZonesMap({
+  variant,
   data,
   fills,
   selected,
   onSelect,
   tooltip,
-  bounds,
-  fit,
   attribution,
-}: LayerProps) {
-  const map = useMap();
+}: ZonesMapProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<L.Map | null>(null);
+  const colorRef = useRef<(token: string) => string>(() => "#d9d4ca");
   const layerRef = useRef<L.GeoJSON | null>(null);
-  const color = useMemo(() => tokenResolver(map.getContainer()), [map]);
   // Latest callbacks without re-creating the layer.
   const cb = useRef({ onSelect, tooltip });
   useEffect(() => {
     cb.current = { onSelect, tooltip };
   });
 
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const { bounds, options } = MAP_OPTIONS[variant];
+    const map = L.map(el, {
+      ...options,
+      preferCanvas: true,
+      dragging: options.dragging ?? !L.Browser.mobile,
+    }).fitBounds(bounds, { animate: false });
+    colorRef.current = tokenResolver(el);
+    // Re-measures the map when its container is resized (responsive layout, no stale canvas).
+    const ro = new ResizeObserver(() => map.invalidateSize({ animate: false }));
+    ro.observe(el);
+    mapRef.current = map;
+    return () => {
+      ro.disconnect();
+      // Layer first: removing paths after the canvas renderer queues a redraw on a destroyed context.
+      layerRef.current?.remove();
+      mapRef.current = null;
+      layerRef.current = null;
+      map.remove();
+    };
+  }, [variant]);
+
   const style = useMemo(
     () =>
       (code: string): L.PathOptions => {
         const isSelected = code === selected;
         return {
-          fillColor: color(fills.get(code) ?? "--no-data"),
+          fillColor: colorRef.current(fills.get(code) ?? "--no-data"),
           fillOpacity: 1,
-          color: color("--color-black"),
+          color: colorRef.current("--color-black"),
           weight: isSelected ? 3 : 0.5,
           opacity: isSelected ? 1 : 0.7,
         };
       },
-    [fills, selected, color],
+    [fills, selected],
   );
   const styleRef = useRef(style);
   // Declared before the layer effect so a freshly created layer already uses the latest style.
@@ -121,6 +175,8 @@ function ZonesLayer({
   }, [style]);
 
   useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
     const layer = L.geoJSON<ZoneProps>(data, {
       style: (f) => styleRef.current(f?.properties.code ?? ""),
       onEachFeature: (f, l) => {
@@ -139,20 +195,24 @@ function ZonesLayer({
     layer.addTo(map);
     layerRef.current = layer;
     if (attribution) map.attributionControl.addAttribution(attribution);
-    if (fit) {
+    if (variant === "main") {
+      const { bounds } = MAP_OPTIONS.main;
       const b = data.features.length ? layer.getBounds() : bounds;
       map.fitBounds(b.isValid() ? b : bounds, { padding: [8, 8], animate: false });
     }
     return () => {
+      // The map effect's cleanup may already have removed the map (and this layer with it).
+      if (mapRef.current !== map) return;
       if (attribution) map.attributionControl.removeAttribution(attribution);
       layer.remove();
       layerRef.current = null;
     };
-  }, [data, map, bounds, fit, attribution]);
+  }, [data, attribution, variant]);
 
   useEffect(() => {
+    const map = mapRef.current;
     const layer = layerRef.current;
-    if (!layer) return;
+    if (!map || !layer) return;
     let selectedLayer: L.Path | null = null;
     layer.eachLayer((l) => {
       const path = l as L.Path & { feature?: { properties: { code: string } } };
@@ -167,20 +227,9 @@ function ZonesLayer({
       if (b?.isValid() && !map.getBounds().contains(b))
         map.fitBounds(b, { maxZoom: 9, padding: [24, 24] });
     }
-  }, [style, selected, map]);
+  }, [style, selected, data]);
 
-  return null;
-}
-
-/** Re-measures the map when its container is resized (responsive layout, no stale tiles/canvas). */
-function AutoResize() {
-  const map = useMap();
-  useEffect(() => {
-    const ro = new ResizeObserver(() => map.invalidateSize({ animate: false }));
-    ro.observe(map.getContainer());
-    return () => ro.disconnect();
-  }, [map]);
-  return null;
+  return <div ref={containerRef} className={styles.map} />;
 }
 
 /**
@@ -190,42 +239,12 @@ function AutoResize() {
 export default function ChoroplethMap(props: ChoroplethMapProps) {
   const { main, canary, insetLabel, attribution, ...rest } = props;
   const drilled = canary.features.length === 0;
-  const mobile = L.Browser.mobile;
   return (
     <div className={styles.frame}>
-      <MapContainer
-        className={styles.map}
-        bounds={SPAIN_BOUNDS}
-        zoomSnap={0.25}
-        minZoom={4}
-        maxZoom={12}
-        preferCanvas
-        scrollWheelZoom={false}
-        dragging={!mobile}
-        attributionControl
-      >
-        <AutoResize />
-        <ZonesLayer {...rest} data={main} bounds={SPAIN_BOUNDS} fit attribution={attribution} />
-      </MapContainer>
+      <ZonesMap {...rest} variant="main" data={main} attribution={attribution} />
       {!drilled && (
         <div className={styles.inset} role="group" aria-label={insetLabel}>
-          <MapContainer
-            className={styles.map}
-            bounds={CANARY_BOUNDS}
-            zoomSnap={0.25}
-            preferCanvas
-            zoomControl={false}
-            attributionControl={false}
-            dragging={false}
-            scrollWheelZoom={false}
-            doubleClickZoom={false}
-            touchZoom={false}
-            boxZoom={false}
-            keyboard={false}
-          >
-            <AutoResize />
-            <ZonesLayer {...rest} data={canary} bounds={CANARY_BOUNDS} fit={false} />
-          </MapContainer>
+          <ZonesMap {...rest} variant="inset" data={canary} />
         </div>
       )}
     </div>
