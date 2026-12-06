@@ -24,7 +24,12 @@ import {
 } from "@/lib/charts/affordability";
 import { getAffordabilitySeries, getPickerZones } from "@/lib/charts/data";
 import { formatSignedPct, formatUnitValue } from "@/lib/charts/format";
-import { parseEnum, parseZones, type SearchParams } from "@/lib/charts/params";
+import type { SearchParams } from "@/lib/charts/params";
+import {
+  AFFORDABILITY_INDICES as INDICES,
+  loadAffordabilityParams,
+  pickZones,
+} from "@/lib/search-params";
 import { INDEX_STYLES } from "@/lib/charts/styles";
 import { pickerOptions, resolveZones } from "@/lib/charts/zones";
 import styles from "./trend.module.css";
@@ -34,7 +39,6 @@ const PATH = "/prices/affordability";
 const DEFAULT_ZONES = ["CA10", "CA13", "CA09"];
 /** Small multiples stay readable up to three zones. */
 const MAX_TREND_ZONES = 3;
-const INDICES = ["rent_income", "all"] as const;
 const RENT_BURDEN_THRESHOLD = 30;
 
 type TrendT = Awaited<ReturnType<typeof getTranslations<"priceAffordability.trend">>>;
@@ -77,7 +81,8 @@ export async function AffordabilityTrend({
   const sp = await searchParams;
   const t = await getTranslations("priceAffordability.trend");
   const tc = await getTranslations("charts");
-  const indices = parseEnum(sp.indices, INDICES, "rent_income");
+  const params = loadAffordabilityParams(sp);
+  const { indices } = params;
   const keys: IndexKey[] = indices === "all" ? ["rent", "income", "sale"] : ["rent", "income"];
 
   let data;
@@ -85,7 +90,7 @@ export async function AffordabilityTrend({
     const known = await getPickerZones();
     const selectable = new Set(known.map((z) => z.code));
     // municipalities have no household income: only country, regions and provinces are accepted
-    const requested = parseZones(sp.zone, [], MAX_TREND_ZONES).filter((c) => selectable.has(c));
+    const requested = pickZones(params.zone, [], MAX_TREND_ZONES).filter((c) => selectable.has(c));
     const codes = requested.length > 0 ? requested : DEFAULT_ZONES;
     const [zones, series] = await Promise.all([
       resolveZones(codes, known),

@@ -17,11 +17,11 @@ import {
 } from "@/components/filters/FilterForm";
 import { getAffordability } from "@/lib/charts/data";
 import { formatUnitValue } from "@/lib/charts/format";
-import { AFFORDABILITY_LEVELS, parseEnum, type SearchParams } from "@/lib/charts/params";
+import { AFFORDABILITY_LEVELS, type SearchParams } from "@/lib/charts/params";
+import { AFFORDABILITY_METRICS as METRICS, loadAffordabilityParams } from "@/lib/search-params";
 import { sortBy, stats } from "@/lib/charts/transforms";
 
 const PATH = "/prices/affordability";
-const METRICS = ["rent", "sale"] as const;
 /** Usual rent-burden threshold: households spending more than 30 % of income on rent are overburdened. */
 const RENT_BURDEN_THRESHOLD = 30;
 
@@ -53,8 +53,7 @@ export async function AffordabilityView({ searchParams }: { searchParams: Promis
   const tc = await getTranslations("charts");
   const tf = await getTranslations("filters");
 
-  const level = parseEnum(sp.level, AFFORDABILITY_LEVELS, "region");
-  const metric = parseEnum(sp.metric, METRICS, "rent");
+  const { level, metric } = loadAffordabilityParams(sp);
 
   let items: AffordabilityItem[];
   try {

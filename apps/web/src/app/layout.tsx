@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { getLocale, getTranslations } from "next-intl/server";
 import { IBM_Plex_Mono, Newsreader, Oswald, Russo_One } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
@@ -106,7 +107,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           </a>
           <Navbar />
           <main id="main" tabIndex={-1}>
-            {children}
+            {/* URL-backed view state (lib/search-params.ts) for client components */}
+            <NuqsAdapter>{children}</NuqsAdapter>
           </main>
           <Footer />
           <div className="press-wedge" aria-hidden="true" />

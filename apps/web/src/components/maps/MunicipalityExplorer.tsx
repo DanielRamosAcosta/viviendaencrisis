@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useSearchParams } from "next/navigation";
+import { useQueryStates } from "nuqs";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { GeoZone, Series } from "@viviendaencrisis/shared";
@@ -18,6 +18,7 @@ import { MunicipalityCombobox } from "./MunicipalityCombobox";
 import { Sparkline } from "./Sparkline";
 import styles from "./MunicipalityExplorer.module.css";
 import { compareHref, downloadHref, evolutionHref, mapHref } from "@/lib/links";
+import { explorerParams } from "@/lib/search-params";
 
 const LocatorMap = dynamic(() => import("./LocatorMap"), {
   ssr: false,
@@ -25,7 +26,6 @@ const LocatorMap = dynamic(() => import("./LocatorMap"), {
 });
 
 const CARD_METRICS = MAP_METRICS.filter((m) => m.indicator !== "hpi");
-const CODE_RE = /^\d{5}$/;
 /** GeolocationPositionError.PERMISSION_DENIED */
 const PERMISSION_DENIED = 1;
 
@@ -64,16 +64,12 @@ export function MunicipalityExplorer() {
   const t = useTranslations("maps.explorer");
   const tu = useTranslations("maps.units");
   const tm = useTranslations("maps.metrics");
-  const params = useSearchParams();
-  const [code, setCode] = useState<string | null>(() => {
-    const c = params.get("code");
-    return c && CODE_RE.test(c) ? c : null;
-  });
+  const [{ code }, setParams] = useQueryStates(explorerParams);
+  const setCode = (next: string) => void setParams({ code: next });
   const [details, setDetails] = useState<Details | null>(null);
   const [geo, setGeo] = useState<Geo>({ state: "idle" });
 
   useEffect(() => {
-    window.history.replaceState(null, "", code ? `?code=${code}` : window.location.pathname);
     if (!code) return;
     const ctrl = new AbortController();
     loadDetails(code, ctrl.signal).then(setDetails, () => {

@@ -1,76 +1,33 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useQueryStates } from "nuqs";
+import { useCallback } from "react";
 import type { MapLevel } from "@/lib/maps/geometry";
-import { defaultMetricFor, isMapLevel, metricById, type MapMetric } from "@/lib/maps/indicators";
-import { resolveLevel, viewQuery } from "@/lib/maps/view";
-
-const PROVINCE_RE = /^\d{2}$/;
+import { defaultMetricFor, metricById } from "@/lib/maps/indicators";
+import { resolveLevel } from "@/lib/maps/view";
+import { mapParams } from "@/lib/search-params";
 
 /**
- * Map view state (metric, level, drill-down province, selected zone), initialized from and mirrored to
- * the URL. Until the user picks a metric (or the URL names one), reaching the municipality level switches
- * to rent €/m², the indicator with municipal coverage.
+ * Map view state (metric, level, drill-down province, selected zone), kept in the URL so the view can be
+ * shared (shallow updates: no server round trip). Until the user picks a metric (or the URL names one), it
+ * follows the level: municipalities get rent €/m², the indicator with municipal coverage.
  */
 export function useMapView() {
-  const params = useSearchParams();
-  const [level, setLevel] = useState<MapLevel>(() => {
-    const l = params.get("level");
-    return isMapLevel(l) ? l : "province";
-  });
-  const [parent, setParent] = useState<string | null>(() => {
-    const p = params.get("parent");
-    return p && PROVINCE_RE.test(p) ? p : null;
-  });
-  const [metricExplicit, setMetricExplicit] = useState(() => params.has("metric"));
-  const [metricId, setMetricId] = useState<MapMetric["id"]>(() => {
-    if (params.has("metric")) return metricById(params.get("metric")).id;
-    return defaultMetricFor(parent ? "municipality" : level);
-  });
-  const [selected, setSelected] = useState<string | null>(() => params.get("zone"));
+  const [params, setParams] = useQueryStates(mapParams);
+  const { level, parent, zone: selected } = params;
 
-  const metric = metricById(metricId);
+  const metric = metricById(params.metric ?? defaultMetricFor(parent ? "municipality" : level));
   const effectiveLevel = resolveLevel(parent, metric, level);
 
-  // Keep the view shareable without triggering a server navigation.
-  useEffect(() => {
-    window.history.replaceState(
-      null,
-      "",
-      viewQuery({ metric: metric.id, level: effectiveLevel, parent, zone: selected }),
-    );
-  }, [metric.id, effectiveLevel, parent, selected]);
-
-  const applyDefaultMetric = (next: MapLevel) => {
-    if (!metricExplicit) setMetricId(defaultMetricFor(next));
-  };
-
-  const selectMetric = (id: string) => {
-    setMetricId(metricById(id).id);
-    setMetricExplicit(true);
-    setSelected(null);
-  };
-  const changeLevel = (next: MapLevel) => {
-    setLevel(next);
-    setParent(null);
-    setSelected(null);
-    applyDefaultMetric(next);
-  };
-  const drill = (province: string) => {
-    setParent(province);
-    setSelected((s) => (s?.length === 5 ? s : null));
-    applyDefaultMetric("municipality");
-  };
-  const leaveDrill = () => {
-    setSelected(parent);
-    setParent(null);
-    setLevel("province");
-    applyDefaultMetric("province");
-  };
+  const selectMetric = (id: string) => void setParams({ metric: metricById(id).id, zone: null });
+  const changeLevel = (next: MapLevel) => void setParams({ level: next, parent: null, zone: null });
+  const drill = (province: string) =>
+    void setParams((p) => ({ parent: province, zone: p.zone?.length === 5 ? p.zone : null }));
+  const leaveDrill = () =>
+    void setParams((p) => ({ zone: p.parent, parent: null, level: "province" }));
   const toggleZone = useCallback(
-    (code: string) => setSelected((s) => (s === code ? null : code)),
-    [],
+    (code: string) => void setParams((p) => ({ zone: p.zone === code ? null : code })),
+    [setParams],
   );
 
   return {
@@ -83,6 +40,6 @@ export function useMapView() {
     drill,
     leaveDrill,
     toggleZone,
-    clearZone: () => setSelected(null),
+    clearZone: () => void setParams({ zone: null }),
   };
 }

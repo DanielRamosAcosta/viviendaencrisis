@@ -16,24 +16,16 @@ import {
 import { ApiRequestError } from "@/lib/api";
 import { getMeta, getPickerZones, getSnapshot, levelsFor } from "@/lib/charts/data";
 import { formatSignedPct, formatUnitValue } from "@/lib/charts/format";
-import {
-  buildHref,
-  MEASURE_DEFS,
-  MEASURES,
-  parseEnum,
-  RANKING_LEVELS,
-  type SearchParams,
-} from "@/lib/charts/params";
+import { MEASURE_DEFS, MEASURES, RANKING_LEVELS, type SearchParams } from "@/lib/charts/params";
 import { sortBy, type SortDir } from "@/lib/charts/transforms";
 import { evolutionHref } from "@/lib/links";
+import { loadRankingParams, serializeRanking } from "@/lib/search-params";
 import chartStyles from "@/components/charts/Chart.module.css";
 import { SortGlyph, TrendGlyph } from "@/components/charts/Glyphs";
 import styles from "./ranking.module.css";
 
 const PATH = "/prices/ranking";
-const SORTS = ["value", "name", "yoy"] as const;
-type Sort = (typeof SORTS)[number];
-const DIRS = ["desc", "asc"] as const;
+type Sort = "value" | "name" | "yoy";
 const DEFAULT_PARENT = "28";
 const OPPOSITE: Record<SortDir, SortDir> = { asc: "desc", desc: "asc" };
 const ARIA_SORT = { asc: "ascending", desc: "descending" } as const;
@@ -70,9 +62,9 @@ export async function RankingView({ searchParams }: { searchParams: Promise<Sear
   const tc = await getTranslations("charts");
   const tf = await getTranslations("filters");
 
-  const level = parseEnum(sp.level, RANKING_LEVELS, "province");
-  const sort = parseEnum<Sort>(sp.sort, SORTS, "value");
-  const dir = parseEnum<SortDir>(sp.dir, DIRS, defaultDir(sort));
+  const params = loadRankingParams(sp);
+  const { level, sort } = params;
+  const dir = params.dir ?? defaultDir(sort);
 
   let meta, known;
   try {
@@ -85,21 +77,18 @@ export async function RankingView({ searchParams }: { searchParams: Promise<Sear
     const d = MEASURE_DEFS[m];
     return levelsFor(meta, d.indicator, d.unit).includes(level);
   });
-  const measure = parseEnum(sp.measure, available, available[0] ?? "sale_eur_m2");
+  const measure =
+    params.measure && available.includes(params.measure)
+      ? params.measure
+      : (available[0] ?? "sale_eur_m2");
   const { indicator, unit } = MEASURE_DEFS[measure];
   const provinces = sortBy(
     known.filter((z) => z.level === "province"),
     (z) => z.name,
     "asc",
   );
-  const parent =
-    level === "municipality"
-      ? parseEnum(
-          sp.parent,
-          provinces.map((p) => p.code),
-          DEFAULT_PARENT,
-        )
-      : undefined;
+  const requestedParent = provinces.find((p) => p.code === params.parent)?.code;
+  const parent = level === "municipality" ? (requestedParent ?? DEFAULT_PARENT) : undefined;
 
   let snapshot: Snapshot | null = null;
   let failed = false;
@@ -141,7 +130,7 @@ export async function RankingView({ searchParams }: { searchParams: Promise<Sear
         aria-sort={activeSort ? ARIA_SORT[dir] : "none"}
       >
         <Link
-          href={buildHref(PATH, { ...baseQuery, sort: key, dir: nextDir })}
+          href={serializeRanking(PATH, { ...baseQuery, sort: key, dir: nextDir })}
           scroll={false}
           className={styles.sortLink}
         >

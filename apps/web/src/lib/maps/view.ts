@@ -18,16 +18,3 @@ export function drillTargetFor(
   if (level === "municipality") return provinceOf(selected);
   return null;
 }
-
-/** Shareable query string for the current map view. */
-export function viewQuery(view: {
-  metric: string;
-  level: MapLevel;
-  parent: string | null;
-  zone: string | null;
-}): string {
-  const q = new URLSearchParams({ metric: view.metric, level: view.level });
-  if (view.parent) q.set("parent", view.parent);
-  if (view.zone) q.set("zone", view.zone);
-  return `?${q.toString()}`;
-}

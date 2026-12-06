@@ -50,6 +50,7 @@ languageSettings:
       # References to STYLEGUIDE.md sections, whose headings are Spanish
       - /§[\p{L}-]+/gu
 words:
+  - nuqs
   # Project and brand names
   - viviendaencrisis
   - Vivienda

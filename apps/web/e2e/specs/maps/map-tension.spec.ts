@@ -48,7 +48,8 @@ test.describe("/prices/map municipal coverage", () => {
     await expect(map.metric).toHaveValue("sale_eur_m2");
     await map.level("Municipios").check();
     await expect(map.metric).toHaveValue("rent_eur_m2");
-    await expect(page).toHaveURL(/metric=rent_eur_m2/);
+    // the metric follows the level until the user picks one, so only the level goes in the URL
+    await expect(page).toHaveURL(/level=municipality/);
     await expect(map.legend).toContainText("El SERPAVI solo cubre los municipios");
   });
 

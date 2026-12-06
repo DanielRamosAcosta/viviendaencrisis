@@ -1,45 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildHref, parseEnum, parseYear, parseZones } from "./params";
 import { formatAxisTick, formatSignedPct, formatUnitValue } from "./format";
-
-describe("parseZones", () => {
-  it("accepts repeated and comma-separated codes, validated and de-duplicated", () => {
-    expect(parseZones(["ES", "CA13,28", "CA13"], [])).toEqual(["ES", "CA13", "28"]);
-  });
-  it("drops invalid codes and caps the selection", () => {
-    expect(parseZones("XX,1,ES,CA01,CA02,CA03,CA04,CA05", [], 5)).toEqual([
-      "ES",
-      "CA01",
-      "CA02",
-      "CA03",
-      "CA04",
-    ]);
-  });
-  it("falls back when nothing valid is given", () => {
-    expect(parseZones(undefined, ["ES"])).toEqual(["ES"]);
-    expect(parseZones("<script>", ["ES"])).toEqual(["ES"]);
-  });
-});
-
-describe("parseEnum / parseYear", () => {
-  it("only accepts allowed values", () => {
-    expect(parseEnum("rent", ["sale", "rent"] as const, "sale")).toBe("rent");
-    expect(parseEnum("x", ["sale", "rent"] as const, "sale")).toBe("sale");
-  });
-  it("clamps years into range", () => {
-    expect(parseYear("1990", 2010, 2024, 2020)).toBe(2010);
-    expect(parseYear("2030", 2010, 2024, 2020)).toBe(2024);
-    expect(parseYear("abc", 2010, 2024, 2020)).toBe(2020);
-  });
-});
-
-describe("buildHref", () => {
-  it("repeats array keys and drops empty values", () => {
-    expect(buildHref("/p", { zone: ["ES", "CA13"], from: 2015, to: undefined, q: "" })).toBe(
-      "/p?zone=ES&zone=CA13&from=2015",
-    );
-  });
-});
 
 describe("chart formatting (es-ES)", () => {
   it("uses decimals suited to the unit", () => {

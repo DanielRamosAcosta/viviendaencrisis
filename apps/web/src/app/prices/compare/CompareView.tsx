@@ -18,7 +18,7 @@ import { ZoneField } from "@/components/filters/ZoneField";
 import { ZonePickerPlaceholder } from "@/components/filters/ZonePicker";
 import { getPickerZones, getSeries } from "@/lib/charts/data";
 import { formatSignedPct, formatUnitValue } from "@/lib/charts/format";
-import { MEASURE_DEFS, parseEnum, parseZones, type SearchParams } from "@/lib/charts/params";
+import { MEASURE_DEFS, type SearchParams } from "@/lib/charts/params";
 import {
   commonYears,
   latestPoint,
@@ -27,7 +27,8 @@ import {
   yearOverYear,
 } from "@/lib/charts/transforms";
 import { resolveZones } from "@/lib/charts/zones";
-import { COMPARE_MEASURES, evolutionHref } from "@/lib/links";
+import { evolutionHref } from "@/lib/links";
+import { COMPARE_MEASURES, loadCompareParams, pickZones } from "@/lib/search-params";
 import { RelatedLinks } from "@/components/charts/PricePage";
 import styles from "./compare.module.css";
 
@@ -77,9 +78,10 @@ export async function CompareView({ searchParams }: { searchParams: Promise<Sear
   const t = await getTranslations("priceCompare");
   const tc = await getTranslations("charts");
 
-  const measure = parseEnum(sp.measure, MEASURES, "sale_eur_m2");
+  const params = loadCompareParams(sp);
+  const { measure } = params;
   const def = MEASURE_DEFS[measure];
-  const codes = parseZones(sp.zone, DEFAULT_ZONES);
+  const codes = pickZones(params.zone, DEFAULT_ZONES);
 
   let data;
   try {
@@ -108,8 +110,8 @@ export async function CompareView({ searchParams }: { searchParams: Promise<Sear
 
   const baseYears = commonYears(relativeSource);
   const defaultBase = baseYears.find((y) => y >= 2015) ?? baseYears.at(0);
-  const requested = Number(sp.base);
-  const baseYear = baseYears.includes(requested) ? requested : defaultBase;
+  const baseYear =
+    params.base != null && baseYears.includes(params.base) ? params.base : defaultBase;
   const rebased =
     baseYear != null
       ? relativeSource.map((s) => rebase(s, baseYear)).filter((s) => s.points.length > 0)

@@ -2,14 +2,14 @@
 
 import type { GeoLevel } from "@viviendaencrisis/shared";
 import { useTranslations } from "next-intl";
-import { useSearchParams } from "next/navigation";
+import { useQueryStates } from "nuqs";
 import { useEffect, useId, useState } from "react";
 import { Button, buttonClassName } from "@/components/ui/Button";
 import { Choice, Field, Fieldset, Input, Select } from "@/components/ui/Field";
 import { Notice } from "@/components/ui/Notice";
 import { Tag } from "@/components/ui/Tag";
 import { apiBaseUrl } from "@/lib/api";
-import { buildHref } from "@/lib/charts/params";
+import { downloadParams } from "@/lib/search-params";
 import { buildExportUrl, EXPORT_INDICATORS, MAX_ZONES, type ExportIndicator } from "./exportUrl";
 import styles from "./DownloadForm.module.css";
 
@@ -68,74 +68,58 @@ function toggleZone(prev: Zone[], zone: Zone, checked: boolean): Zone[] {
   return prev.length >= MAX_ZONES ? prev : [...prev, zone];
 }
 
-const parseYear = (v: string) => (v ? Number(v) : null);
-
 const isIndicator = (v: string): v is ExportIndicator => Object.hasOwn(EXPORT_INDICATORS, v);
-const yearParam = (v: string | null) => (v && /^\d{4}$/.test(v) ? v : "");
+const toYear = (v: string) => (v && Number.isInteger(Number(v)) ? Number(v) : null);
 
-/**
- * Selection as a shareable query string (`?indicator=rent&unit=eur_m2&level=province&zone=08&from=2020`),
- * the same shape the chart pages and cross-links use.
- */
-function useInitialSelection(regions: Zone[], provinces: Zone[]) {
-  const params = useSearchParams();
-  const [state] = useState(() => {
-    const ind = `${params.get("indicator")}:${params.get("unit")}`;
-    const indicator: ExportIndicator = isIndicator(ind) ? ind : "sale:eur_m2";
-    const level = (params.get("level") ?? "region") as GeoLevel;
-    const known = new Map([...regions, ...provinces].map((z) => [z.code, z]));
-    const codes = params
-      .getAll("zone")
-      .flatMap((v) => v.split(","))
-      .slice(0, MAX_ZONES);
-    // municipalities are not preloaded: the code stands in for the name until it is looked up
-    const selected = codes.map((code) => known.get(code) ?? { code, name: code });
-    return {
-      indicator,
-      level,
-      selected,
-      from: yearParam(params.get("from")),
-      to: yearParam(params.get("to")),
-    };
-  });
-  return state;
-}
-
-/** Names of municipalities that came from the URL (shown as codes until resolved). */
-function useResolveNames(selected: Zone[], setSelected: (f: (prev: Zone[]) => Zone[]) => void) {
-  const pending = selected.filter((z) => z.name === z.code && /^\d{5}$/.test(z.code));
-  const key = pending.map((z) => z.code).join(",");
+/** Names of selected municipalities (only codes travel in the URL): looked up once, then remembered. */
+function useMunicipalityNames(codes: string[]) {
+  const [names, setNames] = useState<Partial<Record<string, string>>>({});
+  const missing = codes.filter((c) => /^\d{5}$/.test(c) && !(c in names)).join(",");
   useEffect(() => {
-    if (!key) return;
+    if (!missing) return;
     const ctrl = new AbortController();
-    for (const code of key.split(",")) {
+    for (const code of missing.split(",")) {
       fetch(`${apiBaseUrl()}/api/geo/${code}`, { signal: ctrl.signal })
         .then((r) => (r.ok ? (r.json() as Promise<Zone>) : null))
-        .then((z) => {
-          if (z?.name)
-            setSelected((prev) => prev.map((p) => (p.code === code ? { code, name: z.name } : p)));
-        })
+        .then((z) => z?.name && setNames((prev) => ({ ...prev, [code]: z.name })))
         .catch(() => undefined);
     }
     return () => ctrl.abort();
-  }, [key, setSelected]);
+  }, [missing]);
+  const remember = (z: Zone) => setNames((prev) => ({ ...prev, [z.code]: z.name }));
+  return [names, remember] as const;
 }
 
-/** Export builder: indicator → level → zones (+ optional years) → link to /api/prices/export.csv. */
+/**
+ * Export builder: indicator → level → zones (+ optional years) → link to /api/prices/export.csv. The
+ * selection lives in the URL (lib/search-params.ts), so a configured export can be shared as a link.
+ */
 export function DownloadForm({ regions, provinces, minYear, maxYear }: DownloadFormProps) {
   const t = useTranslations("content.download");
   const ids = useId();
-  const initial = useInitialSelection(regions, provinces);
-  const [indicator, setIndicator] = useState<ExportIndicator>(initial.indicator);
+  const [params, setParams] = useQueryStates(downloadParams);
+  const pair = `${params.indicator}:${params.unit}`;
+  const indicator: ExportIndicator = isIndicator(pair) ? pair : "sale:eur_m2";
+  const setIndicator = (next: ExportIndicator) => {
+    const [ind, unit] = next.split(":");
+    void setParams({ indicator: ind, unit });
+  };
   const levels = EXPORT_INDICATORS[indicator] as readonly GeoLevel[];
-  const [levelChoice, setLevel] = useState<GeoLevel>(initial.level);
-  const level = levels.includes(levelChoice) ? levelChoice : levels[0];
-  const [selected, setSelected] = useState<Zone[]>(initial.selected);
+  const level = levels.includes(params.level) ? params.level : levels[0];
+  const setLevel = (next: GeoLevel) => void setParams({ level: next as typeof params.level });
+  const codes = params.zone.slice(0, MAX_ZONES);
+  const [names, rememberName] = useMunicipalityNames(codes);
+  const known = new Map([...regions, ...provinces].map((z) => [z.code, z.name]));
+  const selected: Zone[] = codes.map((code) => ({
+    code,
+    name: known.get(code) ?? names[code] ?? code,
+  }));
+  const setSelected = (update: (prev: Zone[]) => Zone[]) =>
+    void setParams({ zone: update(selected).map((z) => z.code) });
   const [query, setQuery] = useState("");
   const [searchError, setSearchError] = useState(false);
-  const [from, setFrom] = useState(initial.from);
-  const [to, setTo] = useState(initial.to);
-  useResolveNames(selected, setSelected);
+  const from = params.from == null ? "" : String(params.from);
+  const to = params.to == null ? "" : String(params.to);
   const suggestions = useMunicipalitySearch(query);
 
   const options = optionsFor(level, regions, provinces);
@@ -148,29 +132,18 @@ export function DownloadForm({ regions, provinces, minYear, maxYear }: DownloadF
       suggestions.find((s) => s.name.toLowerCase() === query.trim().toLowerCase()) ?? null;
     if (!match) return setSearchError(true);
     setSearchError(false);
+    rememberName(match);
     if (!selected.some((z) => z.code === match.code)) toggle(match, true);
     setQuery("");
   };
-
-  // Keep the selection shareable without a server navigation.
-  const [ind, unit] = indicator.split(":");
-  const zoneKey = zones.map((z) => z.code).join(",");
-  useEffect(() => {
-    const zone = level === "country" || !zoneKey ? undefined : zoneKey.split(",");
-    window.history.replaceState(
-      null,
-      "",
-      buildHref(window.location.pathname, { indicator: ind, unit, level, zone, from, to }),
-    );
-  }, [ind, unit, level, zoneKey, from, to]);
 
   const url =
     zones.length > 0
       ? buildExportUrl(apiBaseUrl(), {
           indicator,
           geo: zones.map((z) => z.code),
-          from: parseYear(from),
-          to: parseYear(to),
+          from: params.from,
+          to: params.to,
         })
       : null;
   const full = zones.length >= MAX_ZONES;
@@ -338,7 +311,7 @@ export function DownloadForm({ regions, provinces, minYear, maxYear }: DownloadF
               max={maxYear}
               placeholder={String(minYear)}
               value={from}
-              onChange={(e) => setFrom(e.target.value)}
+              onChange={(e) => void setParams({ from: toYear(e.target.value) })}
             />
           )}
         </Field>
@@ -352,7 +325,7 @@ export function DownloadForm({ regions, provinces, minYear, maxYear }: DownloadF
               max={maxYear}
               placeholder={String(maxYear)}
               value={to}
-              onChange={(e) => setTo(e.target.value)}
+              onChange={(e) => void setParams({ to: toYear(e.target.value) })}
             />
           )}
         </Field>

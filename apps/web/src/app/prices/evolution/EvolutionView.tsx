@@ -10,16 +10,11 @@ import { FilterForm, FilterFormPlaceholder } from "@/components/filters/FilterFo
 import { ZoneField } from "@/components/filters/ZoneField";
 import { ZonePickerPlaceholder } from "@/components/filters/ZonePicker";
 import { getMeta, getPickerZones, getSeries, yearRange } from "@/lib/charts/data";
-import {
-  MEASURE_DEFS,
-  parseEnum,
-  parseYear,
-  parseZones,
-  type SearchParams,
-} from "@/lib/charts/params";
+import { MEASURE_DEFS, type SearchParams } from "@/lib/charts/params";
 import { filterRange, toChartRows } from "@/lib/charts/transforms";
 import { resolveZones } from "@/lib/charts/zones";
-import { compareHref, EVOLUTION_MEASURES, mapHref } from "@/lib/links";
+import { compareHref, mapHref } from "@/lib/links";
+import { clampYear, EVOLUTION_MEASURES, loadEvolutionParams, pickZones } from "@/lib/search-params";
 
 export const PATH = "/prices/evolution";
 const MEASURES = EVOLUTION_MEASURES;
@@ -28,15 +23,16 @@ const YEAR_PLACEHOLDER = [{ value: "", label: "—" }];
 
 /** Selection, zones and year range: everything the filter form needs (cached reads, no series). */
 async function loadSelection(sp: SearchParams) {
-  const measure = parseEnum(sp.measure, MEASURES, "sale_eur_m2");
+  const params = loadEvolutionParams(sp);
+  const { measure } = params;
   const { indicator, unit } = MEASURE_DEFS[measure];
-  const codes = parseZones(sp.zone, DEFAULT_ZONES);
+  const codes = pickZones(params.zone, DEFAULT_ZONES);
   const [meta, known] = await Promise.all([getMeta(), getPickerZones()]);
   const zones = await resolveZones(codes, known);
   const range = yearRange(meta, indicator, unit) ?? { min: 2015, max: new Date().getFullYear() };
-  const to = parseYear(sp.to, range.min, range.max, range.max);
+  const to = clampYear(params.to, range.min, range.max, range.max);
   const from = Math.min(
-    parseYear(sp.from, range.min, range.max, Math.max(range.min, range.max - 10)),
+    clampYear(params.from, range.min, range.max, Math.max(range.min, range.max - 10)),
     to,
   );
   return { measure, indicator, unit, codes, known, zones, range, from, to };
