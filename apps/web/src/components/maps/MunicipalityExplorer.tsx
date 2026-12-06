@@ -17,6 +17,7 @@ import { latestWithYoy } from "@/lib/maps/series";
 import { MunicipalityCombobox } from "./MunicipalityCombobox";
 import { Sparkline } from "./Sparkline";
 import styles from "./MunicipalityExplorer.module.css";
+import { compareHref, downloadHref, evolutionHref, mapHref } from "@/lib/links";
 
 const LocatorMap = dynamic(() => import("./LocatorMap"), {
   ssr: false,
@@ -203,20 +204,17 @@ export function MunicipalityExplorer() {
             </dl>
             <ul className={styles.stats}>{CARD_METRICS.map(stat)}</ul>
             <div className={styles.links}>
-              <Button
-                arrow
-                href={`/prices/map?metric=rent_eur_m2&level=municipality&parent=${provinceOf(zone.code)}&zone=${zone.code}`}
-              >
+              <Button arrow href={mapHref(zone.code, "rent_eur_m2")}>
                 {t("card.toMap")}
               </Button>
-              <Button
-                variant="outline"
-                href={`/prices/evolution?geo=${zone.code}&indicator=rent&unit=eur_month`}
-              >
+              <Button variant="outline" href={evolutionHref([zone.code], "rent_eur_month")}>
                 {t("card.toEvolution")}
               </Button>
-              <Button variant="outline" href={`/prices/compare?geo=${zone.code}`}>
+              <Button variant="outline" href={compareHref([zone.code], "rent_eur_m2")}>
                 {t("card.toCompare")}
+              </Button>
+              <Button variant="outline" href={downloadHref([zone.code], "rent", "eur_month")}>
+                {t("card.toDownload")}
               </Button>
             </div>
           </div>

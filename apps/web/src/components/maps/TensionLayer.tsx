@@ -23,6 +23,7 @@ import legendStyles from "./Legend.module.css";
 import { ZoneListTable } from "./zoneList";
 import panelStyles from "./ZonePanel.module.css";
 import styles from "./TensionLayer.module.css";
+import { evolutionHref } from "@/lib/links";
 
 /** Signed percentage points, e.g. "+9,5 p.p." */
 const formatPp = (v: number | null | undefined) => formatPct(v).replace("%", "p.p.");
@@ -151,7 +152,6 @@ export function TensionPanel({ row, level, tension, onDrill, onClear }: TensionP
   }
   const item = row.item;
   const status = statusOf(row);
-  const geo = encodeURIComponent(row.code);
   return (
     <section className={panelStyles.panel} aria-labelledby="zone-panel-title">
       <Tag tone="ink">{tp(`level.${level}`)}</Tag>
@@ -195,7 +195,7 @@ export function TensionPanel({ row, level, tension, onDrill, onClear }: TensionP
       </dl>
       {status === "no_data" && <p className={panelStyles.hint}>{t("noDataWhy")}</p>}
       <div className={panelStyles.actions}>
-        <Button href={`/prices/evolution?geo=${geo}&indicator=rent&unit=eur_m2`} arrow>
+        <Button href={evolutionHref([row.code], "rent_eur_m2")} arrow>
           {tp("evolution")}
         </Button>
         {onDrill && (

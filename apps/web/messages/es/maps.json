@@ -135,7 +135,8 @@
       "toCompare": "Comparar",
       "locatorLabel": "Localización de {name} en la provincia de {province}",
       "yoyContext": "interanual",
-      "periodNote": "Último dato: {period}"
+      "periodNote": "Último dato: {period}",
+      "toDownload": "Descargar sus datos"
     }
   },
   "noDataWhy": {

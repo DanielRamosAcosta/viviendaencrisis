@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
+import { Button } from "@/components/ui/Button";
 import { PageHeader } from "@/components/ui/PageHeader";
 import styles from "./PricePage.module.css";
 
@@ -37,4 +38,18 @@ export function StatGrid({ label, children }: { label: string; children: ReactNo
 /** Prose block (methodology notes, formulas). */
 export function Note({ children }: { children: ReactNode }) {
   return <div className={`prose ${styles.note}`}>{children}</div>;
+}
+
+/** Links to the other views with the same zones and measure ("see also" row under the charts). */
+export async function RelatedLinks({ links }: { links: { href: string; label: string }[] }) {
+  const t = await getTranslations("charts.related");
+  return (
+    <nav className={styles.related} aria-label={t("label")}>
+      {links.map((l) => (
+        <Button key={l.href} href={l.href} variant="outline" arrow>
+          {l.label}
+        </Button>
+      ))}
+    </nav>
+  );
 }

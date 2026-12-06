@@ -37,5 +37,11 @@
     "serpavi": "State Reference System for Housing Rental Prices (SERPAVI)",
     "ine-ipv-25171": "House Price Index (base 2015)",
     "ine-adrh": "Household Income Distribution Atlas"
+  },
+  "related": {
+    "label": "See also",
+    "evolution": "Price evolution of these zones",
+    "compare": "Compare these zones",
+    "map": "View on the map"
   }
 }

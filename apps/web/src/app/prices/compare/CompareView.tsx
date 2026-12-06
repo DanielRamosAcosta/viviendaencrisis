@@ -27,10 +27,12 @@ import {
   yearOverYear,
 } from "@/lib/charts/transforms";
 import { resolveZones } from "@/lib/charts/zones";
+import { COMPARE_MEASURES, evolutionHref } from "@/lib/links";
+import { RelatedLinks } from "@/components/charts/PricePage";
 import styles from "./compare.module.css";
 
 const PATH = "/prices/compare";
-const MEASURES = ["sale_eur_m2", "rent_eur_m2", "hpi_index"] as const;
+const MEASURES = COMPARE_MEASURES;
 const DEFAULT_ZONES = ["CA13", "CA09", "CA10", "CA01"];
 
 const byZoneOrder = (codes: string[]) => (a: Series, b: Series) =>
@@ -263,6 +265,17 @@ export async function CompareView({ searchParams }: { searchParams: Promise<Sear
         {zoneNames.length < 2 && (
           <ChartMessage kind="empty" title={t("fewZonesTitle")} message={t("fewZones")} />
         )}
+        <RelatedLinks
+          links={[
+            {
+              href: evolutionHref(
+                data.zones.map((z) => z.code),
+                measure,
+              ),
+              label: tc("related.evolution"),
+            },
+          ]}
+        />
       </PendingArea>
     </FilterScope>
   );

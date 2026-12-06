@@ -25,6 +25,7 @@ import {
   type SearchParams,
 } from "@/lib/charts/params";
 import { sortBy, type SortDir } from "@/lib/charts/transforms";
+import { evolutionHref } from "@/lib/links";
 import chartStyles from "@/components/charts/Chart.module.css";
 import { SortGlyph, TrendGlyph } from "@/components/charts/Glyphs";
 import styles from "./ranking.module.css";
@@ -255,7 +256,9 @@ export async function RankingView({ searchParams }: { searchParams: Promise<Sear
                     {sorted.map((i) => (
                       <tr key={i.geoCode}>
                         <td className={tableStyles.num}>{rank.get(i.geoCode)}</td>
-                        <th scope="row">{i.name}</th>
+                        <th scope="row">
+                          <Link href={evolutionHref([i.geoCode], measure)}>{i.name}</Link>
+                        </th>
                         <td className={tableStyles.num}>{formatUnitValue(i.value, unit)}</td>
                         <td className={tableStyles.num}>
                           <span className={styles.yoyCell}>

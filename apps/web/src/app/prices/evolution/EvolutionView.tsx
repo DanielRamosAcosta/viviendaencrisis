@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { ChartFigure } from "@/components/charts/ChartFigure";
 import { ChartMessage } from "@/components/charts/ChartStates";
 import { LineChart } from "@/components/charts/LineChart";
+import { RelatedLinks } from "@/components/charts/PricePage";
 import { seriesTable, sourceLine, trendSummary } from "@/components/charts/summary";
 import { SelectField, Segmented } from "@/components/filters/Fields";
 import { FilterForm, FilterFormPlaceholder } from "@/components/filters/FilterForm";
@@ -18,9 +19,10 @@ import {
 } from "@/lib/charts/params";
 import { filterRange, toChartRows } from "@/lib/charts/transforms";
 import { resolveZones } from "@/lib/charts/zones";
+import { compareHref, EVOLUTION_MEASURES, mapHref } from "@/lib/links";
 
 export const PATH = "/prices/evolution";
-const MEASURES = ["sale_eur_m2", "rent_eur_m2", "rent_eur_month", "hpi_index"] as const;
+const MEASURES = EVOLUTION_MEASURES;
 const DEFAULT_ZONES = ["ES", "CA13", "CA09"];
 const YEAR_PLACEHOLDER = [{ value: "", label: "—" }];
 
@@ -166,6 +168,20 @@ export async function EvolutionResults({ searchParams }: { searchParams: Promise
           })}
         />
       )}
+      <RelatedLinks
+        links={[
+          {
+            href: compareHref(
+              zones.map((z) => z.code),
+              measure,
+            ),
+            label: tc("related.compare"),
+          },
+          ...(zones.length === 1
+            ? [{ href: mapHref(zones[0].code, measure), label: tc("related.map") }]
+            : []),
+        ]}
+      />
     </>
   );
 }

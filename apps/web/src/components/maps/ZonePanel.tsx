@@ -11,6 +11,7 @@ import type { MapLevel, ZoneDatum } from "@/lib/maps/geometry";
 import { formatValue, type MapMetric } from "@/lib/maps/indicators";
 import { Sparkline } from "./Sparkline";
 import styles from "./ZonePanel.module.css";
+import { compareHref, evolutionHref, explorerHref } from "@/lib/links";
 
 interface ZonePanelProps {
   zone: ZoneDatum | null;
@@ -72,8 +73,8 @@ export function ZonePanel({
   const points = current?.series?.points ?? [];
   const first = points[0];
   const last = points[points.length - 1];
-  const geo = encodeURIComponent(zone.code);
-  const query = `geo=${geo}&indicator=${metric.indicator}&unit=${metric.unit}`;
+  // tension is a rent €/m² view: the chart pages get the measure behind it
+  const measure = `${metric.indicator}_${metric.unit}`;
 
   return (
     <section className={styles.panel} aria-labelledby="zone-panel-title">
@@ -118,14 +119,14 @@ export function ZonePanel({
         )}
       </div>
       <div className={styles.actions}>
-        <Button href={`/prices/evolution?${query}`} arrow>
+        <Button href={evolutionHref([zone.code], measure)} arrow>
           {t("evolution")}
         </Button>
-        <Button href={`/prices/compare?${query}`} variant="outline">
+        <Button href={compareHref([zone.code], measure)} variant="outline">
           {t("compare")}
         </Button>
         {level === "municipality" && (
-          <Button href={`/data/explorer?code=${geo}`} variant="outline">
+          <Button href={explorerHref(zone.code)} variant="outline">
             {t("explorer")}
           </Button>
         )}

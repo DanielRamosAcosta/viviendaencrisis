@@ -135,7 +135,8 @@
       "toCompare": "Compare",
       "locatorLabel": "Location of {name} in the province of {province}",
       "yoyContext": "year on year",
-      "periodNote": "Latest data: {period}"
+      "periodNote": "Latest data: {period}",
+      "toDownload": "Download its data"
     }
   },
   "noDataWhy": {

@@ -2,12 +2,14 @@
 
 import type { GeoLevel } from "@viviendaencrisis/shared";
 import { useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import { Button, buttonClassName } from "@/components/ui/Button";
 import { Choice, Field, Fieldset, Input, Select } from "@/components/ui/Field";
 import { Notice } from "@/components/ui/Notice";
 import { Tag } from "@/components/ui/Tag";
 import { apiBaseUrl } from "@/lib/api";
+import { buildHref } from "@/lib/charts/params";
 import { buildExportUrl, EXPORT_INDICATORS, MAX_ZONES, type ExportIndicator } from "./exportUrl";
 import styles from "./DownloadForm.module.css";
 
@@ -68,19 +70,72 @@ function toggleZone(prev: Zone[], zone: Zone, checked: boolean): Zone[] {
 
 const parseYear = (v: string) => (v ? Number(v) : null);
 
+const isIndicator = (v: string): v is ExportIndicator => Object.hasOwn(EXPORT_INDICATORS, v);
+const yearParam = (v: string | null) => (v && /^\d{4}$/.test(v) ? v : "");
+
+/**
+ * Selection as a shareable query string (`?indicator=rent&unit=eur_m2&level=province&zone=08&from=2020`),
+ * the same shape the chart pages and cross-links use.
+ */
+function useInitialSelection(regions: Zone[], provinces: Zone[]) {
+  const params = useSearchParams();
+  const [state] = useState(() => {
+    const ind = `${params.get("indicator")}:${params.get("unit")}`;
+    const indicator: ExportIndicator = isIndicator(ind) ? ind : "sale:eur_m2";
+    const level = (params.get("level") ?? "region") as GeoLevel;
+    const known = new Map([...regions, ...provinces].map((z) => [z.code, z]));
+    const codes = params
+      .getAll("zone")
+      .flatMap((v) => v.split(","))
+      .slice(0, MAX_ZONES);
+    // municipalities are not preloaded: the code stands in for the name until it is looked up
+    const selected = codes.map((code) => known.get(code) ?? { code, name: code });
+    return {
+      indicator,
+      level,
+      selected,
+      from: yearParam(params.get("from")),
+      to: yearParam(params.get("to")),
+    };
+  });
+  return state;
+}
+
+/** Names of municipalities that came from the URL (shown as codes until resolved). */
+function useResolveNames(selected: Zone[], setSelected: (f: (prev: Zone[]) => Zone[]) => void) {
+  const pending = selected.filter((z) => z.name === z.code && /^\d{5}$/.test(z.code));
+  const key = pending.map((z) => z.code).join(",");
+  useEffect(() => {
+    if (!key) return;
+    const ctrl = new AbortController();
+    for (const code of key.split(",")) {
+      fetch(`${apiBaseUrl()}/api/geo/${code}`, { signal: ctrl.signal })
+        .then((r) => (r.ok ? (r.json() as Promise<Zone>) : null))
+        .then((z) => {
+          if (z?.name)
+            setSelected((prev) => prev.map((p) => (p.code === code ? { code, name: z.name } : p)));
+        })
+        .catch(() => undefined);
+    }
+    return () => ctrl.abort();
+  }, [key, setSelected]);
+}
+
 /** Export builder: indicator → level → zones (+ optional years) → link to /api/prices/export.csv. */
 export function DownloadForm({ regions, provinces, minYear, maxYear }: DownloadFormProps) {
   const t = useTranslations("content.download");
   const ids = useId();
-  const [indicator, setIndicator] = useState<ExportIndicator>("sale:eur_m2");
+  const initial = useInitialSelection(regions, provinces);
+  const [indicator, setIndicator] = useState<ExportIndicator>(initial.indicator);
   const levels = EXPORT_INDICATORS[indicator] as readonly GeoLevel[];
-  const [levelChoice, setLevel] = useState<GeoLevel>("region");
+  const [levelChoice, setLevel] = useState<GeoLevel>(initial.level);
   const level = levels.includes(levelChoice) ? levelChoice : levels[0];
-  const [selected, setSelected] = useState<Zone[]>([]);
+  const [selected, setSelected] = useState<Zone[]>(initial.selected);
   const [query, setQuery] = useState("");
   const [searchError, setSearchError] = useState(false);
-  const [from, setFrom] = useState("");
-  const [to, setTo] = useState("");
+  const [from, setFrom] = useState(initial.from);
+  const [to, setTo] = useState(initial.to);
+  useResolveNames(selected, setSelected);
   const suggestions = useMunicipalitySearch(query);
 
   const options = optionsFor(level, regions, provinces);
@@ -96,6 +151,18 @@ export function DownloadForm({ regions, provinces, minYear, maxYear }: DownloadF
     if (!selected.some((z) => z.code === match.code)) toggle(match, true);
     setQuery("");
   };
+
+  // Keep the selection shareable without a server navigation.
+  const [ind, unit] = indicator.split(":");
+  const zoneKey = zones.map((z) => z.code).join(",");
+  useEffect(() => {
+    const zone = level === "country" || !zoneKey ? undefined : zoneKey.split(",");
+    window.history.replaceState(
+      null,
+      "",
+      buildHref(window.location.pathname, { indicator: ind, unit, level, zone, from, to }),
+    );
+  }, [ind, unit, level, zoneKey, from, to]);
 
   const url =
     zones.length > 0

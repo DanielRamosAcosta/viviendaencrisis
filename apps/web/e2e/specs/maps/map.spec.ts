@@ -28,7 +28,7 @@ test.describe("/prices/map", () => {
     await map.selectZone("Barcelona");
     await expect(map.panel.getByRole("link", { name: /Ver evolución temporal/ })).toHaveAttribute(
       "href",
-      "/prices/evolution?geo=08&indicator=sale&unit=eur_m2",
+      "/prices/evolution?zone=08&measure=sale_eur_m2",
     );
     await expect(map.panel.getByRole("img", { name: /Evolución de/ })).toBeVisible();
     await expect(page).toHaveURL(/zone=08/);

@@ -37,5 +37,11 @@
     "serpavi": "Sistema Estatal de Referencia del Precio del Alquiler de Vivienda (SERPAVI)",
     "ine-ipv-25171": "Índice de Precios de Vivienda (base 2015)",
     "ine-adrh": "Atlas de Distribución de Renta de los Hogares"
+  },
+  "related": {
+    "label": "Ver también",
+    "evolution": "Evolución temporal de estas zonas",
+    "compare": "Comparar estas zonas",
+    "map": "Ver en el mapa"
   }
 }

@@ -166,7 +166,7 @@ export function RegionPosterClient({ regions, national, featured }: RegionPoster
                   <p className={styles.figure}>{figure(s)}</p>
                   <p className={styles.sentence}>{sentence(s)}</p>
                   {s.kind === "tension" ? (
-                    <Link href="/prices/map?indicator=tension" className={styles.more}>
+                    <Link href="/prices/map?metric=tension" className={styles.more}>
                       {t("tensionLink")}
                     </Link>
                   ) : null}
