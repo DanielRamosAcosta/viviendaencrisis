@@ -3,10 +3,10 @@ id: VC-0085
 title: >-
   El mapa se rompe al volver a una ruta conservada (Activity) — Leaflet
   appendChild
-status: In Review
+status: Done
 assignee: []
 created_date: '2026-12-05T21:58:45Z'
-updated_date: '2026-12-05T22:07:43Z'
+updated_date: '2026-12-06T20:13:13Z'
 labels:
   - refined
 dependencies: []
@@ -34,3 +34,9 @@ Sentry VIVIENDAENCRISIS-WEB-1 («Map container is being reused by another instan
 <!-- SECTION:NOTES:BEGIN -->
 Causa confirmada con Sentry (sentry CLI) y reproducida en producción con Playwright (/prices → mapa → Precios → atrás). Arreglo: ChoroplethMap deja de usar react-leaflet. Cada ZonesMap crea y destruye L.map en un mismo efecto, declarado antes de los efectos de capas (en una reconexión corren en orden de declaración). Se quita la capa antes de map.remove(). Se elimina la dependencia react-leaflet. LocatorMap ya seguía este patrón. Tests: ChoroplethMap.test.tsx (Activity hidden→visible; antes del arreglo fallaba con los mismos errores de Sentry) y e2e/specs/maps/map-navigation.spec.ts. Contra un build local pasan los 20 e2e de maps; contra producción (código viejo), el nuevo e2e falla en el «atrás». Unit 158/158, typecheck, lint y prettier OK.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Desplegado en producción el 2026-12-06 (commit 6ba463c). ChoroplethMap deja react-leaflet y crea/destruye L.map en un mismo efecto; tests unitario (Activity hidden→visible) y e2e (map-navigation) en verde contra build con datos sembrados (95/95 e2e). Sin errores nuevos en Sentry tras el despliegue.
+<!-- SECTION:FINAL_SUMMARY:END -->
